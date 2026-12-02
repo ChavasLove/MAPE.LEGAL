@@ -63,10 +63,12 @@
  *  - Exclusividad de compra (comprador exclusivo, venta/mercado exclusivo,
  *    destino único) → bloqueada; pasa la negación ("sin exclusividad de compra",
  *    "ni un destino único").
- *  - Alianzas: Finacop / planetGOLD / PNUD solo con la redacción calificada
- *    (carta de intención, MOU en proceso, en evaluación, en preparación);
- *    "convenio/alianza firmado|vigente|suscrito" con ellas → bloqueado (todo el
- *    repo). FINACOOP (grafía antigua) sigue bloqueado.
+ *  - Alianzas: FINACOOP / planetGOLD / PNUD solo con la redacción calificada
+ *    (carta de intención, MOU o acuerdo marco enviado o en preparación, en
+ *    evaluación); "convenio/alianza/acuerdo firmado|vigente|suscrito|
+ *    formalizado" con ellas → bloqueado (todo el repo). La grafía correcta es
+ *    FINACOOP (dos oes). La grafía corta, con una sola o, se bloquea en el
+ *    copy público para que no vuelva a publicarse por error.
  *  - Etiquetas falsas de fuente: "LBMA oficial" / "fixing" / "BCH" / "Banco
  *    Central" junto a exchangerate-api, goldapi o Yahoo en la misma línea →
  *    bloqueado en código y público; pasan las negaciones ("nunca", "no es").
@@ -127,7 +129,7 @@ const EXCLUDED = [
 ]
 const EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.md', '.mdx', '.css', '.html']
 // Marcador de excepción: una línea que documenta una regla prohibitiva (p. ej.
-// la propia regla FINACOOP en CLAUDE.md) se exime añadiendo este marcador en
+// las reglas de alianzas en CLAUDE.md) se exime añadiendo este marcador en
 // un comentario HTML al final de la línea. Usarlo SOLO para documentación de
 // reglas — nunca para copy real.
 const ALLOW_MARKER = 'check-copy:allow'
@@ -150,7 +152,7 @@ const FACTOR_EXENTO_RE =
 // Alianzas: la redacción calificada pasa; también las líneas que la describen
 // o la prohíben (reglas, comentarios de la fuente única).
 const ALIANZA_CALIFICADA_RE =
-  /carta\s+de\s+intenci[oó]n|\bMOU\b|memorando\s+de\s+entendimiento|en\s+evaluaci[oó]n|en\s+preparaci[oó]n|letter\s+of\s+intent|ALIANZAS_|redacci[oó]n\s+calificada|\bno\b|\bnunca\b|\bsin\b/i
+  /carta\s+de\s+intenci[oó]n|\bMOU\b|acuerdo\s+marco|memorando\s+de\s+entendimiento|en\s+evaluaci[oó]n|en\s+preparaci[oó]n|letter\s+of\s+intent|ALIANZAS_|redacci[oó]n\s+calificada|\bno\b|\bnunca\b|\bsin\b/i
 
 // Certificación exenta: Certificado de Origen / Certificación de Procedencia
 // (acto oficial), "Verificar certificado", y las negaciones ("no implica
@@ -208,19 +210,22 @@ const RULES = [
   { re: /(?:puede|podr[áa])\s+(?:trabajar|operar|extraer)\s+mientras\s+se\s+tramita/i, label: '"puede trabajar mientras se tramita" — no existe autorización tácita' },
 
   // Alianzas (DEC-2026-11-26-1 / DEC-2026-11-27-2). Redacción calificada
-  // PERMITIDA: "carta de intención enviada", "MOU en proceso", "en evaluación",
-  // "carta de intención en preparación". Cualquier otra mención de Finacop,
-  // planetGOLD o PNUD, y toda formulación "firmada/vigente/suscrita", falla.
-  { re: /\b(?:convenio|alianza|acuerdo|contrato)s?\s+(?:firmad|vigente|suscrit|formalizad)[oa]?s?\b[^.\n]{0,80}\b(?:finacop|planet\s?gold|pnud|undp)\b/i, label: 'alianza descrita como firmada/vigente con Finacop, planetGOLD o PNUD — solo se publica la redacción calificada (carta de intención, MOU en proceso, en evaluación)', scope: 'all' },
-  { re: /\b(?:finacop|planet\s?gold|pnud|undp)\b[^.\n]{0,80}\b(?:convenio|alianza|acuerdo|contrato)s?\s+(?:firmad|vigente|suscrit|formalizad)/i, label: 'alianza descrita como firmada/vigente con Finacop, planetGOLD o PNUD — solo se publica la redacción calificada', scope: 'all' },
-  { re: /\b(?:finacop|planet\s?gold|pnud|undp)\b/i, exclude: ALIANZA_CALIFICADA_RE, label: 'mención de Finacop / planetGOLD / PNUD fuera de la redacción calificada (carta de intención, MOU en proceso, en evaluación, en preparación)' },
+  // PERMITIDA: "carta de intención enviada", "MOU / acuerdo marco enviado o en
+  // preparación", "en evaluación". Cualquier otra mención de FINACOOP,
+  // planetGOLD o PNUD, y toda formulación "firmada/vigente/suscrita/
+  // formalizada", falla. `finacoo?p` cubre las dos grafías: afirmar un convenio
+  // firmado falla se escriba como se escriba.
+  { re: /\b(?:convenio|alianza|acuerdo|contrato)s?\s+(?:firmad|vigente|suscrit|formalizad)[oa]?s?\b[^.\n]{0,80}\b(?:finacoo?p|planet\s?gold|pnud|undp)\b/i, label: 'alianza descrita como firmada/vigente con FINACOOP, planetGOLD o PNUD — solo se publica la redacción calificada (carta de intención, MOU en proceso, en evaluación)', scope: 'all' },
+  { re: /\b(?:finacoo?p|planet\s?gold|pnud|undp)\b[^.\n]{0,80}\b(?:convenio|alianza|acuerdo|contrato)s?\s+(?:firmad|vigente|suscrit|formalizad)/i, label: 'alianza descrita como firmada/vigente con FINACOOP, planetGOLD o PNUD — solo se publica la redacción calificada', scope: 'all' },
+  { re: /\b(?:finacoo?p|planet\s?gold|pnud|undp)\b/i, exclude: ALIANZA_CALIFICADA_RE, label: 'mención de FINACOOP / planetGOLD / PNUD fuera de la redacción calificada (carta de intención, MOU o acuerdo marco enviado o en preparación, en evaluación)' },
   { re: /naciones\s+unidas/i, label: 'mención de Naciones Unidas — usar "planetGOLD (PNUD)" solo en la redacción calificada' },
   { re: /united\s+nations/i, label: 'mención de United Nations — prohibida' },
 
-  // Grafía antigua de la institución financiera: sigue sin nombrarse en todo
-  // el repositorio — usar "cooperativa financiera aliada" o la redacción
-  // calificada de alianzas (Finacop).
-  { re: /finacoop/i, label: 'FINACOOP — usar "cooperativa financiera aliada" o la redacción calificada de alianzas', scope: 'all' },
+  // Grafía: el nombre correcto es FINACOOP (dos oes). La grafía corta, con una
+  // sola o, estuvo publicada por error; se bloquea en el copy público (sin
+  // scope) para que no regrese. La documentación interna puede mencionarla al
+  // contar la historia.
+  { re: /\bfinacop\b/i, label: 'grafía incorrecta «Finacop» (una o) — el nombre correcto es FINACOOP' },
 
   // Compradores nombrados: prohibidos en código y en superficies públicas —
   // María y el sitio no nombran a ningún comprador. docs/ y los *.md de la

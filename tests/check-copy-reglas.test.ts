@@ -63,7 +63,8 @@ describe('check:copy — árbol limpio con la redacción permitida pasa', () => 
   test('identidad, alianzas calificadas, fórmula sin factor, negaciones', () => {
     pasa({
       'app/x/page.tsx': [
-        'Finacop: carta de intención enviada; MOU en proceso; crédito para el minero en evaluación.',
+        'FINACOOP: El 27 de noviembre de 2026 le enviamos una carta de intención, con un acuerdo marco (MOU) adjunto. Ese acuerdo todavía no está firmado.',
+        'Todavía no hay ningún convenio firmado. Publicamos el estado real de cada alianza, sin montos ni nombres de personas.',
         'planetGOLD (PNUD): carta de intención en preparación.',
         'Lempiras por gramo de oro fino = precio internacional del oro × tipo de cambio de compra del BCH ÷ 31.1034768.',
         'El estándar está alineado con la Guía OCDE y la LBMA Responsible Gold Guidance; no implica certificación, membresía ni aval.',
@@ -75,7 +76,7 @@ describe('check:copy — árbol limpio con la redacción permitida pasa', () => 
         'El número del Certificado de Origen oficial del lote y, si lo tiene, el del sello MAPE.LEGAL.',
         'El margen de diferencia aceptable entre pesadas todavía no está fijado.',
         'Cada quien ve solo lo que le corresponde; nadie ve las condiciones comerciales de los demás.',
-        'Cita en revisión por el equipo legal.',
+        'Esta cita la está revisando un abogado; hasta entonces no la tomamos como segura.',
         'Escríbanos por WhatsApp si tiene dudas.',
         "['≥ 80 %', 'Recuperación objetivo']",
         'style={{ width: "75%" }}',
@@ -97,9 +98,18 @@ describe('check:copy — falla ante lo prohibido', () => {
     fallaCon({ 'app/x/page.tsx': 'El estándar MAPE.LEGAL está certificado por la LBMA.' }, /certificado\/reconocido\/acreditado por OCDE\/LBMA|certificado\|reconocido\|acreditado/i);
     fallaCon({ 'app/x/page.tsx': 'Un sello reconocido por INHGEOMIN.' }, /ALINEADO con esas guías/i);
   });
-  test('"convenio firmado con Finacop" y Finacop sin calificar', () => {
+  test('"convenio firmado con FINACOOP" y FINACOOP sin calificar', () => {
+    fallaCon({ 'app/x/page.tsx': 'Convenio firmado con FINACOOP para crédito al minero.' }, /firmada\/vigente/i);
+    fallaCon({ 'app/x/page.tsx': 'FINACOOP y la plataforma tienen un acuerdo suscrito.' }, /firmada\/vigente/i);
+    fallaCon({ 'docs/nota.md': 'Alianza formalizada con FINACOOP.' }, /firmada\/vigente/i);
+    fallaCon({ 'app/x/page.tsx': 'Trabajamos con FINACOOP.' }, /fuera de la redacción calificada/i);
+    // La grafía corta (una o) tampoco esquiva la regla del convenio firmado.
     fallaCon({ 'app/x/page.tsx': 'Convenio firmado con Finacop para crédito al minero.' }, /firmada\/vigente/i);
-    fallaCon({ 'app/x/page.tsx': 'Trabajamos con Finacop.' }, /fuera de la redacción calificada/i);
+  });
+  test('la grafía corta «Finacop» (una o) falla en copy público aunque esté calificada', () => {
+    fallaCon({ 'app/x/page.tsx': 'Finacop: le enviamos una carta de intención.' }, /grafía incorrecta/i);
+  });
+  test('alianzas: planetGOLD (PNUD) descrita como vigente', () => {
     fallaCon({ 'docs/nota.md': 'Alianza vigente con planetGOLD (PNUD).' }, /firmada\/vigente/i);
   });
   test('"tipo de cambio del BCH (exchangerate-api.com)" y "LBMA oficial" para goldapi', () => {
