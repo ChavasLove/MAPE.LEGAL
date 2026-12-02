@@ -15,6 +15,8 @@ import PriceTickerBar from '@/components/precios/PriceTickerBar'
 import {
   CONTACTO,
   DOMICILIO_LINES,
+  PORTADA_ESTANDAR_ENLACE,
+  PORTADA_ESTANDAR_FRASE,
   RAZON_SOCIAL,
   ROL_CHT,
 } from '@/lib/content/copy-legal'
@@ -146,10 +148,16 @@ export default function LandingPage() {
           <h1 className="hero-title">
             Legalizar la pequeña minería de oro en Honduras, y dejar rastro claro de su origen.
           </h1>
-          <p className="hero-sub" style={{ maxWidth: 640 }}>
+          <p className="hero-sub" style={{ maxWidth: 640, marginBottom: 12 }}>
             Le acompañamos en el permiso, la licencia ambiental y la trazabilidad de su oro.{' '}
             {RAZON_SOCIAL} opera esta plataforma. No compramos ni vendemos oro: usted vende a
             quien elija.
+          </p>
+          <p className="hero-sub" style={{ maxWidth: 640, fontSize: 15 }}>
+            {PORTADA_ESTANDAR_FRASE}{' '}
+            <Link href="/estandar" style={{ color: 'var(--moss)', fontWeight: 600 }}>
+              {PORTADA_ESTANDAR_ENLACE}
+            </Link>
           </p>
           <div className="hero-actions">
             <Link href="/pequena-mineria" className="btn-primary">

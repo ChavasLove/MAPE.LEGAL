@@ -24,7 +24,7 @@ import { ESTANDAR_ROTULO_BORRADOR } from '@/lib/content/estandar'
 export const metadata: Metadata = {
   title: 'Para municipalidades — un estándar abierto de trazabilidad del oro',
   description:
-    'El estándar MAPE.LEGAL es abierto: cualquier municipalidad puede adoptarlo para dar seguimiento al origen del oro de la minería artesanal y de pequeña escala de su territorio. Sin convenio con INHGEOMIN; no sustituye competencias de autoridad. En implementación.',
+    'El estándar MAPE.LEGAL es abierto: cualquier municipalidad puede adoptarlo para dar seguimiento al origen del oro de la minería artesanal y de pequeña escala de su territorio. Sin convenio con INHGEOMIN; no sustituye competencias de autoridad. El procedimiento de adopción todavía se está construyendo.',
   alternates: { canonical: '/municipalidades' },
   openGraph: {
     type: 'website',
@@ -137,7 +137,7 @@ export default function MunicipalidadesPage() {
 
           {/* Contacto institucional */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Cómo empezar la conversación.</h2>
+            <h2 style={SECTION_TITLE}>Cómo escribirnos.</h2>
             <p style={BODY}>
               Una municipalidad interesada puede escribir a{' '}
               <a href={CONTACTO.emailHref} style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>

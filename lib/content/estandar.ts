@@ -20,8 +20,9 @@
  *    plantas: la cadena se describe con CADENA_DESCRIPCION_PUBLICA.
  *  - CHT es desarrolladora y titular de la plataforma y del estándar; no
  *    compra ni vende mineral. El texto de identidad vive en copy-legal.ts.
- *  - Una cita legal que el equipo legal aún no confirma contra La Gaceta se
- *    acompaña de CITA_EN_REVISION. Antes de citar la Ley General de Minería,
+ *  - Una cita legal que el equipo legal aún no confirma contra La Gaceta NO
+ *    se publica en el cuerpo de las secciones: vive solo en la tabla de
+ *    /aviso-legal, con su rótulo de revisión. Antes de citar la Ley General de Minería,
  *    contrastar contra LGM_ARTICULOS_ANULADOS (lib/legal/vigenciaLGM.ts).
  *  - El estándar está ALINEADO con las guías OCDE y LBMA (y con CRAFT) como
  *    referencias de diseño: eso no implica certificación, membresía ni aval.
@@ -84,9 +85,6 @@ export const ALINEACION_OCDE_LBMA =
 
 export const CANAL_CORRECCIONES = 'gerencia@mape.legal'
 
-/** Aviso humano junto a una cita legal que el equipo legal aún no confirma. */
-export const CITA_EN_REVISION = 'Cita en revisión por el equipo legal.'
-
 /** Aviso de borrador del estándar (encabezado de /estandar). */
 export const ESTANDAR_AVISO_BORRADOR =
   `Este documento es un borrador, con fecha ${fechaLarga(ESTANDAR_FECHA)}. ` +
@@ -107,7 +105,7 @@ export interface SeccionDocumento {
   titulo: string
   /** Alcance de la sección (qué regula), sin redacción definitiva. */
   alcance: string
-  /** Fundamento normativo de referencia, con aviso de revisión si aplica. */
+  /** Fundamento normativo de referencia. Solo citas ya confirmadas por el equipo legal. */
   fundamento?: string
   /** Texto definitivo aprobado; null mientras el documento sea borrador. */
   texto: string | null
@@ -138,9 +136,8 @@ export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
     alcance:
       'Qué datos y documentos anota el comercializador de cada fuente de ' +
       'mineral antes de recibir un lote, y cómo se guardan.',
-    fundamento:
-      'Art. 43, incisos c, e y f, del Reglamento de la Ley General de Minería ' +
-      `(Acuerdo Ejecutivo 042-2013). ${CITA_EN_REVISION}`,
+    // Base legal sin publicar aquí: la cita del Reglamento 042-2013 (Art. 43, incisos c, e y f, del Reglamento)
+    // sigue en revisión legal y se muestra solo en la tabla de /aviso-legal.
     texto: null,
   },
   {
@@ -152,7 +149,8 @@ export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
       'ley la exige, contar con la constancia de la consulta previa, libre e ' +
       'informada (CLPI). De una fuente sin permiso vigente o fuera de área no ' +
       'pueden salir lotes.',
-    fundamento: `Art. 90 de la Ley General de Minería. ${CITA_EN_REVISION}`,
+    // Base legal sin publicar aquí: la cita del Art. 90 de la Ley sigue en
+    // revisión legal y se muestra solo en la tabla de /aviso-legal.
     texto: null,
   },
   {

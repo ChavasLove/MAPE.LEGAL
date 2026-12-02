@@ -149,6 +149,11 @@ export const PIE_DESCARGO =
  * Texto corto reutilizable en /estandar y /aviso-legal. La estructura, la
  * versión y el mapeo OCDE viven en lib/content/estandar.ts.
  */
+/** Frase breve de la portada que presenta el estándar; el enlace a /estandar lo pone la página. */
+export const PORTADA_ESTANDAR_FRASE =
+  'También publicamos un estándar abierto para documentar de dónde sale el oro. No es una certificación.'
+export const PORTADA_ESTANDAR_ENLACE = 'Conozca el estándar.'
+
 export const ESTANDAR_NATURALEZA =
   'MAPE.LEGAL es un estándar privado, voluntario y abierto. Sirve para ' +
   'documentar el origen del oro de la minería artesanal y de pequeña escala, ' +
@@ -251,12 +256,13 @@ export const MERCADOS_ACCESO =
  * ÚNICA redacción pública permitida. Sin logos, sin nombres de personas, sin
  * "convenio firmado" ni "alianza firmada", sin montos. Si el estado cambia,
  * se actualiza aquí y en ningún otro lugar. No se nombra a ningún comprador.
+ * Redacción calificada: la grafía correcta de la cooperativa es FINACOOP (dos oes).
  */
-export const ALIANZAS_TITULO = 'Alianzas en conversación'
+export const ALIANZAS_TITULO = 'Alianzas en curso'
 
 export const ALIANZAS_NOTA =
-  'Todavía no hay ningún convenio firmado. Contamos en qué va cada ' +
-  'conversación, sin montos ni nombres de personas.'
+  'Todavía no hay ningún convenio firmado. Publicamos el estado real de ' +
+  'cada alianza, sin montos ni nombres de personas.'
 
 export interface AlianzaEstado {
   entidad: string
@@ -265,8 +271,10 @@ export interface AlianzaEstado {
 
 export const ALIANZAS_ITEMS: readonly AlianzaEstado[] = [
   {
-    entidad: 'Finacop', // carta de intención enviada; acuerdo marco (MOU) pendiente
-    estado: 'Estamos en pláticas. Ya se envió una carta de intención; el acuerdo marco sigue pendiente.',
+    entidad: 'FINACOOP', // carta de intención enviada con el acuerdo marco (MOU) adjunto; sin firmar
+    estado:
+      'El 27 de noviembre de 2026 le enviamos una carta de intención, con un acuerdo marco (MOU) adjunto. ' +
+      'Ese acuerdo todavía no está firmado.',
   },
   { entidad: 'planetGOLD (PNUD)', estado: 'La carta de intención se está preparando.' },
 ]
@@ -369,13 +377,14 @@ export interface CitaLegal {
   /**
    * true = el equipo legal aún no confirma la cita contra La Gaceta. En
    * público se rotula con CITA_EN_REVISION (solo en /aviso-legal) y NO se
-   * afirma como hecho en la portada, /comercializacion ni /precio.
+   * afirma como hecho en la portada, /comercializacion, /precio ni /estandar.
    */
   enRevision?: boolean
 }
 
 /** Rótulo humano de una cita aún no confirmada por el equipo legal. */
-export const CITA_EN_REVISION = 'Cita en revisión por el equipo legal.'
+export const CITA_EN_REVISION =
+  'Esta cita la está revisando un abogado; hasta entonces no la tomamos como segura.'
 
 export const CITAS_LEGALES = {
   leyArt37: {
