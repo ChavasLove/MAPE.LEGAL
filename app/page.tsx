@@ -1,6 +1,7 @@
-// Landing institucional (Fase 2C) — reposicionada hacia la legalización de
-// permisos de pequeña minería y la trazabilidad del oro. CHT es titular y
-// operadora; la plataforma no compra, no vende ni intermedia oro.
+// Landing institucional (Fase 2C; copy humanizado el 2-dic-2026). En los
+// primeros renglones el visitante entiende qué hace la plataforma y que aquí
+// nadie le compra su oro. La fórmula del precio, las citas de artículos y el descargo
+// largo viven en /politica-de-precios, /pequena-mineria y /aviso-legal.
 // Server component: el copy con consecuencia jurídica se importa desde
 // lib/content/copy-legal.ts; la interactividad vive en PublicNav y MariaWidget.
 
@@ -12,16 +13,8 @@ import PublicNav from '@/components/landing/PublicNav'
 import SiteFooter from '@/components/landing/SiteFooter'
 import PriceTickerBar from '@/components/precios/PriceTickerBar'
 import {
-  AVISO_PRECIO_INFORMATIVO,
-  IDENTIDAD_FONDOS_TARIFAS,
-  POSICIONAMIENTO_PLATAFORMA,
-  ROTULO_PRECIO_INFORMATIVO,
-  SOLO_INFORMATIVO,
-  CERTIFICADO_ORIGEN_NOTA,
-  CONFLICTO_INTERES_CHT,
   CONTACTO,
   DOMICILIO_LINES,
-  FORMULA_PRECIO_INFORMATIVO,
   RAZON_SOCIAL,
   ROL_CHT,
 } from '@/lib/content/copy-legal'
@@ -29,7 +22,7 @@ import {
 export const metadata: Metadata = {
   title: 'Legalización de permisos de pequeña minería de oro en Honduras',
   description:
-    'Acompañamiento legal, ambiental y técnico para obtener el permiso de pequeña minería ante INHGEOMIN: expediente, licencia ambiental y trazabilidad del oro en Honduras.',
+    'Le acompañamos en el permiso de pequeña minería ante INHGEOMIN, la licencia ambiental y la trazabilidad de su oro. No compramos ni vendemos oro: usted vende a quien elija.',
   alternates: { canonical: '/' },
   openGraph: {
     // El merge de metadata de Next es shallow por segmento: sin `images`/
@@ -38,7 +31,7 @@ export const metadata: Metadata = {
     locale: 'es_HN',
     title: 'Legalización de permisos de pequeña minería de oro en Honduras',
     description:
-      'Del expediente ante INHGEOMIN a la trazabilidad del oro: pequeña minería legal en Honduras.',
+      'Del permiso ante INHGEOMIN a la trazabilidad del oro: pequeña minería legal en Honduras.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -63,77 +56,61 @@ const EYEBROW_STYLE: React.CSSProperties = {
   color: 'var(--earth)',
 }
 
-/* Franja de clasificación — autoidentificación del operador en <30 s. */
+/* Franja de clasificación — el visitante reconoce su caso en pocos segundos.
+   Las citas de artículos viven en /pequena-mineria y /aviso-legal. */
 const CLASIFICACION = [
   {
-    condicion: 'Uso tromel, zaranda o bomba',
+    pregunta: '¿Usa tromel, zaranda o bomba?',
     categoria: 'Pequeña minería',
-    cita: 'Art. 4, Regl. Especial MAPE · Arts. 86–87, Ley General de Minería',
-    cuerpo:
-      'El uso de medios mecánicos define la pequeña minería. Su ruta es el permiso de pequeña minería ante INHGEOMIN. La ruta artesanal municipal no le aplica.',
+    cuerpo: 'En la ley eso es pequeña minería. El permiso se tramita ante INHGEOMIN.',
     href: '/pequena-mineria',
-    linkLabel: 'Ver requisitos y rutas legales',
+    linkLabel: 'Ver requisitos y rutas',
   },
   {
-    condicion: 'Uso solo herramienta manual, en cauce o playa',
+    pregunta: '¿Trabaja solo con herramienta de mano?',
     categoria: 'Minería artesanal',
-    cita: 'Art. 89, Ley General de Minería',
     cuerpo:
-      'Las técnicas exclusivamente manuales corresponden al régimen artesanal: permiso municipal dentro de un área delimitada. El criterio es la técnica, no el lugar — si usa bomba o equipo mecánico, aunque trabaje en cauce, su régimen es pequeña minería.',
+      'Eso puede ser minería artesanal, con permiso municipal. Si también usa bomba u otro equipo, su caso es de pequeña minería.',
     href: '/#contacto',
     linkLabel: 'Consultar su caso',
   },
   {
-    condicion: 'Soy dueño de tierra sin título registrado',
-    categoria: 'Titulación y sociedad minera',
-    cita: 'Trámite previo al derecho minero',
+    pregunta: '¿Es dueño de la tierra y aún no tiene título?',
+    categoria: 'Titulación y acuerdo con el operador',
     cuerpo:
-      'La titulación del predio y el contrato de sociedad minera ordenan la relación entre dueño de tierra y operador antes de solicitar el permiso.',
+      'Primero se ordena la titulación y, si hay un operador, el acuerdo entre ambos.',
     href: '/#contacto',
     linkLabel: 'Consultar su caso',
   },
 ] as const
 
-/* Qué hace la plataforma — cuatro bloques, una sola entidad: CHT es titular,
-   desarrolladora y operadora de MAPE.LEGAL y presta los servicios legales y
-   mineros. Nadie compra oro en esta página: el precio es solo informativo. */
+/* En qué le acompañamos — cuatro bloques cortos. Nadie compra oro en esta
+   página: el precio es solo informativo y su detalle vive en /precios. */
 const SERVICIOS = [
   {
-    entidad: RAZON_SOCIAL,
-    titulo: 'Expediente ante INHGEOMIN',
+    titulo: 'El permiso ante INHGEOMIN',
     cuerpo:
-      'Preparación y gestión del expediente de permiso de pequeña minería conforme al Art. 6 del Reglamento Especial MAPE, con representación legal colegiada y seguimiento hasta la resolución.',
+      'Preparamos su expediente de pequeña minería y le damos seguimiento hasta la resolución, con un abogado colegiado que lo representa.',
     href: '/pequena-mineria#requisitos',
   },
   {
-    entidad: RAZON_SOCIAL,
-    titulo: 'Licenciamiento ambiental',
+    titulo: 'La licencia ambiental',
     cuerpo:
-      'Contratación del especialista ambiental, gestión de la licencia ambiental cuando procede y plan de cierre conforme al Manual de Buenas Prácticas.',
+      'Coordinamos al especialista ambiental, la licencia cuando hace falta y el plan de cierre.',
     href: '/pequena-mineria#requisitos',
   },
   {
-    entidad: 'Plataforma MAPE.LEGAL',
-    titulo: 'Trazabilidad y sello complementario',
+    titulo: 'El rastro de su oro',
     cuerpo:
-      'Expediente digital por unidad minera, evidencia georreferenciada y registro voluntario de trazabilidad, verificable públicamente en este sitio. El Certificado de Origen oficial lo emite el titular del derecho minero y lo autentica la autoridad.',
+      'Ordenamos los documentos de su mina y llevamos un sello voluntario de trazabilidad que cualquiera puede comprobar en este sitio. El Certificado de Origen oficial lo sigue emitiendo usted, como titular, y lo autentica la autoridad.',
     href: '/mercados',
   },
   {
-    entidad: 'Plataforma MAPE.LEGAL',
-    titulo: 'Precio del oro, solo informativo',
+    titulo: 'Un precio para comparar',
     cuerpo:
-      'Publicación del precio internacional del oro convertido a lempiras por gramo de oro fino con el tipo de cambio de compra del BCH, sin ningún factor, con fórmula pública, fuente y fecha y hora de cada dato. No es una oferta de compra: MAPE.LEGAL no compra, no vende ni intermedia oro ni administra fondos.',
+      'Publicamos cada día un precio informativo del oro en lempiras, con su fuente y su fecha, para que pueda comparar. No es una oferta de compra.',
     href: '/precios',
   },
-] as const
-
-/* Quiénes somos — qué hace la plataforma, en el orden en que se la usa. */
-const QUE_HACE_PLATAFORMA = [
-  'Gestión de expedientes de permiso de pequeña minería y licencia ambiental.',
-  'Trazabilidad por unidad minera y sello complementario voluntario, verificable en este sitio.',
-  'Publicación del precio informativo del oro en lempiras por gramo de oro fino, con fórmula pública, fuente y fecha.',
-  'Orientación sobre el marco legal minero y ambiental de Honduras.',
 ] as const
 
 export default function LandingPage() {
@@ -167,18 +144,19 @@ export default function LandingPage() {
         <div style={{ position: 'relative', maxWidth: 860 }}>
           <div className="hero-eyebrow">Pequeña minería · Honduras</div>
           <h1 className="hero-title">
-            Legalización de permisos de pequeña minería de oro en Honduras.
+            Legalizar la pequeña minería de oro en Honduras, y dejar rastro claro de su origen.
           </h1>
           <p className="hero-sub" style={{ maxWidth: 640 }}>
-            Acompañamiento legal, ambiental y técnico desde el expediente hasta la
-            trazabilidad del oro.
+            Le acompañamos en el permiso, la licencia ambiental y la trazabilidad de su oro.{' '}
+            {RAZON_SOCIAL} opera esta plataforma. No compramos ni vendemos oro: usted vende a
+            quien elija.
           </p>
           <div className="hero-actions">
             <Link href="/pequena-mineria" className="btn-primary">
-              Verificar si califico
+              Ver si mi caso califica
             </Link>
             <Link href="/verificar" className="btn-ghost">
-              Verificar un certificado
+              Verificar un sello
             </Link>
           </div>
         </div>
@@ -191,15 +169,14 @@ export default function LandingPage() {
         style={{ background: 'var(--bg-soft)', borderBottom: '1px solid var(--border)', scrollMarginTop: 116 }}
       >
         <div className="section-label">Clasificación</div>
-        <h2 className="section-title">¿Qué tipo de operación tiene usted?</h2>
+        <h2 className="section-title">¿Cuál es su caso?</h2>
         <p className="section-sub">
-          La ley hondureña clasifica la operación por la técnica que usa, no por su
-          tamaño. Identifique su caso:
+          La ley se fija en cómo trabaja usted, no en el tamaño de su operación.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mt-10">
           {CLASIFICACION.map((card) => (
-            <div key={card.condicion} style={CARD_STYLE}>
-              <div style={EYEBROW_STYLE}>{card.condicion}</div>
+            <div key={card.pregunta} style={CARD_STYLE}>
+              <div style={EYEBROW_STYLE}>{card.categoria}</div>
               <h3
                 style={{
                   fontFamily: 'var(--font-display)',
@@ -209,17 +186,8 @@ export default function LandingPage() {
                   letterSpacing: '-0.01em',
                 }}
               >
-                {card.categoria}
+                {card.pregunta}
               </h3>
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 12,
-                  color: 'var(--slate)',
-                }}
-              >
-                {card.cita}
-              </div>
               <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7, flexGrow: 1 }}>
                 {card.cuerpo}
               </p>
@@ -240,22 +208,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* QUÉ HACE LA PLATAFORMA */}
+      {/* EN QUÉ LE ACOMPAÑAMOS */}
       <section
         id="servicios"
         className="mape-section"
         style={{ background: 'var(--bg)', borderBottom: '1px solid var(--border)', scrollMarginTop: 116 }}
       >
-        <div className="section-label">Qué hace la plataforma</div>
-        <h2 className="section-title">Del expediente a la trazabilidad del oro.</h2>
-        <p className="section-sub" style={{ maxWidth: 680 }}>
-          Una sola entidad. {RAZON_SOCIAL} {ROL_CHT} MAPE.LEGAL no compra, no vende ni
-          intermedia oro: es un marketplace abierto, sin exclusividad de compra.
-        </p>
+        <div className="section-label">En qué le acompañamos</div>
+        <h2 className="section-title">Del permiso al rastro de su oro.</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 mt-12">
           {SERVICIOS.map((bloque) => (
             <div key={bloque.titulo} style={CARD_STYLE}>
-              <div style={EYEBROW_STYLE}>{bloque.entidad}</div>
               <h3
                 style={{
                   fontFamily: 'var(--font-display)',
@@ -285,24 +248,9 @@ export default function LandingPage() {
             </div>
           ))}
         </div>
-
-        {/* Nota legal permanente — pie de la sección de trazabilidad */}
-        <div
-          style={{
-            marginTop: 28,
-            padding: 'clamp(16px, 3vw, 20px)',
-            background: 'var(--concrete)',
-            border: '1px solid var(--border)',
-            borderRadius: 12,
-          }}
-        >
-          <p style={{ fontSize: 13, color: 'var(--t2)', lineHeight: 1.7 }}>
-            {CERTIFICADO_ORIGEN_NOTA}
-          </p>
-        </div>
       </section>
 
-      {/* QUIÉNES SOMOS */}
+      {/* QUIÉNES SOMOS — una sola declaración; el detalle vive en /quienes-somos */}
       <section
         id="quienes-somos"
         className="mape-section"
@@ -310,120 +258,45 @@ export default function LandingPage() {
       >
         <div className="section-label">Quiénes somos</div>
         <h2 className="section-title">Quién está detrás de MAPE.LEGAL.</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 mt-10 items-start">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 640 }}>
-            <p style={{ fontSize: 16, color: 'var(--t2)', lineHeight: 1.7 }}>
-              {RAZON_SOCIAL} (CHT) es titular, desarrolladora y operadora de la plataforma
-              MAPE.LEGAL. Presta servicios legales y mineros a los productores artesanales y
-              de pequeña minería: expedientes, titulación, sociedad minera y representación.
-            </p>
-            <p style={{ fontSize: 16, color: 'var(--t2)', lineHeight: 1.7 }}>
-              {IDENTIDAD_FONDOS_TARIFAS} {POSICIONAMIENTO_PLATAFORMA}
-            </p>
-            <p style={{ fontSize: 16, color: 'var(--t2)', lineHeight: 1.7 }}>
-              La plataforma hace cuatro cosas:
-            </p>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingLeft: 18 }}>
-              {QUE_HACE_PLATAFORMA.map((item) => (
-                <li key={item} style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div
-              style={{
-                padding: 'clamp(16px, 3vw, 20px)',
-                background: 'var(--concrete)',
-                border: '1px solid var(--border)',
-                borderRadius: 12,
-              }}
-            >
-              <div style={{ ...EYEBROW_STYLE, marginBottom: 8 }}>Conflicto de interés</div>
-              <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{CONFLICTO_INTERES_CHT}</p>
-            </div>
-          </div>
-
-          {/* Tarjeta estática del precio informativo — sin fetch; el número vive en /precios */}
-          <div
+        <div style={{ maxWidth: 720, display: 'flex', flexDirection: 'column', gap: 18, marginTop: 24 }}>
+          <p style={{ fontSize: 16, color: 'var(--t2)', lineHeight: 1.7 }}>
+            {RAZON_SOCIAL} (CHT) {ROL_CHT}
+          </p>
+          <Link
+            href="/quienes-somos"
             style={{
-              ...CARD_STYLE,
-              background: 'color-mix(in oklch, var(--moss) 7%, white)',
-              border: '1px solid color-mix(in oklch, var(--moss) 28%, white)',
+              color: 'var(--moss)',
+              fontSize: 15,
+              fontWeight: 600,
+              textDecoration: 'none',
+              alignSelf: 'flex-start',
             }}
           >
-            <div style={EYEBROW_STYLE}>{ROTULO_PRECIO_INFORMATIVO} · {SOLO_INFORMATIVO}</div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 20,
-                fontWeight: 600,
-                color: 'var(--ink)',
-                letterSpacing: '-0.01em',
-              }}
-            >
-              Lempiras por gramo de oro fino, con fuente y fecha, sin ningún factor de compra.
-            </h3>
-            <p
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 13,
-                lineHeight: 1.7,
-                color: 'var(--t1)',
-                background: 'var(--bg)',
-                border: '1px solid var(--border)',
-                borderRadius: 8,
-                padding: '12px 14px',
-              }}
-            >
-              {FORMULA_PRECIO_INFORMATIVO}
-            </p>
-            <p style={{ fontSize: 13, color: 'var(--t2)', lineHeight: 1.7, flexGrow: 1 }}>
-              {AVISO_PRECIO_INFORMATIVO}
-            </p>
-            <Link
-              href="/precios"
-              style={{
-                color: 'var(--moss)',
-                fontSize: 14,
-                fontWeight: 600,
-                textDecoration: 'none',
-                alignSelf: 'flex-start',
-              }}
-            >
-              Ver el precio informativo del día →
-            </Link>
-          </div>
+            Conozca qué hacemos y qué no →
+          </Link>
         </div>
       </section>
 
-      {/* LA BRECHA REGULATORIA */}
+      {/* EQUIPO MECÁNICO = PEQUEÑA MINERÍA */}
       <section
         id="brecha"
         className="mape-section"
         style={{ background: 'var(--bg-soft)', borderBottom: '1px solid var(--border)', scrollMarginTop: 116 }}
       >
-        <div className="section-label">La brecha regulatoria</div>
+        <div className="section-label">Lo que dice la ley</div>
         <h2 className="section-title">
-          Quien usa medios mecánicos ya no es minero artesanal.
+          Si usa equipo mecánico, la ley ya no lo trata como minero artesanal.
         </h2>
         <div style={{ maxWidth: 720, display: 'flex', flexDirection: 'column', gap: 18, marginTop: 24 }}>
           <p style={{ fontSize: 16, color: 'var(--t2)', lineHeight: 1.7 }}>
-            La Ley General de Minería distingue dos regímenes. La minería artesanal usa
-            técnicas exclusivamente manuales y se autoriza por permiso municipal dentro
-            de áreas delimitadas (Art. 89). La pequeña minería usa medios mecánicos
-            sencillos —tromel, zaranda, bomba— y requiere permiso ante INHGEOMIN
-            (Arts. 86–87 de la Ley; Art. 4 del Reglamento Especial MAPE).
+            La ley distingue dos casos. La minería artesanal se hace solo con herramienta de
+            mano y se autoriza con un permiso municipal. La pequeña minería usa equipo
+            mecánico sencillo —tromel, zaranda, bomba— y necesita un permiso de INHGEOMIN.
           </p>
           <p style={{ fontSize: 16, color: 'var(--t2)', lineHeight: 1.7 }}>
-            En la práctica, la mayoría de los operadores que hoy trabajan con medios
-            mecánicos no encajan en el régimen artesanal y no cuentan con permiso de
-            pequeña minería: operan sin derecho minero.
-          </p>
-          <p style={{ fontSize: 16, color: 'var(--t2)', lineHeight: 1.7 }}>
-            Esa brecha tiene consecuencias concretas. El Art. 34 del Reglamento Especial
-            MAPE penaliza los actos de comercio sobre producción sin derecho minero, y
-            el Art. 38 de la Ley hace responsable solidario a quien compra sin verificar
-            el origen. Cerrar la brecha empieza por el expediente correcto.
+            Muchos operadores trabajan hoy con equipo mecánico sin ese permiso. Sin derecho
+            minero, la producción no se puede vender de forma legal. El primer paso es armar
+            bien el expediente.
           </p>
           <Link
             href="/pequena-mineria"

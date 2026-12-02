@@ -16,10 +16,7 @@ import LivePricesWidget, {
 } from '@/components/precios/LivePricesWidget';
 import KaratPricesTable from '@/components/precios/KaratPricesTable';
 import PriceHistoryChart from '@/components/precios/PriceHistoryChart';
-import {
-  AVISO_PRECIO_INFORMATIVO,
-  PRECIOS_REFERENCIA_COMERCIAL,
-} from '@/lib/content/copy-legal';
+import { PRECIOS_REFERENCIA_COMERCIAL } from '@/lib/content/copy-legal';
 
 type Lang = 'es' | 'en';
 
@@ -130,15 +127,15 @@ export default function PreciosClient() {
             }}
           >
             {t(
-              'Consulta el precio internacional del oro, su conversión a lempiras por gramo de oro fino con el tipo de cambio de compra del Banco Central de Honduras (BCH) y la fecha de cada dato. Solo informativo, sin ningún factor de compra: MAPE.LEGAL no compra, no vende ni intermedia oro ni administra fondos.',
-              'Check the international gold price, its conversion to lempiras per gram of fine gold at the Central Bank of Honduras (BCH) buying exchange rate, and the date of each figure. Informative only, with no buying factor: MAPE.LEGAL does not buy, sell or broker gold and does not manage funds.',
+              'Aquí puede ver el precio internacional del oro y cuánto es en lempiras por gramo de oro fino, con el tipo de cambio de compra del Banco Central de Honduras (BCH) y la fecha de cada dato. Sirve para comparar la oferta que usted reciba.',
+              'Here you can see the international gold price and what it comes to in lempiras per gram of fine gold, at the Central Bank of Honduras (BCH) buying exchange rate, with the date of each figure. Use it to compare any offer you receive.',
             )}
           </p>
           <p style={{ marginTop: 10, fontSize: 14, lineHeight: 1.6 }}>
             <Link href="/precio" style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>
               {t(
                 `${PRECIOS_REFERENCIA_COMERCIAL} →`,
-                'Informative price, public formula and notice →',
+                'How the informative price is calculated →',
               )}
             </Link>
           </p>
@@ -169,12 +166,12 @@ export default function PreciosClient() {
                   marginBottom: 4,
                 }}
               >
-                {t('¿Consultas sobre el precio informativo?', 'Questions about the informative price?')}
+                {t('¿Tiene dudas sobre el precio?', 'Questions about the price?')}
               </div>
               <div style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.5 }}>
                 {t(
-                  'Escribinos por WhatsApp si tenés dudas sobre cómo se calcula el precio informativo, la fórmula publicada o la conversión por kilates. Es información general, sin oferta ni intermediación.',
-                  'Message us on WhatsApp with questions about how the informative price is calculated, the published formula or the karat conversion. General information only — no offer or brokerage.',
+                  'Escríbanos por WhatsApp si tiene dudas sobre cómo se calcula el precio o sobre la conversión por kilates. Es información general: no hacemos ofertas ni intermediamos ventas.',
+                  'Message us on WhatsApp with questions about how the price is calculated or about the karat conversion. General information only: we make no offers and broker no sales.',
                 )}
               </div>
             </div>
@@ -201,11 +198,8 @@ export default function PreciosClient() {
             </a>
           </div>
 
-          {/* Aviso literal del precio informativo (DEC-2026-11-26-1). ES-only:
-              texto con consecuencia jurídica, importado de copy-legal. */}
-          <p style={{ marginTop: 16, fontSize: 13, lineHeight: 1.7, color: 'var(--t3)' }}>
-            {AVISO_PRECIO_INFORMATIVO}
-          </p>
+          {/* El aviso literal del precio informativo va UNA sola vez en la
+              página: junto a la cifra, dentro de LivePricesWidget. */}
 
           {/* Fuentes y actualización — al final de la página por pedido del
               operador: la procedencia sigue publicada (contrato de
@@ -216,9 +210,7 @@ export default function PreciosClient() {
         </div>
       </section>
 
-      {/* FOOTER — el compartido: la página que publica el precio informativo
-          debe llevar las notas legales (registro de comercializador, nota
-          del Certificado de Origen, aviso de plataforma). ES-only. */}
+      {/* FOOTER — el compartido: descargo corto + enlace al aviso legal. ES-only. */}
       <SiteFooter />
 
       {/* María — chat widget */}

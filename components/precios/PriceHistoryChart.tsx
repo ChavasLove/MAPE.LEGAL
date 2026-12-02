@@ -23,8 +23,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AVISO_PRECIO_INFORMATIVO,
-  EN_IMPLEMENTACION,
   ETIQUETA_TIPO_CAMBIO,
   FUENTE_TIPO_CAMBIO,
   ROTULO_PRECIO_INFORMATIVO,
@@ -604,8 +602,8 @@ export default function PriceHistoryChart({ lang }: Props) {
         >
           {METRICS_LEMPIRAS.has(metricKey) && puntosConBch < 2
             ? t(
-                `${EN_IMPLEMENTACION}: la serie histórica en lempiras se construye solo con días cuyo tipo de cambio de compra proviene del BCH (hoy ${puntosConBch}). No se reconstruye con otra fuente. Mientras tanto puede consultar la serie del oro internacional en USD/oz.`,
-                `${EN_IMPLEMENTACION}: the historical series in lempiras is built only from days whose buying exchange rate came from the BCH (today ${puntosConBch}). It is not reconstructed from any other source. Meanwhile, see the international gold series in USD/oz.`,
+                `El historial en lempiras todavía se está construyendo: solo usa días con tipo de cambio de compra del BCH (hoy ${puntosConBch}) y no se rellena con otra fuente. Mientras tanto puede ver el historial del oro internacional en USD/oz.`,
+                `The history in lempiras is still being built: it only uses days with the BCH buying exchange rate (today ${puntosConBch}) and is not filled in from any other source. Meanwhile, see the international gold history in USD/oz.`,
               )
             : t(
                 'Aún no hay suficientes datos registrados en este rango. El historial crece un punto por día con la captura de las 8:00 a.m.',
@@ -794,14 +792,6 @@ export default function PriceHistoryChart({ lang }: Props) {
                 'One point per day — the 8:00 a.m. (Honduras) capture. Markets close on weekends.',
               )}
             </span>
-            {metricKey === 'lps_fino' && (
-              <>
-                <br />
-                <span role="note" style={{ fontFamily: 'var(--font-body)', color: 'var(--t2)', fontSize: 12 }}>
-                  {AVISO_PRECIO_INFORMATIVO}
-                </span>
-              </>
-            )}
           </div>
           <button
             type="button"

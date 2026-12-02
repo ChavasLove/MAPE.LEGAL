@@ -7,23 +7,19 @@ import Link from 'next/link'
 import MariaWidget from '@/components/landing/MariaWidget'
 import PublicNav from '@/components/landing/PublicNav'
 import SiteFooter from '@/components/landing/SiteFooter'
-import {
-  CERTIFICADO_ORIGEN_NOTA,
-  MERCADOS_ACCESO,
-  RAZON_SOCIAL,
-} from '@/lib/content/copy-legal'
+import { CERTIFICADO_ORIGEN_NOTA, MERCADOS_ACCESO } from '@/lib/content/copy-legal'
 
 export const metadata: Metadata = {
-  title: 'Acceso a mercados que exigen Certificado de Origen oficial y debida diligencia',
+  title: 'Compradores que piden demostrar de dónde sale el oro',
   description:
-    'El oro sin cadena de custodia documentada queda fuera de las cadenas de suministro con debida diligencia. Qué exige un comprador aguas abajo y cómo el sello complementario de trazabilidad se verifica públicamente.',
+    'Hay compradores que solo reciben oro si se puede demostrar de dónde sale. Qué piden y cómo MAPE.LEGAL ayuda a tener esa prueba en orden. Cualquiera puede comprobar un sello en este sitio.',
   alternates: { canonical: '/mercados' },
   openGraph: {
     type: 'website',
     locale: 'es_HN',
-    title: 'Acceso a mercados que exigen Certificado de Origen oficial · MAPE.LEGAL',
+    title: 'Compradores que piden demostrar el origen del oro · MAPE.LEGAL',
     description:
-      'Certificado de Origen oficial y trazabilidad verificable para oro de pequeña minería en Honduras: la llave hacia cadenas de suministro con debida diligencia.',
+      'Certificado de Origen oficial y documentos en orden para el oro de pequeña minería en Honduras.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -53,28 +49,28 @@ const CARD: React.CSSProperties = {
 }
 
 const EXIGENCIAS_COMPRADOR = [
-  'Identificación del titular y de su derecho minero.',
-  'Coordenadas del sitio de extracción.',
-  'Evidencia fotográfica georreferenciada de la operación.',
-  'Certificación de Procedencia o Certificado de Origen oficial, emitido por el titular y autenticado por la Autoridad Minera o Municipal.',
-  'Registro documental de la transacción.',
+  'Quién es el titular y cuál es su derecho minero.',
+  'Dónde está el sitio de extracción, con sus coordenadas.',
+  'Fotos de la operación tomadas en el sitio, con ubicación y fecha.',
+  'El Certificado de Origen o Certificación de Procedencia oficial, emitido por el titular y autenticado por la Autoridad Minera o Municipal.',
+  'Un registro escrito de la venta.',
 ] as const
 
 const PRODUCE_MAPE = [
   {
-    titulo: 'Índice de legalidad por unidad minera',
+    titulo: 'Revisión de legalidad de cada mina',
     cuerpo:
-      'Cinco componentes verificados por unidad: tierra, permiso INHGEOMIN, licencia ambiental, permiso municipal y documentación de procedencia.',
+      'Revisamos cinco cosas en cada mina: la tierra, el permiso de INHGEOMIN, la licencia ambiental, el permiso municipal y los documentos de origen.',
   },
   {
     titulo: 'Expediente digital',
     cuerpo:
-      'Documentos, coordenadas y evidencia de cada unidad minera en un expediente que sobrevive a la transacción individual.',
+      'Los documentos, las coordenadas y las fotos de cada mina quedan guardados en un solo expediente, que sirve para esta venta y para las siguientes.',
   },
   {
-    titulo: 'Verificación pública del sello complementario',
+    titulo: 'Un sello que cualquiera puede comprobar',
     cuerpo:
-      'Cada registro del sello tiene un número consultable por cualquier tercero en la página de verificación de este sitio, sin exponer datos personales del productor. La consulta no sustituye el documento oficial de procedencia.',
+      'Cada sello tiene un número. Cualquier persona puede escribirlo en este sitio y ver si está registrado y en qué estado, sin que aparezcan datos personales del productor.',
   },
 ] as const
 
@@ -89,28 +85,26 @@ export default function MercadosPage() {
           {MERCADOS_ACCESO}
         </h1>
         <p className="section-sub" style={{ maxWidth: 680 }}>
-          La exigencia del Certificado de Origen oficial y de la debida diligencia no la
-          impone la plataforma MAPE.LEGAL, operada por {RAZON_SOCIAL}, ni la autoridad
-          hondureña al minero: la imponen los mercados compradores que aplican debida
-          diligencia sobre su cadena de suministro. Ese documento oficial, con trazabilidad
-          verificable, es la llave para entrar.
+          Hay compradores que solo reciben oro si se puede demostrar de dónde sale.
+          Nosotros le ayudamos a tener esa prueba en orden.
         </p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 56, maxWidth: 760, marginTop: 48 }}>
-          {/* MARCO */}
+          {/* POR QUÉ IMPORTA */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h2 style={SECTION_TITLE}>El marco de referencia.</h2>
+            <h2 style={SECTION_TITLE}>Por qué importa.</h2>
             <p style={BODY}>
-              El oro sin cadena de custodia documentada queda fuera de las cadenas de
-              suministro que aplican debida diligencia. No importa su ley ni su pureza:
-              sin origen demostrable, el material no entra. La barrera es del mercado
-              comprador; el operador que documenta su origen la convierte en ventaja.
+              Esa exigencia no la pone la plataforma ni se la pone la autoridad al minero: la
+              ponen los propios compradores, que deben revisar de dónde viene el oro que
+              reciben. No importa qué tan puro sea: si no se puede demostrar su origen, ese
+              oro no entra. Quien tiene sus documentos en orden convierte esa barrera en una
+              ventaja.
             </p>
           </section>
 
-          {/* QUÉ EXIGE UN COMPRADOR */}
+          {/* QUÉ PIDEN */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h2 style={SECTION_TITLE}>Qué exige un comprador aguas abajo.</h2>
+            <h2 style={SECTION_TITLE}>Qué piden esos compradores.</h2>
             <div style={CARD}>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingLeft: 18 }}>
                 {EXIGENCIAS_COMPRADOR.map((item) => (
@@ -122,9 +116,9 @@ export default function MercadosPage() {
             </div>
           </section>
 
-          {/* CÓMO LO PRODUCE MAPE.LEGAL */}
+          {/* CÓMO AYUDA MAPE.LEGAL */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h2 style={SECTION_TITLE}>Cómo lo produce MAPE.LEGAL.</h2>
+            <h2 style={SECTION_TITLE}>Cómo le ayudamos.</h2>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               {PRODUCE_MAPE.map((bloque) => (
                 <div key={bloque.titulo} style={CARD}>
@@ -144,7 +138,7 @@ export default function MercadosPage() {
               ))}
             </div>
             <p style={BODY}>
-              Puede verificar cualquier número de registro del sello complementario en{' '}
+              Cualquiera puede comprobar un sello en{' '}
               <Link href="/verificar" style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>
                 mape.legal/verificar
               </Link>
@@ -152,7 +146,7 @@ export default function MercadosPage() {
             </p>
           </section>
 
-          {/* NOTA DE ENCUADRE */}
+          {/* NOTA DE ENCUADRE — una vez */}
           <div
             style={{
               ...CARD,
@@ -160,9 +154,9 @@ export default function MercadosPage() {
             }}
           >
             <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>
-              El acceso a estos mercados depende del cumplimiento del operador, no de una
-              relación preferente con comprador alguno ni con la plataforma. MAPE.LEGAL no
-              compra, no vende ni intermedia oro. {CERTIFICADO_ORIGEN_NOTA}
+              Entrar a estos mercados depende de que el operador cumpla, no de tener una
+              relación preferente con ningún comprador ni con la plataforma.{' '}
+              {CERTIFICADO_ORIGEN_NOTA}
             </p>
           </div>
         </div>

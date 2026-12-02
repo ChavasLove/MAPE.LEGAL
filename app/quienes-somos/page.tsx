@@ -13,35 +13,26 @@ import {
   ALIANZAS_ITEMS,
   ALIANZAS_NOTA,
   ALIANZAS_TITULO,
-  AVISO_PLATAFORMA,
   CONFLICTO_INTERES_CHT,
   CONTACTO,
-  EN_IMPLEMENTACION,
   ESTANDAR_NATURALEZA,
   IDENTIDAD_FONDOS_TARIFAS,
   POSICIONAMIENTO_PLATAFORMA,
   RAZON_SOCIAL,
-  ROL_CHT,
 } from '@/lib/content/copy-legal'
-import {
-  ALINEACION_OCDE_LBMA,
-  CADENA_DESCRIPCION_PUBLICA,
-  CANAL_CORRECCIONES,
-  ESTANDAR_ESTADO,
-  ESTANDAR_VERSION,
-} from '@/lib/content/estandar'
+import { CANAL_CORRECCIONES, ESTANDAR_ROTULO_BORRADOR } from '@/lib/content/estandar'
 
 export const metadata: Metadata = {
   title: 'Quiénes somos',
   description:
-    'Corporación Hondureña Tenka, S.A. (CHT) desarrolla y es titular de la plataforma MAPE.LEGAL y de su estándar abierto de debida diligencia. CHT no compra ni vende mineral, no administra fondos y cobra tarifas fijas o por servicio.',
+    'Corporación Hondureña Tenka, S.A. (CHT) desarrolla y opera la plataforma MAPE.LEGAL y su estándar abierto de trazabilidad. No compra ni vende oro, no administra fondos y cobra tarifas fijas o por servicio.',
   alternates: { canonical: '/quienes-somos' },
   openGraph: {
     type: 'website',
     locale: 'es_HN',
     title: 'Quiénes somos · MAPE.LEGAL',
     description:
-      'Quién desarrolla y es titular de la plataforma y del estándar privado de debida diligencia, qué hace y qué no, y cómo señalar una corrección.',
+      'Quién está detrás de la plataforma y del estándar, qué hace y qué no, y cómo avisar de un error.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -75,20 +66,17 @@ const EYEBROW: React.CSSProperties = {
 }
 
 const QUE_HACE = [
-  'Desarrolla y mantiene la plataforma MAPE.LEGAL y su estándar abierto de debida diligencia, alineado con las guías de la OCDE y de la LBMA.',
-  'Lleva el registro de fuentes y la cadena de custodia por lote, con eventos encadenados por hash.',
-  'Presta servicios legales y mineros a los productores artesanales y de pequeña minería, por tarifas fijas o por servicio.',
-  'Publica el precio informativo del oro y, en implementación, el marketplace abierto donde cada participante publica su producción estimada y sus precios.',
-  'Publica la estructura del estándar, la política de cadena y el resumen de auditoría cuando exista.',
+  'Desarrolla y mantiene la plataforma MAPE.LEGAL y su estándar abierto de trazabilidad.',
+  'Lleva el registro de las fuentes del mineral y del recorrido de cada lote: cada lote deja una secuencia de pasos; nada se borra, una corrección es un paso nuevo.',
+  'Presta servicios legales y mineros a los productores artesanales y de pequeña minería.',
+  'Publica cada día un precio informativo del oro.',
+  'Publica el estándar, la política de cadena y, cuando exista, el resumen de la auditoría externa.',
 ] as const
 
 const QUE_NO_HACE = [
-  'No compra, no vende ni intermedia oro.',
-  'No administra fondos de nadie.',
-  'No cobra en función del valor ni del volumen del oro: sus tarifas son fijas o por servicio.',
-  'No carga los precios de compra o venta de los participantes del marketplace y no da a ningún comprador un trato preferente o exclusivo.',
+  'No da trato preferente ni exclusivo a ningún comprador.',
   'No es autoridad: no otorga permisos ni autentica certificados de origen.',
-  'No cuenta con aval, certificación ni convenio de INHGEOMIN, SERNA, el BCH ni ningún organismo.',
+  'No tiene aval, certificación ni convenio de INHGEOMIN, SERNA, el BCH ni ningún organismo.',
   'No garantiza el resultado de ningún trámite ante la Autoridad Minera.',
 ] as const
 
@@ -104,18 +92,13 @@ export default function QuienesSomosPage() {
         </h1>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 48, maxWidth: 760, marginTop: 40 }}>
-          {/* Identidad */}
+          {/* Identidad — la declaración económica se dice UNA vez */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Una sola titular.</h2>
+            <h2 style={SECTION_TITLE}>Una sola empresa.</h2>
             <p style={BODY}>
-              {RAZON_SOCIAL} (CHT) {ROL_CHT}
+              {RAZON_SOCIAL} (CHT) es titular, desarrolladora y operadora de la plataforma
+              MAPE.LEGAL, y presta servicios legales y mineros a los productores.
             </p>
-            <p style={BODY}>
-              CHT desarrolla y es titular del estándar abierto de debida diligencia MAPE.LEGAL,
-              {' '}{ALINEACION_OCDE_LBMA.toLowerCase()} como referencias de diseño.
-              El estándar se publica hoy como borrador (versión {ESTANDAR_VERSION}; {ESTANDAR_ESTADO.toLowerCase()}).
-            </p>
-            <p style={BODY}>{AVISO_PLATAFORMA}</p>
             <div style={{ ...CARD, background: 'var(--concrete)' }}>
               <p style={{ fontSize: 14, color: 'var(--ink)', lineHeight: 1.7, fontWeight: 500 }}>{IDENTIDAD_FONDOS_TARIFAS}</p>
             </div>
@@ -126,28 +109,24 @@ export default function QuienesSomosPage() {
             <h2 style={SECTION_TITLE}>Para qué existe la plataforma.</h2>
             <p style={BODY}>{POSICIONAMIENTO_PLATAFORMA}</p>
             <p style={BODY}>
-              La plataforma sirve a la debida diligencia de {CADENA_DESCRIPCION_PUBLICA}.
-              Registra las fuentes del mineral, la custodia de cada lote, los pagos bancarios y
-              los consentimientos de acceso al expediente. Así, un lote de oro llega a su
-              destino con el origen documentado y verificable, sea cual sea el comprador que el
-              productor elija.
-            </p>
-            <p style={BODY}>
-              El marketplace de publicaciones de producción y precios de los participantes está{' '}
-              <Link href="/publicaciones" style={{ color: 'var(--moss)' }}>
-                {EN_IMPLEMENTACION.toLowerCase()}
-              </Link>
-              . El estándar es abierto: las municipalidades pueden adoptarlo (ver{' '}
-              <Link href="/municipalidades" style={{ color: 'var(--moss)' }}>
-                Para municipalidades
-              </Link>
-              ).
+              La plataforma guarda de dónde sale el mineral, por qué manos pasa cada lote, los
+              pagos por banco y las autorizaciones del productor para que otros vean su
+              expediente. Así, un lote de oro llega a su destino con el origen documentado,
+              sea cual sea el comprador que el productor elija.
             </p>
             <p style={BODY}>{ESTANDAR_NATURALEZA}</p>
             <p style={BODY}>
-              Estructura, versión y mapeo del estándar:{' '}
+              El estándar se publica hoy como borrador ({ESTANDAR_ROTULO_BORRADOR.toLowerCase()}):{' '}
               <Link href="/estandar" style={{ color: 'var(--moss)' }}>
-                /estandar
+                ver el estándar
+              </Link>
+              . El espacio de{' '}
+              <Link href="/publicaciones" style={{ color: 'var(--moss)' }}>
+                publicaciones de los participantes
+              </Link>{' '}
+              todavía no está abierto. Las municipalidades pueden adoptar el estándar:{' '}
+              <Link href="/municipalidades" style={{ color: 'var(--moss)' }}>
+                Para municipalidades
               </Link>
               .
             </p>
@@ -182,7 +161,7 @@ export default function QuienesSomosPage() {
 
           {/* Conflicto de interés — texto literal */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Declaración de conflicto de interés.</h2>
+            <h2 style={SECTION_TITLE}>Conflicto de interés.</h2>
             <div
               style={{
                 ...CARD,
@@ -208,19 +187,20 @@ export default function QuienesSomosPage() {
 
           {/* Correcciones */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Cómo señalar una corrección.</h2>
+            <h2 style={SECTION_TITLE}>Cómo avisar de un error.</h2>
             <p style={BODY}>
-              Cualquier persona puede señalar un error en el contenido de este sitio o en un
-              registro público del sello. Escriba a{' '}
+              Cualquier persona puede avisar de un error en este sitio o en un registro público
+              del sello. Escriba a{' '}
               <a href={`mailto:${CANAL_CORRECCIONES}`} style={{ color: 'var(--moss)' }}>
                 {CANAL_CORRECCIONES}
               </a>
-              . Toda corrección queda registrada con fecha; el dato anterior no se borra.
+              . Toda corrección queda anotada con su fecha; el dato anterior no se borra.
             </p>
             <p style={{ fontSize: 13, color: 'var(--t3)', lineHeight: 1.7 }}>
-              Atención por WhatsApp: {CONTACTO.whatsapp}. Notas legales completas en{' '}
+              También atendemos por WhatsApp: {CONTACTO.whatsapp}. El texto legal completo está
+              en el{' '}
               <Link href="/aviso-legal" style={{ color: 'var(--moss)' }}>
-                /aviso-legal
+                aviso legal
               </Link>
               .
             </p>

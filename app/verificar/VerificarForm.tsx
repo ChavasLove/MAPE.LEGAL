@@ -30,7 +30,7 @@ export default function VerificarForm() {
       }}
     >
       <label htmlFor="numero" style={{ display: 'none' }}>
-        Número de certificado
+        Número de sello
       </label>
       <input
         id="numero"
@@ -38,7 +38,7 @@ export default function VerificarForm() {
         type="text"
         required
         maxLength={64}
-        placeholder="Número de certificado"
+        placeholder="Número de sello"
         value={numero}
         onChange={(e) => setNumero(e.target.value)}
         style={{
