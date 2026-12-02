@@ -98,7 +98,7 @@ export default function PriceTickerBar({ lang }: Props) {
     },
     { label: t('Oro internacional', 'Intl. gold'), value: data?.oro_usd_oz != null ? `$${fmt(data.oro_usd_oz, 0)}/oz` : '—' },
     { label: t('Oro Lps', 'Gold Lps'), value: data?.oro_lps_oz != null ? `L ${fmt(data.oro_lps_oz, 0)}/oz` : '—' },
-    { label: t('USD compra BCH', 'USD BCH buying rate'), value: tcBch != null ? `L ${fmt(tcBch, 2)}` : '—' },
+    { label: t('Tipo de cambio de compra del BCH', 'BCH buying exchange rate'), value: tcBch != null ? `L ${fmt(tcBch, 2)}` : '—' },
   ];
 
   return (

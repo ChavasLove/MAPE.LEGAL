@@ -13,25 +13,23 @@ import SiteFooter from '@/components/landing/SiteFooter'
 import {
   CADENA_DESCRIPCION_PUBLICA,
   CANAL_CORRECCIONES,
-  ESTANDAR_AVISO_BORRADOR,
-  POLITICA_CADENA_ESTADO,
-  POLITICA_CADENA_FECHA,
+  POLITICA_CADENA_AVISO_BORRADOR,
+  POLITICA_CADENA_ROTULO_BORRADOR,
   POLITICA_CADENA_SECCIONES,
-  POLITICA_CADENA_VERSION,
   REFERENCIAS_DISENO_NOTA,
 } from '@/lib/content/estandar'
 
 export const metadata: Metadata = {
   title: 'Política de cadena de suministro',
   description:
-    'Estructura y estado de la política de cadena de suministro del estándar privado MAPE.LEGAL: compromisos del Anexo II de la Guía OCDE adoptados como política privada. Borrador.',
+    'Los compromisos de quienes adoptan el estándar MAPE.LEGAL, siguiendo como referencia el Anexo II de la Guía de la OCDE. Borrador: el índice de temas está a la vista y el texto completo se publicará cuando esté aprobado.',
   alternates: { canonical: '/politica-de-cadena' },
   openGraph: {
     type: 'website',
     locale: 'es_HN',
     title: 'Política de cadena de suministro · MAPE.LEGAL',
     description:
-      'Compromisos de la cadena del oro de la minería artesanal y de pequeña escala, alineados con el Anexo II de la Guía OCDE como referencia de diseño, publicados como borrador con versión y fecha.',
+      'Compromisos de la cadena del oro de la minería artesanal y de pequeña escala, alineados con el Anexo II de la Guía de la OCDE como referencia de diseño. Borrador.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -60,12 +58,6 @@ const MONO: React.CSSProperties = {
   color: 'var(--slate)',
 }
 
-function fmtFechaLarga(iso: string): string {
-  const d = new Date(`${iso}T00:00:00`)
-  if (Number.isNaN(d.getTime())) return iso
-  return d.toLocaleDateString('es-HN', { day: 'numeric', month: 'long', year: 'numeric' })
-}
-
 export default function PoliticaDeCadenaPage() {
   return (
     <>
@@ -76,10 +68,7 @@ export default function PoliticaDeCadenaPage() {
         <h1 className="section-title" style={{ maxWidth: 760 }}>
           Política de cadena de suministro.
         </h1>
-        <p style={{ ...MONO, marginTop: 12 }}>
-          Versión {POLITICA_CADENA_VERSION} · Fecha {fmtFechaLarga(POLITICA_CADENA_FECHA)} · Estado:{' '}
-          {POLITICA_CADENA_ESTADO}
-        </p>
+        <p style={{ ...MONO, marginTop: 12 }}>{POLITICA_CADENA_ROTULO_BORRADOR}</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 48, maxWidth: 800, marginTop: 40 }}>
           <div
@@ -103,15 +92,15 @@ export default function PoliticaDeCadenaPage() {
             >
               Borrador
             </div>
-            <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{ESTANDAR_AVISO_BORRADOR}</p>
+            <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{POLITICA_CADENA_AVISO_BORRADOR}</p>
           </div>
 
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Qué regula esta política.</h2>
+            <h2 style={SECTION_TITLE}>De qué trata.</h2>
             <p style={BODY}>
-              Los compromisos que asumen los actores de {CADENA_DESCRIPCION_PUBLICA} al adherirse
-              al estándar privado MAPE.LEGAL. Sigue la estructura del Anexo II de la Guía de
-              Debida Diligencia de la OCDE, adoptada como política privada de la cadena.{' '}
+              De los compromisos que asumen quienes participan en {CADENA_DESCRIPCION_PUBLICA}{' '}
+              cuando adoptan el estándar MAPE.LEGAL. Sigue el orden del Anexo II de la Guía de
+              Debida Diligencia de la OCDE, tomado como política privada de la cadena.{' '}
               {REFERENCIAS_DISENO_NOTA}
             </p>
             <p style={BODY}>
@@ -119,12 +108,12 @@ export default function PoliticaDeCadenaPage() {
               <Link href="/estandar" style={{ color: 'var(--moss)' }}>
                 estándar
               </Link>{' '}
-              y se versiona con él.
+              y cambia de versión junto con él.
             </p>
           </section>
 
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Estructura de la política.</h2>
+            <h2 style={SECTION_TITLE}>Índice de temas.</h2>
             <ol style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingLeft: 0, listStyle: 'none' }}>
               {POLITICA_CADENA_SECCIONES.map((s) => (
                 <li key={s.numero} style={CARD}>
@@ -145,21 +134,23 @@ export default function PoliticaDeCadenaPage() {
                     </h3>
                   </div>
                   <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7, marginTop: 8 }}>{s.alcance}</p>
-                  <p style={{ ...MONO, fontSize: 12, marginTop: 8 }}>Texto: {s.texto}</p>
+                  {s.texto ? (
+                    <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7, marginTop: 8 }}>{s.texto}</p>
+                  ) : null}
                 </li>
               ))}
             </ol>
           </section>
 
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Correcciones.</h2>
+            <h2 style={SECTION_TITLE}>Para avisar de un error.</h2>
             <p style={BODY}>
-              Señale cualquier error a{' '}
+              Escriba a{' '}
               <a href={`mailto:${CANAL_CORRECCIONES}`} style={{ color: 'var(--moss)' }}>
                 {CANAL_CORRECCIONES}
               </a>
-              . Las versiones anteriores de la política permanecerán accesibles cuando exista
-              una nueva.
+              . Cuando haya una versión nueva de la política, las anteriores seguirán a la
+              vista.
             </p>
           </section>
         </div>

@@ -6,9 +6,8 @@ import TopoBand from '@/components/decor/TopoBand'
 import {
   RAZON_SOCIAL,
   ROL_TITULAR,
-  AVISO_PLATAFORMA,
   DOMICILIO_LINES,
-  PIE_NOTA_LEGAL,
+  PIE_DESCARGO,
 } from '@/lib/content/copy-legal'
 
 // Hotfix de neutralidad (11-nov-2026): la razón social del pie es la TITULAR y
@@ -35,7 +34,9 @@ const FOOTER_LINKS: Array<{ href: string; label: string }> = [
   { href: '/aviso-legal', label: 'Aviso legal' },
 ]
 
-export default function SiteFooter() {
+// `descargo={false}` solo en /aviso-legal: esa página ya contiene el texto
+// completo y no debe repetirlo en su propio pie.
+export default function SiteFooter({ descargo = true }: { descargo?: boolean } = {}) {
   return (
     <footer style={{ position: 'relative', display: 'block' }}>
       <TopoBand variant="dark" position="band" />
@@ -59,30 +60,29 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 11,
-              fontWeight: 600,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              color: 'var(--sand)',
-            }}
-          >
-            Notas legales
+        {descargo && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                color: 'var(--sand)',
+              }}
+            >
+              Aviso legal
+            </div>
+            {/* Un solo descargo corto; el texto largo vive en /aviso-legal. */}
+            <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', lineHeight: 1.6 }}>
+              {PIE_DESCARGO}{' '}
+              <Link href="/aviso-legal" style={{ color: 'var(--sand)', fontSize: 12 }}>
+                Leer el aviso legal completo.
+              </Link>
+            </p>
           </div>
-          {/* Nota legal del sello — completa, sin nombrar compradores. */}
-          <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', lineHeight: 1.6 }}>
-            {PIE_NOTA_LEGAL}{' '}
-            <Link href="/aviso-legal" style={{ color: 'var(--sand)', fontSize: 12 }}>
-              Aviso legal →
-            </Link>
-          </p>
-          <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', lineHeight: 1.6 }}>
-            {AVISO_PLATAFORMA}
-          </p>
-        </div>
+        )}
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div

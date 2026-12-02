@@ -13,32 +13,25 @@ import SiteFooter from '@/components/landing/SiteFooter'
 import {
   CERTIFICADO_ORIGEN_NOTA,
   CONTACTO,
-  EN_IMPLEMENTACION,
-  IDENTIDAD_FONDOS_TARIFAS,
   MUNICIPALIDADES_ADOPCION,
   MUNICIPALIDADES_BENEFICIOS,
   MUNICIPALIDADES_ESTADO_NOTA,
   MUNICIPALIDADES_INTRO,
   MUNICIPALIDADES_TITULO,
 } from '@/lib/content/copy-legal'
-import {
-  ALINEACION_OCDE_LBMA,
-  ESTANDAR_ESTADO,
-  ESTANDAR_VERSION,
-  REFERENCIAS_DISENO_NOTA,
-} from '@/lib/content/estandar'
+import { ESTANDAR_ROTULO_BORRADOR } from '@/lib/content/estandar'
 
 export const metadata: Metadata = {
   title: 'Para municipalidades — un estándar abierto de trazabilidad del oro',
   description:
-    'El estándar MAPE.LEGAL es abierto: cualquier municipalidad puede adoptarlo como herramienta de trazabilidad del oro de la minería artesanal y de pequeña escala de su territorio. Sin convenio con INHGEOMIN; no sustituye competencias de autoridad. En implementación.',
+    'El estándar MAPE.LEGAL es abierto: cualquier municipalidad puede adoptarlo para dar seguimiento al origen del oro de la minería artesanal y de pequeña escala de su territorio. Sin convenio con INHGEOMIN; no sustituye competencias de autoridad. En implementación.',
   alternates: { canonical: '/municipalidades' },
   openGraph: {
     type: 'website',
     locale: 'es_HN',
     title: 'Para municipalidades · MAPE.LEGAL',
     description:
-      'Un estándar abierto de trazabilidad del oro que los municipios pueden adoptar. Beneficio para el minero, la municipalidad y el Estado. En implementación.',
+      'Un estándar abierto de trazabilidad del oro que los municipios pueden adoptar. Beneficio para el minero, la municipalidad y el Estado. El procedimiento de adopción todavía se está construyendo.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -95,7 +88,7 @@ export default function MunicipalidadesPage() {
               border: '1px solid color-mix(in oklch, var(--amber) 30%, white)',
             }}
           >
-            <div style={{ ...EYEBROW, color: 'var(--amber)' }}>{EN_IMPLEMENTACION}</div>
+            <div style={{ ...EYEBROW, color: 'var(--amber)' }}>Todavía se está construyendo</div>
             <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{MUNICIPALIDADES_ESTADO_NOTA}</p>
           </div>
 
@@ -124,19 +117,18 @@ export default function MunicipalidadesPage() {
                 ))}
               </ul>
             </div>
-            <p style={BODY}>{IDENTIDAD_FONDOS_TARIFAS}</p>
           </section>
 
           {/* Qué es el estándar */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h2 style={SECTION_TITLE}>Qué es el estándar.</h2>
             <p style={BODY}>
-              Un estándar privado, voluntario y abierto de debida diligencia del origen y del
-              mercado de destino del oro, {ALINEACION_OCDE_LBMA.toLowerCase()} como referencias de
-              diseño. {REFERENCIAS_DISENO_NOTA} Se publica hoy como borrador (versión{' '}
-              {ESTANDAR_VERSION}; {ESTANDAR_ESTADO.toLowerCase()}) en{' '}
+              Un estándar privado, voluntario y abierto para documentar el origen del oro y su
+              camino hasta el mercado. Está alineado con las guías de la OCDE y de la LBMA
+              como referencia de diseño; eso no implica certificación, membresía ni aval. Hoy
+              se publica como borrador ({ESTANDAR_ROTULO_BORRADOR.toLowerCase()}):{' '}
               <Link href="/estandar" style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>
-                /estandar
+                ver el estándar
               </Link>
               .
             </p>
@@ -145,14 +137,14 @@ export default function MunicipalidadesPage() {
 
           {/* Contacto institucional */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Cómo iniciar la conversación.</h2>
+            <h2 style={SECTION_TITLE}>Cómo empezar la conversación.</h2>
             <p style={BODY}>
               Una municipalidad interesada puede escribir a{' '}
               <a href={CONTACTO.emailHref} style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>
                 {CONTACTO.email}
               </a>
-              . La respuesta describe el estado real del estándar y del procedimiento de
-              adopción; no compromete plazos ni resultados.
+              . Le contaremos en qué va el estándar y el procedimiento de adopción, sin
+              prometer plazos ni resultados.
             </p>
           </section>
         </div>

@@ -19,7 +19,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { RefreshCw } from 'lucide-react';
-import { VERSION_POLITICA_PRECIOS } from '@/lib/precio/calculo';
 import {
   AVISO_PRECIO_INFORMATIVO,
   DATO_NO_DISPONIBLE,
@@ -342,7 +341,7 @@ export default function LivePricesWidget({ lang, onData }: Props) {
               <p style={{ marginTop: 8, fontSize: 13, color: 'var(--t2)', lineHeight: 1.6 }}>
                 {tcBch == null
                   ? t(
-                      'El tipo de cambio de compra del BCH no está disponible en este momento. El precio en lempiras no se estima con otra fuente.',
+                      'El tipo de cambio de compra del BCH no está disponible en este momento. No calculamos el precio en lempiras con otra fuente.',
                       'The BCH buying exchange rate is not available right now. The price in lempiras is not estimated from any other source.',
                     )
                   : t(
@@ -361,11 +360,11 @@ export default function LivePricesWidget({ lang, onData }: Props) {
               }}
             >
               {t(
-                'Aplica sobre el contenido de oro fino, no sobre el peso bruto del material. ',
-                'Applies to the fine gold content, not the gross weight of the material. ',
+                'Es por gramo de oro fino, no por el peso bruto del material. ',
+                'It is per gram of fine gold, not per gross weight of the material. ',
               )}
               <Link href="/precio" style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>
-                {t('Fórmula y política de precios →', 'Formula and pricing policy →')}
+                {t('Cómo se calcula →', 'How it is calculated →')}
               </Link>
             </p>
             {/* Fórmula pública + fuente y fecha de los insumos (ES-only: texto
@@ -488,13 +487,13 @@ export function PriceSourcesPanel({
             color: 'var(--slate)',
           }}
         >
-          {t('Fuentes y actualización', 'Sources & update schedule')}
+          {t('De dónde salen los datos', 'Where the figures come from')}
         </span>
         {(data?.actualizado_hn || data?.consultado_hn) && (
           <span
             style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--t3)' }}
           >
-            {t('Última captura:', 'Last capture:')}{' '}
+            {t('Último dato:', 'Last data:')}{' '}
             {data?.actualizado_hn ?? data?.consultado_hn} {t('(Honduras)', '(Honduras)')}
           </span>
         )}
@@ -507,11 +506,11 @@ export function PriceSourcesPanel({
                   'International gold in Lempiras per gram of fine gold · informative only',
                 )}
                 fuente={t(
-                  `${FORMULA_PRECIO_INFORMATIVO}. Sin ningún factor de compra. Cálculo verificable conforme a la Política de publicación v${VERSION_POLITICA_PRECIOS}. ${AVISO_PRECIO_INFORMATIVO}`,
-                  `${FORMULA_PRECIO_INFORMATIVO}. No buying factor. Verifiable calculation per publication policy v${VERSION_POLITICA_PRECIOS}. ${AVISO_PRECIO_INFORMATIVO}`,
+                  `${FORMULA_PRECIO_INFORMATIVO}. No aplicamos descuentos ni porcentajes. Cualquiera puede repetir la cuenta con estos datos.`,
+                  `${FORMULA_PRECIO_INFORMATIVO}. No discounts or percentages are applied. Anyone can repeat the calculation with these figures.`,
                 )}
                 frecuencia={t(
-                  'El oro se captura una vez al día, a las 8:00 a.m. (Honduras), y no cambia durante el día. El tipo de cambio de compra del BCH se publica con su fecha de vigencia.',
+                  'El precio del oro se toma una vez al día, a las 8:00 a.m. (Honduras), y no cambia durante el día. El tipo de cambio de compra del BCH se muestra con su fecha.',
                   'Gold is captured once a day at 8:00 a.m. (Honduras) and does not change during the day. The BCH buying rate is shown with its effective date.',
                 )}
               />
@@ -520,17 +519,17 @@ export function PriceSourcesPanel({
                 fuente={
                   (oroFuente ??
                     t(
-                      'Precio internacional del oro (feed externo: goldapi.io, con respaldo de Yahoo Finance; captura diaria).',
-                      'International gold price (external feed: goldapi.io, with Yahoo Finance as backup; daily capture).',
+                      'El oro internacional se toma de un servicio de datos (hoy goldapi.io, con Yahoo Finance como respaldo).',
+                      'International gold comes from a data service (today goldapi.io, with Yahoo Finance as backup).',
                     )) +
                   ' ' +
                   t(
-                    'No es el precio oficial de la LBMA; la conexión a un precio LBMA oficial está pendiente.',
-                    'This is not the official LBMA price; a connection to an official LBMA price is pending.',
+                    'No es el precio oficial de la LBMA.',
+                    'This is not the official LBMA price.',
                   )
                 }
                 frecuencia={t(
-                  `Captura diaria a las 8:00 a.m. (Honduras)${data?.actualizado_hn ? ` · última: ${data.actualizado_hn}` : ''}. Los mercados cierran los fines de semana: sábado y domingo se conserva el cierre del viernes.`,
+                  `Se toma cada día a las 8:00 a.m. (Honduras)${data?.actualizado_hn ? ` · último dato: ${data.actualizado_hn}` : ''}. Los mercados cierran los fines de semana: sábado y domingo se mantiene el cierre del viernes.`,
                   `Captured daily at 8:00 a.m. (Honduras)${data?.actualizado_hn ? ` · last: ${data.actualizado_hn}` : ''}. Markets close on weekends: Saturday and Sunday keep Friday’s close.`,
                 )}
               />
@@ -543,12 +542,12 @@ export function PriceSourcesPanel({
                         `Buying exchange rate published by the ${tcFuente}${tcFecha ? `, effective ${tcFecha}` : ''}${data?.tipo_cambio_origen === 'respaldo' ? ' (last recorded value)' : ''}.`,
                       )
                     : t(
-                        `${ETIQUETA_TIPO_CAMBIO}: ${DATO_NO_DISPONIBLE}. No se sustituye por otra fuente ni se estima.`,
+                        `${ETIQUETA_TIPO_CAMBIO}: ${DATO_NO_DISPONIBLE}. No lo reemplazamos con otra fuente ni lo estimamos.`,
                         `${ETIQUETA_TIPO_CAMBIO}: data not available. It is not replaced by another source nor estimated.`,
                       )
                 }
                 frecuencia={t(
-                  'El BCH publica un tipo de cambio de referencia por día hábil; en fin de semana y feriados rige el último publicado.',
+                  'El BCH publica un tipo de cambio por día hábil; en fines de semana y feriados vale el último publicado.',
                   'The BCH publishes one reference rate per business day; on weekends and holidays the last published rate applies.',
                 )}
                 last

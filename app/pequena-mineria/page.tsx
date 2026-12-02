@@ -7,7 +7,6 @@ import MariaWidget from '@/components/landing/MariaWidget'
 import PublicNav from '@/components/landing/PublicNav'
 import SiteFooter from '@/components/landing/SiteFooter'
 import {
-  AVISO_RESOLUCIONES,
   CITAS_LEGALES,
   CONTACTO,
   RAZON_SOCIAL,
@@ -16,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: 'Permiso de pequeña minería en Honduras — requisitos INHGEOMIN y rutas legales',
   description:
-    'Cómo legalizar una mina de oro en Honduras: requisitos INHGEOMIN del permiso de pequeña minería (Art. 6, Reglamento Especial MAPE), licencia ambiental, y las tres rutas legales de acceso al derecho minero.',
+    'Cómo legalizar una mina de oro en Honduras: los documentos que pide INHGEOMIN para el permiso de pequeña minería, la licencia ambiental y las tres rutas legales para obtener el derecho minero.',
   alternates: { canonical: '/pequena-mineria' },
   openGraph: {
     type: 'website',
@@ -61,21 +60,21 @@ const RUTAS = [
     titulo: 'Coexistencia con concesión vigente',
     cita: `${CITAS_LEGALES.regArt32.articulo} y ${CITAS_LEGALES.regArt33.articulo}, Regl. Especial MAPE`,
     cuerpo:
-      'Acuerdo con el concesionario, notificado a la Autoridad Minera y Municipal. El concesionario asume las actividades dentro de sus obligaciones y amplía su licencia ambiental para cubrirlas. Es la ruta de menor carga documental para el operador.',
+      'Usted llega a un acuerdo con el concesionario y ambos lo notifican a la Autoridad Minera y a la municipalidad. El concesionario asume esas actividades dentro de sus obligaciones y amplía su licencia ambiental para cubrirlas. Es la ruta que menos documentos le pide al operador.',
   },
   {
     id: 'B',
     titulo: 'Modificación de derecho minero',
     cita: `${CITAS_LEGALES.regArt31.articulo}, Regl. Especial MAPE`,
     cuerpo:
-      'Aplica cuando existe una concesión inactiva sobre el área solicitada. El derecho existente se modifica para habilitar la operación de pequeña minería.',
+      'Aplica cuando hay una concesión inactiva sobre el área que usted solicita. El derecho que ya existe se modifica para permitir la operación de pequeña minería.',
   },
   {
     id: 'C',
     titulo: 'Grupo organizado',
     cita: `${CITAS_LEGALES.regArt5.articulo}, Regl. Especial MAPE`,
     cuerpo:
-      'Hasta diez permisos por persona natural, jurídica o grupo organizado, con un máximo de 10 hectáreas cada uno. Distribuye el costo del expediente entre varios operadores.',
+      'Hasta diez permisos por persona, empresa o grupo organizado, de un máximo de 10 hectáreas cada uno. Permite repartir el costo del expediente entre varios operadores.',
   },
 ] as const
 
@@ -109,10 +108,8 @@ export default function PequenaMineriaPage() {
           El permiso de pequeña minería, paso a paso.
         </h1>
         <p className="section-sub" style={{ maxWidth: 680 }}>
-          Si su operación usa tromel, zaranda o bomba, la ley la clasifica como
-          pequeña minería. Esta página reúne el criterio de clasificación, los
-          requisitos del expediente ante INHGEOMIN y las rutas legales de acceso al
-          derecho minero.
+          Si usted trabaja con tromel, zaranda o bomba, la ley lo trata como pequeña
+          minería. Aquí le contamos qué permiso necesita y cómo se obtiene.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-10 mt-12 items-start">
@@ -189,16 +186,17 @@ export default function PequenaMineriaPage() {
             <section id="aplica" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <h2 style={SECTION_TITLE}>¿Esto le aplica?</h2>
               <p style={BODY}>
-                El criterio es único y verificable: <strong style={{ color: 'var(--ink)' }}>si
-                usa medios mecánicos, es pequeña minería</strong>. El tromel, la zaranda y la
-                bomba son medios mecánicos sencillos; por definición legal, esa operación es
-                pequeña minería ({CITAS_LEGALES.regArt4.articulo} del Reglamento Especial
-                MAPE; {CITAS_LEGALES.leyArt86_87.articulo} de la Ley General de Minería).
+                La regla es una sola: <strong style={{ color: 'var(--ink)' }}>si usa equipo
+                mecánico, es pequeña minería</strong>. El tromel, la zaranda y la bomba son
+                equipo mecánico sencillo, y así lo define la ley
+                ({CITAS_LEGALES.regArt4.articulo} del Reglamento Especial MAPE;{' '}
+                {CITAS_LEGALES.leyArt86_87.articulo} de la Ley General de Minería).
               </p>
               <p style={BODY}>
-                La minería artesanal es otra cosa: técnicas exclusivamente manuales
-                ({CITAS_LEGALES.leyArt89.articulo} de la Ley), con permiso municipal dentro
-                de un área delimitada. Son regímenes distintos, con autoridades distintas.
+                La minería artesanal es otra cosa: se trabaja solo con herramienta de mano
+                ({CITAS_LEGALES.leyArt89.articulo} de la Ley) y el permiso lo da la
+                municipalidad, dentro de un área delimitada. Son dos caminos distintos, con
+                autoridades distintas.
               </p>
               <div
                 style={{
@@ -207,10 +205,10 @@ export default function PequenaMineriaPage() {
                 }}
               >
                 <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>
-                  <strong style={{ color: 'var(--ink)' }}>Advertencia.</strong> Presentarse
-                  como minero artesanal usando medios mecánicos es una declaración incorrecta
-                  ante la autoridad. Además de no resolver la situación legal de la
-                  operación, expone al operador en cualquier verificación posterior.
+                  <strong style={{ color: 'var(--ink)' }}>Tenga cuidado.</strong> Presentarse
+                  como minero artesanal cuando se usa equipo mecánico es declarar algo
+                  incorrecto ante la autoridad. No resuelve la situación legal de la operación
+                  y lo deja expuesto en cualquier revisión posterior.
                 </p>
               </div>
             </section>
@@ -222,10 +220,9 @@ export default function PequenaMineriaPage() {
                 Un <strong style={{ color: 'var(--ink)' }}>Permiso de Pequeña Minería
                 Metálica</strong> sobre un área de hasta 10 hectáreas
                 ({CITAS_LEGALES.leyArt45.articulo} de la Ley General de Minería), inscrito
-                en el Registro Minero y Catastral. Con el permiso inscrito, la operación
-                adquiere derecho minero: puede extraer, beneficiar y comercializar su
-                producción dentro del marco legal, y emitir el Certificado de Origen de cada
-                venta.
+                en el Registro Minero y Catastral. Con el permiso inscrito, usted tiene
+                derecho minero: puede extraer, procesar y vender su producción dentro de la
+                ley, y emitir el Certificado de Origen de cada venta.
               </p>
             </section>
 
@@ -233,8 +230,9 @@ export default function PequenaMineriaPage() {
             <section id="requisitos" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <h2 style={SECTION_TITLE}>Requisitos del expediente.</h2>
               <p style={BODY}>
-                El {CITAS_LEGALES.regArt6.articulo} del Reglamento Especial MAPE define el
-                contenido de la solicitud. Presentado como lista verificable:
+                Estos son, en corto, los documentos que pide el reglamento
+                ({CITAS_LEGALES.regArt6.articulo} del Reglamento Especial MAPE). Se los
+                explicamos uno a uno cuando evaluemos su caso.
               </p>
               <ol style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingLeft: 0, listStyle: 'none' }}>
                 {REQUISITOS.map((req, i) => (
@@ -272,9 +270,8 @@ export default function PequenaMineriaPage() {
             <section id="rutas" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <h2 style={SECTION_TITLE}>Tres rutas legales de acceso.</h2>
               <p style={BODY}>
-                No existe una sola puerta de entrada al derecho minero. Según la situación
-                del área, se evalúa la ruta aplicable. Ninguna ruta tiene plazo prometido:
-                la resolución es potestad de la Autoridad Minera.
+                No hay una sola puerta de entrada al derecho minero. Cuál le conviene depende
+                de la situación del área donde trabaja. Ninguna ruta tiene un plazo prometido.
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 {RUTAS.map((ruta) => (
@@ -316,10 +313,8 @@ export default function PequenaMineriaPage() {
             <section id="que-hace-cht" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <h2 style={SECTION_TITLE}>Qué hace CHT y qué no.</h2>
               <p style={BODY}>
-                {RAZON_SOCIAL} (CHT) presta servicios legales y mineros al operador y es
-                titular, desarrolladora y operadora de la plataforma MAPE.LEGAL, que lleva el
-                sello complementario de trazabilidad. CHT no compra ni vende mineral;
-                MAPE.LEGAL no compra, no vende ni intermedia oro.
+                {RAZON_SOCIAL} (CHT) opera la plataforma MAPE.LEGAL y presta servicios
+                legales y mineros a quien quiere formalizar su operación.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div style={CARD}>
@@ -340,13 +335,13 @@ export default function PequenaMineriaPage() {
                   </div>
                   <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingLeft: 18 }}>
                     <li style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.6 }}>
-                      Gestiona el expediente completo ante INHGEOMIN.
+                      Prepara y gestiona el expediente completo ante INHGEOMIN.
                     </li>
                     <li style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.6 }}>
                       Contrata al especialista ambiental y coordina la licencia.
                     </li>
                     <li style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.6 }}>
-                      Asume la representación legal con profesional colegiado.
+                      Lo representa legalmente con un abogado colegiado.
                     </li>
                   </ul>
                 </div>
@@ -369,23 +364,22 @@ export default function PequenaMineriaPage() {
                       No otorga permisos ni acelera resoluciones.
                     </li>
                     <li style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.6 }}>
-                      No garantiza resultados: la resolución es potestad de la Autoridad Minera.
+                      No garantiza resultados: quien resuelve es la Autoridad Minera.
                     </li>
                     <li style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.6 }}>
-                      No compra ni vende mineral. La plataforma no intermedia oro.
+                      No compra ni vende oro, ni hace de intermediaria.
                     </li>
                   </ul>
                 </div>
               </div>
-              <p style={{ fontSize: 13, color: 'var(--t3)', lineHeight: 1.7 }}>{AVISO_RESOLUCIONES}</p>
             </section>
 
             {/* 6 — LO QUE SÍ ES LÍCITO ANTES DEL PERMISO */}
             <section id="antes-del-permiso" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <h2 style={SECTION_TITLE}>Lo que sí es lícito antes del permiso.</h2>
               <p style={BODY}>
-                Mientras el expediente avanza, hay trabajo legal y técnico que no requiere
-                derecho minero:
+                Mientras el expediente avanza, hay trabajo legal y técnico que se puede hacer
+                sin tener todavía el derecho minero:
               </p>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingLeft: 18 }}>
                 <li style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }}>
@@ -393,7 +387,7 @@ export default function PequenaMineriaPage() {
                   Reglamento Especial MAPE).
                 </li>
                 <li style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }}>
-                  Caracterización de relaves y diseño del circuito de recuperación.
+                  Estudio de los relaves y diseño del circuito de recuperación.
                 </li>
                 <li style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }}>
                   Titulación de la tierra donde opera.
@@ -403,10 +397,8 @@ export default function PequenaMineriaPage() {
                 </li>
               </ul>
               <p style={BODY}>
-                Lo que no es lícito es comerciar producción sin derecho minero: el{' '}
-                {CITAS_LEGALES.regArt34.articulo} del Reglamento Especial MAPE lo penaliza,
-                y el {CITAS_LEGALES.leyArt38.articulo} de la Ley hace responsable solidario
-                al comprador.
+                Lo que no es lícito es vender producción sin derecho minero: el{' '}
+                {CITAS_LEGALES.regArt34.articulo} del Reglamento Especial MAPE lo penaliza.
               </p>
             </section>
 
@@ -414,15 +406,14 @@ export default function PequenaMineriaPage() {
             <section id="recuperacion" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <h2 style={SECTION_TITLE}>Recuperación metalúrgica.</h2>
               <p style={BODY}>
-                La recuperación de oro en configuraciones típicas de tromel y zaranda suele
-                quedar por debajo del potencial del material. La caracterización del relave
-                y la mejora del circuito de recuperación incrementan el ingreso del
-                operador sin extraer más material.
+                Con tromel y zaranda suele quedarse oro en el relave. Estudiar ese relave y
+                mejorar el circuito de recuperación permite sacar más oro del mismo material,
+                sin extraer más.
               </p>
               <p style={BODY}>
-                MAPE.LEGAL no publica cifras de recuperación mientras no existan mediciones
-                propias documentadas. El diagnóstico se hace por unidad minera, sobre
-                muestras del material real de la operación.
+                No publicamos cifras de recuperación mientras no tengamos mediciones propias
+                documentadas. El diagnóstico se hace mina por mina, con muestras del material
+                real de cada operación.
               </p>
             </section>
 
@@ -430,9 +421,8 @@ export default function PequenaMineriaPage() {
             <section id="contacto-cta" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <h2 style={SECTION_TITLE}>Evalúe su caso.</h2>
               <p style={BODY}>
-                Escríbanos con la ubicación de la operación y el equipo que usa. La primera
-                evaluación define la ruta legal aplicable y la lista de documentos
-                faltantes.
+                Escríbanos y cuéntenos dónde trabaja y qué equipo usa. En la primera
+                evaluación le decimos qué ruta legal le aplica y qué documentos le faltan.
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <a href={CONTACTO.whatsappHref} className="btn-primary">

@@ -1,8 +1,8 @@
 /**
  * Estándar privado de debida diligencia MAPE.LEGAL — contenido público
- * (Etapa 2, brief v2.1, 12-nov-2026).
+ * (Etapa 2, brief v2.1, 12-nov-2026; copy humanizado el 2-dic-2026).
  *
- * Fuente única de la versión, el estado, la ESTRUCTURA del estándar y de la
+ * Fuente única de la fecha, el estado, la ESTRUCTURA del estándar y de la
  * política de cadena de suministro, y del mapeo a los cinco pasos de la Guía
  * de Debida Diligencia de la OCDE. Las páginas /estandar, /politica-de-cadena,
  * /auditoria y /quienes-somos importan de aquí; ninguna escribe texto propio
@@ -10,16 +10,19 @@
  *
  * Reglas duras del borrador:
  *  - Los textos definitivos del estándar y de la política NO existen todavía.
- *    Cada sección publica su título, su alcance y el marcador
- *    PLACEHOLDER_TEXTO. No inventar redacciones, umbrales, auditores ni
- *    resultados.
+ *    Cada sección publica su título y su alcance; `texto` vale null hasta que
+ *    haya una redacción aprobada. No inventar redacciones, umbrales, auditores
+ *    ni resultados.
+ *  - Lo que ve el visitante no lleva marcas de trabajo (corchetes de pendiente,
+ *    códigos de versión internos, nombres de roles del equipo). Esas notas
+ *    viven solo en comentarios de código.
  *  - Ninguna superficie pública nombra a compradores, comercializadores ni
  *    plantas: la cadena se describe con CADENA_DESCRIPCION_PUBLICA.
  *  - CHT es desarrolladora y titular de la plataforma y del estándar; no
  *    compra ni vende mineral. El texto de identidad vive en copy-legal.ts.
- *  - Toda cita legal nueva lleva [VERIFICAR LEGAL MINERO] hasta que el equipo
- *    legal la confirme contra La Gaceta. Antes de citar la Ley General de
- *    Minería, contrastar contra LGM_ARTICULOS_ANULADOS (lib/legal/vigenciaLGM.ts).
+ *  - Una cita legal que el equipo legal aún no confirma contra La Gaceta se
+ *    acompaña de CITA_EN_REVISION. Antes de citar la Ley General de Minería,
+ *    contrastar contra LGM_ARTICULOS_ANULADOS (lib/legal/vigenciaLGM.ts).
  *  - El estándar está ALINEADO con las guías OCDE y LBMA (y con CRAFT) como
  *    referencias de diseño: eso no implica certificación, membresía ni aval.
  *    Nunca "certificado", "reconocido" ni "acreditado" por ellas.
@@ -30,26 +33,42 @@
 
 import { RAZON_SOCIAL } from './copy-legal'
 
-/* ── Versión y estado ───────────────────────────────────────────────── */
+/* ── Fecha y estado ─────────────────────────────────────────────────── */
 
+const MESES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+] as const
+
+/** "2026-11-12" → "12 de noviembre de 2026" (sin depender del locale del servidor). */
+export function fechaLarga(iso: string): string {
+  const [anio, mes, dia] = iso.split('-').map(Number)
+  if (!anio || !mes || !dia || mes > 12) return iso
+  return `${dia} de ${MESES[mes - 1]} de ${anio}`
+}
+
+// Código interno de versión: NO se muestra al visitante. En público se dice
+// "Borrador del <fecha>" (ESTANDAR_ROTULO_BORRADOR).
 export const ESTANDAR_VERSION = '2.0-BORRADOR'
 export const ESTANDAR_FECHA = '2026-11-12'
-export const ESTANDAR_ESTADO =
-  'Borrador — pendiente de aprobación de CHT, CAPITÁN LEGAL y LEGAL MINERO'
+/** Rótulo público del documento. */
+export const ESTANDAR_ROTULO_BORRADOR = `Borrador del ${fechaLarga(ESTANDAR_FECHA)}`
+// Nota para el equipo: la aprobación pendiente es de CHT y del equipo legal.
+export const ESTANDAR_ESTADO = 'Borrador, todavía sin aprobar'
 
 export const POLITICA_CADENA_VERSION = '2.0-BORRADOR'
 export const POLITICA_CADENA_FECHA = '2026-11-12'
-export const POLITICA_CADENA_ESTADO =
-  'Borrador — pendiente de aprobación de CHT, CAPITÁN LEGAL y LEGAL MINERO'
+export const POLITICA_CADENA_ROTULO_BORRADOR = `Borrador del ${fechaLarga(POLITICA_CADENA_FECHA)}`
+export const POLITICA_CADENA_ESTADO = 'Borrador, todavía sin aprobar'
 
 /* ── Auditoría externa ──────────────────────────────────────────────── */
 
 export const AUDITORIA_RESUMEN_DISPONIBLE = false
 export const AUDITORIA_CICLO = 'anual'
 export const AUDITORIA_TEXTO_VACIO =
-  'Aún no hay un resumen de auditoría externa publicado. El primer ciclo ' +
-  'anual se publicará aquí, con versión y fecha, cuando exista un informe ' +
-  'real de un auditor externo designado.'
+  'Todavía no hay un resumen de auditoría externa publicado. El primero se ' +
+  'publicará aquí, con su fecha, cuando exista un informe real de un auditor ' +
+  'externo.'
 
 /* ── Cadena y contacto ──────────────────────────────────────────────── */
 
@@ -65,30 +84,21 @@ export const ALINEACION_OCDE_LBMA =
 
 export const CANAL_CORRECCIONES = 'gerencia@mape.legal'
 
-/** Marcador de texto pendiente. Se publica tal cual mientras no haya aprobación. */
-export const PLACEHOLDER_TEXTO = '[TEXTO PENDIENTE DE APROBACIÓN]'
+/** Aviso humano junto a una cita legal que el equipo legal aún no confirma. */
+export const CITA_EN_REVISION = 'Cita en revisión por el equipo legal.'
 
-/** Marcador de parámetro sin valor definido (umbral de conciliación, etc.). */
-export const PLACEHOLDER_POR_DEFINIR = '[POR DEFINIR]'
-
-/** Marca que acompaña toda cita legal no confirmada por el equipo legal. */
-export const MARCA_VERIFICAR_LEGAL = '[VERIFICAR LEGAL MINERO]'
-
-/** Propósito del estándar en una oración (párrafo de apertura de /estandar). */
-export const ESTANDAR_PROPOSITO =
-  `MAPE.LEGAL es un estándar privado y abierto de debida diligencia para ` +
-  `${CADENA_DESCRIPCION_PUBLICA}, ${ALINEACION_OCDE_LBMA.toLowerCase()} como ` +
-  `referencias de diseño. Lo desarrolla y es su titular ${RAZON_SOCIAL} (CHT). ` +
-  'Puede adoptarlo cualquier participante de la cadena, incluidas las ' +
-  'municipalidades que lo decidan; no otorga exclusividad de compra a nadie, ' +
-  'no es un portal del Estado y no es un registro de INHGEOMIN.'
-
-/** Aviso de borrador (encabezado de /estandar y /politica-de-cadena). */
+/** Aviso de borrador del estándar (encabezado de /estandar). */
 export const ESTANDAR_AVISO_BORRADOR =
-  'Este documento es un borrador. Publica la estructura y el alcance de cada ' +
-  'sección; los textos definitivos se incorporarán con versión y fecha una ' +
-  'vez aprobados. Nada de lo aquí publicado constituye todavía una obligación ' +
-  'exigible ni una declaración de cumplimiento.'
+  `Este documento es un borrador, con fecha ${fechaLarga(ESTANDAR_FECHA)}. ` +
+  'Todavía no está aprobado y no crea obligaciones ni declara que alguien ' +
+  '«ya cumple». Cuando se apruebe, se publicará con versión y fecha.'
+
+/** Aviso de borrador de la política de cadena (encabezado de /politica-de-cadena). */
+export const POLITICA_CADENA_AVISO_BORRADOR =
+  `Este documento es un borrador, con fecha ${fechaLarga(POLITICA_CADENA_FECHA)}. ` +
+  'Todavía no está aprobado y no crea obligaciones ni declara que alguien ' +
+  '«ya cumple». El índice de temas está a la vista; el texto completo de ' +
+  'cada apartado se publicará cuando esté aprobado.'
 
 /* ── Estructura del estándar ────────────────────────────────────────── */
 
@@ -97,10 +107,10 @@ export interface SeccionDocumento {
   titulo: string
   /** Alcance de la sección (qué regula), sin redacción definitiva. */
   alcance: string
-  /** Fundamento normativo de referencia, con marca de verificación si aplica. */
+  /** Fundamento normativo de referencia, con aviso de revisión si aplica. */
   fundamento?: string
-  /** Texto definitivo: siempre PLACEHOLDER_TEXTO mientras el estado sea borrador. */
-  texto: string
+  /** Texto definitivo aprobado; null mientras el documento sea borrador. */
+  texto: string | null
 }
 
 export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
@@ -110,110 +120,115 @@ export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
     alcance:
       `A quién aplica el estándar (${CADENA_DESCRIPCION_PUBLICA}), quién es su ` +
       `titular (${RAZON_SOCIAL}) y qué no es: no sustituye actos oficiales ni ` +
-      'constituye autoridad.',
-    texto: PLACEHOLDER_TEXTO,
+      'es una autoridad.',
+    texto: null,
   },
   {
     numero: 2,
     titulo: 'Definiciones',
     alcance:
-      'Términos del estándar: fuente, lote, evento de custodia, titular de ' +
-      'beneficio, comercializador, planta participante, auditor externo, ' +
-      'consentimiento informado.',
-    texto: PLACEHOLDER_TEXTO,
+      'Qué significa cada término del estándar: fuente, lote, paso de ' +
+      'custodia, titular de beneficio, comercializador, planta participante, ' +
+      'auditor externo y consentimiento informado.',
+    texto: null,
   },
   {
     numero: 3,
     titulo: 'Registro de fuentes',
     alcance:
-      'Qué datos y documentos registra el comercializador por cada fuente de ' +
-      'mineral antes de recibir un lote, y cómo se conservan.',
+      'Qué datos y documentos anota el comercializador de cada fuente de ' +
+      'mineral antes de recibir un lote, y cómo se guardan.',
     fundamento:
       'Art. 43, incisos c, e y f, del Reglamento de la Ley General de Minería ' +
-      `(Acuerdo Ejecutivo 042-2013) ${MARCA_VERIFICAR_LEGAL}`,
-    texto: PLACEHOLDER_TEXTO,
+      `(Acuerdo Ejecutivo 042-2013). ${CITA_EN_REVISION}`,
+    texto: null,
   },
   {
     numero: 4,
     titulo: 'Elegibilidad del origen',
     alcance:
-      'Condiciones para que una fuente sea elegible: permiso municipal vigente y ' +
-      'área delimitada por INHGEOMIN; constancia de consulta previa, libre e ' +
-      'informada (CLPI) cuando sea exigible. Una fuente sin permiso vigente o ' +
-      'fuera de área no puede originar lotes.',
-    fundamento: `Art. 90 de la Ley General de Minería ${MARCA_VERIFICAR_LEGAL}`,
-    texto: PLACEHOLDER_TEXTO,
+      'Qué debe cumplir una fuente para ser aceptada: tener permiso municipal ' +
+      'vigente y estar dentro del área delimitada por INHGEOMIN; y, cuando la ' +
+      'ley la exige, contar con la constancia de la consulta previa, libre e ' +
+      'informada (CLPI). De una fuente sin permiso vigente o fuera de área no ' +
+      'pueden salir lotes.',
+    fundamento: `Art. 90 de la Ley General de Minería. ${CITA_EN_REVISION}`,
+    texto: null,
   },
   {
     numero: 5,
     titulo: 'Cadena de custodia',
     alcance:
-      'Cada lote lleva una secuencia de eventos encadenados por hash. Cada ' +
-      'evento registra actor, fecha, lugar, peso y ley. Nada se borra ni se ' +
-      'edita: una corrección es un evento nuevo que referencia al anterior.',
-    texto: PLACEHOLDER_TEXTO,
+      'Cada lote deja una secuencia de pasos. En cada paso se anota quién lo ' +
+      'tuvo, cuándo, dónde, cuánto pesaba y su ley. Nada se borra: una ' +
+      'corrección es un paso nuevo que remite al anterior.',
+    texto: null,
   },
   {
     numero: 6,
     titulo: 'Conciliación de pesos',
+    // El valor del umbral está pendiente de definición: no se inventa.
     alcance:
-      'Comparación del peso entre los puntos de la cadena (origen, acopio, ' +
-      'laboratorio, refinado). Una diferencia por encima del umbral genera ' +
-      `alerta y bloquea el lote. Umbral: ${PLACEHOLDER_POR_DEFINIR}.`,
-    texto: PLACEHOLDER_TEXTO,
+      'Se compara el peso del lote entre los puntos de la cadena (origen, ' +
+      'acopio, laboratorio, refinado). Si la diferencia supera lo aceptable, ' +
+      'se genera una alerta y el lote queda detenido. El margen de diferencia ' +
+      'aceptable entre pesadas todavía no está fijado.',
+    texto: null,
   },
   {
     numero: 7,
     titulo: 'Pagos bancarios e identificables',
     alcance:
-      'Todo pago al productor se hace por medio bancario con referencia ' +
-      'verificable. El efectivo no es un medio admitido: su registro bloquea el ' +
-      'lote.',
-    texto: PLACEHOLDER_TEXTO,
+      'Todo pago al productor se hace por banco, con una referencia que se ' +
+      'pueda comprobar. El efectivo no se admite: si se registra un pago en ' +
+      'efectivo, el lote queda detenido.',
+    texto: null,
   },
   {
     numero: 8,
     titulo: 'Consentimiento informado para el acceso al expediente',
     alcance:
-      'La planta participante accede al expediente del productor solo con ' +
-      'consentimiento informado, firmado, con alcance definido y revocable. La ' +
-      'revocación cierra el acceso hacia adelante y conserva la bitácora.',
-    texto: PLACEHOLDER_TEXTO,
+      'La planta participante solo puede ver el expediente del productor si ' +
+      'este lo autoriza por escrito, sabiendo para qué y hasta dónde. El ' +
+      'productor puede retirar su autorización: desde ese momento se cierra ' +
+      'el acceso, y se conserva el registro de quién consultó antes.',
+    texto: null,
   },
   {
     numero: 9,
     titulo: 'Roles y acceso',
     alcance:
-      'Roles de la plataforma (productor, comercializador, planta, auditor, ' +
-      'administración), qué ve cada uno y bitácora de lectura y exportación. ' +
-      'Ningún rol ve los márgenes de otro.',
-    texto: PLACEHOLDER_TEXTO,
+      'Qué puede ver cada persona según su rol (productor, comercializador, ' +
+      'planta, auditor, administración), y el registro de quién consulta o ' +
+      'descarga información. Cada quien ve solo lo que le corresponde; nadie ' +
+      've las condiciones comerciales de los demás.',
+    texto: null,
   },
   {
     numero: 10,
     titulo: 'Fundición',
     alcance:
-      'La fundición la realiza únicamente el titular de beneficio identificado ' +
-      'en el evento. Un evento de fundición a cargo del comercializador se ' +
+      'La fundición solo la hace el titular de beneficio identificado en ese ' +
+      'paso. Si quien aparece fundiendo es el comercializador, el registro se ' +
       'rechaza.',
-    texto: PLACEHOLDER_TEXTO,
+    texto: null,
   },
   {
     numero: 11,
     titulo: 'Auditoría externa anual',
     alcance:
-      `Un auditor externo designado revisa el sistema con ciclo ${AUDITORIA_CICLO}, ` +
-      'con acceso de lectura y exportación. El resumen se publica en /auditoria ' +
-      'con versión y fecha, solo cuando exista un informe real.',
-    texto: PLACEHOLDER_TEXTO,
+      'Un auditor externo revisa el sistema una vez al año y puede consultar ' +
+      'y descargar la información. El resumen se publica en la página de ' +
+      'auditoría, con su fecha, solo cuando exista un informe real.',
+    texto: null,
   },
   {
     numero: 12,
     titulo: 'Correcciones y contacto',
     alcance:
-      `Cómo señalar un error y por dónde: ${CANAL_CORRECCIONES}. Toda corrección ` +
-      'se registra como evento nuevo, con fecha.',
-    texto: PLACEHOLDER_TEXTO,
+      `Cómo avisar de un error y a dónde escribir: ${CANAL_CORRECCIONES}. Toda ` +
+      'corrección queda anotada con su fecha, como un paso nuevo.',
+    texto: null,
   },
 ]
 
@@ -230,75 +245,76 @@ export const POLITICA_CADENA_SECCIONES: readonly SeccionDocumento[] = [
     numero: 1,
     titulo: 'Alcance y naturaleza de la política',
     alcance:
-      `Política privada de ${CADENA_DESCRIPCION_PUBLICA}, adoptada por los ` +
-      'actores que se adhieren al estándar. Referencia de diseño: Anexo II de ' +
+      `Política privada de ${CADENA_DESCRIPCION_PUBLICA}, que adoptan quienes ` +
+      'se adhieren al estándar. Toma como referencia de diseño el Anexo II de ' +
       'la Guía de Debida Diligencia de la OCDE.',
-    texto: PLACEHOLDER_TEXTO,
+    texto: null,
   },
   {
     numero: 2,
     titulo: 'Abusos graves — no tolerancia',
     alcance:
-      'Exclusión de mineral vinculado a tortura, trabajo forzoso, peores formas ' +
-      'de trabajo infantil, violaciones graves de derechos humanos o crímenes de ' +
-      'guerra.',
-    texto: PLACEHOLDER_TEXTO,
+      'No se acepta mineral vinculado a tortura, trabajo forzoso, las peores ' +
+      'formas de trabajo infantil, violaciones graves de derechos humanos o ' +
+      'crímenes de guerra.',
+    texto: null,
   },
   {
     numero: 3,
     titulo: 'Grupos armados no estatales — no tolerancia',
     alcance:
-      'Exclusión de mineral que financie o beneficie, directa o indirectamente, ' +
-      'a grupos armados no estatales.',
-    texto: PLACEHOLDER_TEXTO,
+      'No se acepta mineral que financie o beneficie, de forma directa o ' +
+      'indirecta, a grupos armados no estatales.',
+    texto: null,
   },
   {
     numero: 4,
     titulo: 'Fuerzas de seguridad públicas o privadas — mitigación',
     alcance:
-      'Gestión del riesgo cuando intervienen fuerzas de seguridad en la zona de ' +
+      'Cómo se maneja el riesgo cuando hay fuerzas de seguridad en la zona de ' +
       'extracción o en el transporte.',
-    texto: PLACEHOLDER_TEXTO,
+    texto: null,
   },
   {
     numero: 5,
     titulo: 'Sobornos y falsificación del origen — mitigación',
     alcance:
-      'Rechazo de pagos indebidos y de declaraciones de origen falsas; medidas ' +
-      'frente al riesgo detectado.',
-    texto: PLACEHOLDER_TEXTO,
+      'Se rechazan los pagos indebidos y las declaraciones de origen falsas; ' +
+      'qué se hace cuando se detecta ese riesgo.',
+    texto: null,
   },
   {
     numero: 6,
     titulo: 'Lavado de activos — mitigación',
     alcance:
-      'Pagos bancarios e identificables como control principal; cooperación ' +
-      'con las autoridades competentes cuando corresponda.',
-    texto: PLACEHOLDER_TEXTO,
+      'El pago por banco, con referencia comprobable, es el control ' +
+      'principal; se coopera con las autoridades competentes cuando corresponde.',
+    texto: null,
   },
   {
     numero: 7,
     titulo: 'Impuestos, regalías y tasas — mitigación',
     alcance:
-      'Compromiso de que los actores de la cadena cumplan sus obligaciones ' +
-      'tributarias y mineras ante el Estado.',
-    texto: PLACEHOLDER_TEXTO,
+      'Quienes participan en la cadena se comprometen a cumplir sus ' +
+      'obligaciones tributarias y mineras con el Estado.',
+    texto: null,
   },
   {
     numero: 8,
     titulo: 'Consulta previa, libre e informada (CLPI)',
     alcance:
-      'Exclusión del mineral de territorios de pueblos indígenas o tribales ' +
-      'cuando no conste la CLPI exigible. Referencia: Convenio 169 de la OIT.',
-    texto: PLACEHOLDER_TEXTO,
+      'No se acepta mineral de territorios de pueblos indígenas o tribales si ' +
+      'no consta la consulta previa, libre e informada que la ley exige. ' +
+      'Referencia: Convenio 169 de la OIT.',
+    texto: null,
   },
   {
     numero: 9,
     titulo: 'Revisión y versiones',
     alcance:
-      'Cómo se revisa la política, con qué anticipación se publica una nueva ' +
-      'versión y dónde quedan accesibles las anteriores.',
-    texto: PLACEHOLDER_TEXTO,
+      'Cómo se revisa la política, con cuánta anticipación se publica una ' +
+      'versión nueva y dónde quedan a la vista las anteriores.',
+    texto: null,
   },
 ]
 
@@ -307,7 +323,7 @@ export const POLITICA_CADENA_SECCIONES: readonly SeccionDocumento[] = [
 export interface PasoOcde {
   paso: 1 | 2 | 3 | 4 | 5
   titulo: string
-  /** Módulos y controles de la plataforma que responden al paso. */
+  /** Qué contempla la plataforma para responder al paso. */
   modulos: readonly string[]
 }
 
@@ -317,11 +333,11 @@ export const MAPEO_OCDE: readonly PasoOcde[] = [
     paso: 1,
     titulo: 'Establecer sistemas sólidos de gestión',
     modulos: [
-      'Titularidad del estándar y de la plataforma en CHT',
-      'Control de acceso por rol (RBAC)',
+      'CHT es titular del estándar y de la plataforma',
+      'Acceso según el rol de cada persona',
       'Registro de fuentes',
-      'Cadena de custodia con eventos encadenados por hash',
-      'Pagos bancarios e identificables',
+      'Cada lote deja una secuencia de pasos; nada se borra, una corrección es un paso nuevo',
+      'Pagos por banco, con referencia comprobable',
       'Política de cadena de suministro publicada',
     ],
   },
@@ -329,28 +345,28 @@ export const MAPEO_OCDE: readonly PasoOcde[] = [
     paso: 2,
     titulo: 'Identificar y evaluar los riesgos de la cadena',
     modulos: [
-      'Bloqueo de fuentes sin permiso vigente o fuera de área delimitada',
-      'Exclusión de origen sin CLPI exigible',
-      'Conciliación de pesos y alertas',
-      'Detección de acceso sin consentimiento informado',
+      'Se detienen las fuentes sin permiso vigente o fuera del área delimitada',
+      'No se acepta un origen sin la consulta previa que la ley exige',
+      'Comparación de pesos y alertas',
+      'Se detecta el acceso a un expediente sin autorización del productor',
     ],
   },
   {
     paso: 3,
     titulo: 'Diseñar y aplicar una estrategia frente a los riesgos',
     modulos: [
-      'Bloqueo del lote: pago en efectivo, pago sin referencia bancaria, fuente sin permiso, fundición no realizada por el titular de beneficio, diferencia de peso sobre el umbral',
-      'Bitácora de lectura y exportación',
-      'Roles que no ven los márgenes de otros actores',
+      'El lote queda detenido si hay pago en efectivo, pago sin referencia bancaria, fuente sin permiso, fundición hecha por quien no es el titular de beneficio o una diferencia de peso mayor a la aceptable',
+      'Registro de quién consulta y descarga información',
+      'Cada quien ve solo lo que le corresponde; nadie ve las condiciones comerciales de los demás',
     ],
   },
   {
     paso: 4,
     titulo: 'Auditoría independiente de la debida diligencia',
     modulos: [
-      'Rol de auditor externo',
-      'Acceso de lectura y exportación',
-      `Ciclo ${AUDITORIA_CICLO}`,
+      'Un auditor externo con su propio acceso',
+      'Puede consultar y descargar la información',
+      'Revisión una vez al año',
       'Resumen anual publicado cuando exista un informe real',
     ],
   },
@@ -358,9 +374,9 @@ export const MAPEO_OCDE: readonly PasoOcde[] = [
     paso: 5,
     titulo: 'Informar anualmente sobre la debida diligencia',
     modulos: [
-      'Página pública del resumen de auditoría (/auditoria)',
-      'Versión y fecha visibles',
-      'Sin resultados inventados: vacío declarado hasta el primer informe',
+      'Página pública del resumen de auditoría',
+      'Fecha de cada documento a la vista',
+      'Sin resultados inventados: se dice que no hay informe hasta que exista el primero',
     ],
   },
 ]
@@ -394,14 +410,10 @@ export const REFERENCIAS_DISENO_NOTA =
 
 /* ── Sello complementario y documento oficial ───────────────────────── */
 
-/**
- * Nota del sello frente al Certificado de Origen oficial. Complementa
- * CERTIFICADO_ORIGEN_NOTA (copy-legal.ts) en /estandar. La cita de Art. 35
- * lleva marca porque el estándar la reutiliza en un contexto nuevo.
- */
+/** Nota del sello frente al Certificado de Origen oficial, para /estandar. */
 export const SELLO_NOTA_ESTANDAR =
   'El sello MAPE.LEGAL es voluntario y complementario. El Certificado de ' +
   'Origen oficial lo emite el titular del derecho minero y lo autentica la ' +
   'Autoridad Minera o Municipal (Art. 35 del Reglamento Especial MAPE, ' +
-  `Acuerdo 088-B-2018 ${MARCA_VERIFICAR_LEGAL}). El estándar registra ese ` +
-  'documento; no lo emite ni lo sustituye.'
+  'Acuerdo 088-B-2018). El estándar registra ese documento; no lo emite ni ' +
+  'lo sustituye.'

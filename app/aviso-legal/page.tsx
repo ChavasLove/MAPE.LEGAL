@@ -11,26 +11,26 @@ import {
   ALIANZAS_NOTA,
   ALIANZAS_TITULO,
   AVISO_NATURALEZA_INFORMATIVA,
-  AVISO_PLATAFORMA,
-  IDENTIDAD_FONDOS_TARIFAS,
   AVISO_PRECIO_INFORMATIVO,
   AVISO_RESOLUCIONES,
-  CERTIFICADO_ORIGEN_NOTA,
+  CITA_EN_REVISION,
   CITAS_LEGALES,
   CONFLICTO_INTERES_CHT,
+  CONTACTO,
   ESTANDAR_NATURALEZA,
   FORMULA_PRECIO_INFORMATIVO,
+  IDENTIDAD_FONDOS_TARIFAS,
   LIBERTAD_VENTA,
-  PIE_NOTA_LEGAL,
   RAZON_SOCIAL,
-  ROL_TITULAR,
-  ROTULO_PRECIO_INFORMATIVO,
+  SELLO_NOTA_COMPLETA,
+  type CitaLegal,
 } from '@/lib/content/copy-legal'
+import { ESTANDAR_ROTULO_BORRADOR } from '@/lib/content/estandar'
 
 export const metadata: Metadata = {
   title: 'Aviso legal',
   description:
-    'Naturaleza informativa del contenido de mape.legal, notas legales completas y fundamento normativo: Ley General de Minería y Reglamento Especial MAPE de Honduras.',
+    'El aviso legal completo de mape.legal: quién opera el sitio y qué no hace, el sello y el certificado oficial, el precio informativo, la libertad de venta, el conflicto de interés, la privacidad y las normas citadas.',
   alternates: { canonical: '/aviso-legal' },
   robots: { index: true, follow: true },
 }
@@ -46,22 +46,20 @@ const SECTION_TITLE: React.CSSProperties = {
 
 const BODY: React.CSSProperties = { fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }
 
-// Hotfix de neutralidad (11-nov-2026): sin "Condición de compra", sin
-// "Registro de Comercializadores" y sin "Política de precio" — la plataforma
-// no compra. El precio es solo informativo, con su aviso literal.
-const NOTAS: Array<{ titulo: string; texto: string }> = [
-  { titulo: 'Certificado de Origen y sello complementario', texto: CERTIFICADO_ORIGEN_NOTA },
-  { titulo: 'Nota legal del sello MAPE.LEGAL', texto: PIE_NOTA_LEGAL },
-  { titulo: ROTULO_PRECIO_INFORMATIVO, texto: `${FORMULA_PRECIO_INFORMATIVO}. ${AVISO_PRECIO_INFORMATIVO}` },
-  { titulo: 'Libertad de venta', texto: LIBERTAD_VENTA },
-  { titulo: 'Fondos y tarifas', texto: IDENTIDAD_FONDOS_TARIFAS },
-  { titulo: 'Conflicto de interés', texto: CONFLICTO_INTERES_CHT },
-  {
-    titulo: ALIANZAS_TITULO,
-    texto: `${ALIANZAS_NOTA} ${ALIANZAS_ITEMS.map((a) => `${a.entidad}: ${a.estado}`).join(' ')}`,
-  },
-  { titulo: 'Resoluciones de la Autoridad Minera', texto: AVISO_RESOLUCIONES },
-]
+// Destino del texto largo del sitio (copy reorganizado el 2-dic-2026): cada
+// tema aparece UNA vez. La plataforma no compra; sin "condición de compra" ni
+// "política de precio" de comprador. El pie compartido no repite este aviso:
+// solo lleva el descargo corto y el enlace a esta página.
+const CITAS = Object.entries(CITAS_LEGALES) as Array<[string, CitaLegal]>
+
+function Tema({ titulo, children }: { titulo: string; children: React.ReactNode }) {
+  return (
+    <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <h2 style={SECTION_TITLE}>{titulo}</h2>
+      {children}
+    </section>
+  )
+}
 
 export default function AvisoLegalPage() {
   return (
@@ -71,89 +69,98 @@ export default function AvisoLegalPage() {
       <section className="mape-section" style={{ background: 'var(--bg-soft)' }}>
         <div className="section-label">Aviso legal</div>
         <h1 className="section-title" style={{ maxWidth: 720 }}>
-          Notas legales de mape.legal.
+          Aviso legal de mape.legal.
         </h1>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 48, maxWidth: 760, marginTop: 40 }}>
-          {/* Naturaleza informativa */}
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Naturaleza del contenido.</h2>
+          <Tema titulo="1. Quién opera este sitio y qué no hace.">
+            <p style={BODY}>
+              {RAZON_SOCIAL} (CHT) es titular, desarrolladora y operadora de la plataforma
+              MAPE.LEGAL. Presta servicios legales y mineros a los productores y lleva el sello
+              voluntario de trazabilidad. MAPE.LEGAL es el nombre de la plataforma y del sello;
+              no es una empresa aparte.
+            </p>
+            <p style={BODY}>{IDENTIDAD_FONDOS_TARIFAS}</p>
+          </Tema>
+
+          <Tema titulo="2. Esto no es asesoría para un caso concreto.">
             <p style={BODY}>{AVISO_NATURALEZA_INFORMATIVA}</p>
-            <p style={BODY}>{AVISO_PLATAFORMA}</p>
             <p style={BODY}>
-              {RAZON_SOCIAL} (CHT) — {ROL_TITULAR.toLowerCase()} — desarrolla y opera la
-              base de datos, lleva el sello complementario de trazabilidad y presta servicios
-              legales y mineros a los productores. CHT no compra ni vende mineral, no administra
-              fondos y cobra tarifas fijas o por servicio, nunca ligadas al valor ni al volumen
-              del oro. El sello no es un acto de INHGEOMIN y no sustituye el documento oficial
-              de procedencia.
+              Si necesita asesoría sobre su caso, escríbanos por los canales de contacto de
+              este sitio. Primero se evalúa el caso y se firma un acuerdo expreso de
+              representación.
             </p>
-            <p style={BODY}>{CONFLICTO_INTERES_CHT}</p>
-            <p style={BODY}>
-              Para asesoría sobre un caso concreto, {RAZON_SOCIAL} atiende por los canales
-              de contacto publicados en este sitio, previa evaluación del caso y acuerdo
-              expreso de representación.
-            </p>
-          </section>
+            <p style={BODY}>{AVISO_RESOLUCIONES}</p>
+          </Tema>
 
-          {/* Notas legales completas */}
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Notas legales completas.</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {NOTAS.map((nota) => (
-                <div
-                  key={nota.titulo}
-                  style={{
-                    background: 'var(--bg)',
-                    border: '1px solid var(--border)',
-                    borderRadius: 12,
-                    padding: 'clamp(16px, 3vw, 20px)',
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 11,
-                      fontWeight: 600,
-                      letterSpacing: '0.14em',
-                      textTransform: 'uppercase',
-                      color: 'var(--earth)',
-                      marginBottom: 8,
-                    }}
-                  >
-                    {nota.titulo}
-                  </div>
-                  <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{nota.texto}</p>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Tema titulo="3. El certificado oficial y el sello MAPE.LEGAL.">
+            <p style={BODY}>{SELLO_NOTA_COMPLETA}</p>
+          </Tema>
 
-          {/* Estándar privado de debida diligencia (Etapa 2, 2026-11-12) */}
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Estándar privado de debida diligencia.</h2>
-            <p style={BODY}>{ESTANDAR_NATURALEZA}</p>
+          <Tema titulo="4. El precio informativo.">
+            <p style={BODY}>{AVISO_PRECIO_INFORMATIVO}</p>
             <p style={BODY}>
-              Estructura, versión y estado:{' '}
-              <Link href="/estandar" style={{ color: 'var(--moss)' }}>
-                /estandar
-              </Link>
-              . Compromisos de la cadena:{' '}
-              <Link href="/politica-de-cadena" style={{ color: 'var(--moss)' }}>
-                /politica-de-cadena
+              La fórmula: {FORMULA_PRECIO_INFORMATIVO}. El detalle está en la{' '}
+              <Link href="/politica-de-precios" style={{ color: 'var(--moss)' }}>
+                política de publicación del precio
               </Link>
               .
             </p>
-          </section>
+          </Tema>
 
-          {/* Fundamento normativo */}
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>Fundamento normativo citado en este sitio.</h2>
+          <Tema titulo="5. Libertad de venta.">
+            <p style={BODY}>{LIBERTAD_VENTA}</p>
+          </Tema>
+
+          <Tema titulo="6. Conflicto de interés.">
+            <p style={BODY}>{CONFLICTO_INTERES_CHT}</p>
+          </Tema>
+
+          <Tema titulo="7. Qué es el estándar.">
+            <p style={BODY}>{ESTANDAR_NATURALEZA}</p>
+            <p style={BODY}>
+              Hoy se publica como borrador ({ESTANDAR_ROTULO_BORRADOR.toLowerCase()}); todavía
+              no crea obligaciones. Puede leer{' '}
+              <Link href="/estandar" style={{ color: 'var(--moss)' }}>
+                el estándar
+              </Link>{' '}
+              y{' '}
+              <Link href="/politica-de-cadena" style={{ color: 'var(--moss)' }}>
+                la política de cadena
+              </Link>
+              .
+            </p>
+          </Tema>
+
+          <Tema titulo={`8. ${ALIANZAS_TITULO}.`}>
+            <p style={BODY}>{ALIANZAS_NOTA}</p>
+            <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingLeft: 18 }}>
+              {ALIANZAS_ITEMS.map((a) => (
+                <li key={a.entidad} style={BODY}>
+                  <strong style={{ color: 'var(--ink)' }}>{a.entidad}:</strong> {a.estado}
+                </li>
+              ))}
+            </ul>
+          </Tema>
+
+          <Tema titulo="9. Privacidad.">
+            <p style={BODY}>
+              En la solicitud de acceso pedimos solo su correo y, si quiere darlo, un nombre de
+              contacto. Los usamos para responderle; enviar la solicitud no crea una cuenta.
+            </p>
+            <p style={BODY}>
+              En la verificación pública de un sello solo se escribe el número del sello. No se
+              piden datos personales, y la consulta muestra únicamente el número y su estado:
+              no aparecen nombres, minas, pesos ni documentos.
+            </p>
+          </Tema>
+
+          <Tema titulo="10. Normas citadas en este sitio.">
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 480 }}>
                 <thead>
                   <tr>
-                    {['Norma', 'Artículo', 'Síntesis'].map((th) => (
+                    {['Norma', 'Artículo', 'En resumen'].map((th) => (
                       <th
                         key={th}
                         scope="col"
@@ -174,7 +181,7 @@ export default function AvisoLegalPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {Object.entries(CITAS_LEGALES).map(([key, cita]) => (
+                  {CITAS.map(([key, cita]) => (
                     <tr key={key} style={{ borderBottom: '1px solid var(--border)' }}>
                       <td style={{ padding: '10px 14px', fontSize: 13, color: 'var(--t1)', background: 'var(--bg)' }}>
                         {cita.norma}
@@ -184,6 +191,9 @@ export default function AvisoLegalPage() {
                       </td>
                       <td style={{ padding: '10px 14px', fontSize: 13, color: 'var(--t2)', background: 'var(--bg)', lineHeight: 1.6 }}>
                         {cita.sintesis}
+                        {cita.enRevision ? (
+                          <em style={{ display: 'block', marginTop: 4, color: 'var(--slate)' }}>{CITA_EN_REVISION}</em>
+                        ) : null}
                       </td>
                     </tr>
                   ))}
@@ -191,14 +201,25 @@ export default function AvisoLegalPage() {
               </table>
             </div>
             <p style={{ fontSize: 13, color: 'var(--t3)', lineHeight: 1.7 }}>
-              Las síntesis son orientativas. El texto aplicable es el publicado en La
-              Gaceta, Diario Oficial de la República de Honduras.
+              Los resúmenes son orientativos. El texto que vale es el publicado en La Gaceta,
+              Diario Oficial de la República de Honduras.
             </p>
-          </section>
+          </Tema>
+
+          <Tema titulo="11. Contacto y correcciones.">
+            <p style={BODY}>
+              Si encuentra un error en este sitio, o quiere hacernos una consulta, escriba a{' '}
+              <a href={CONTACTO.emailHref} style={{ color: 'var(--moss)' }}>
+                {CONTACTO.email}
+              </a>{' '}
+              o por WhatsApp al {CONTACTO.whatsapp}. Toda corrección queda anotada con su
+              fecha.
+            </p>
+          </Tema>
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter descargo={false} />
     </>
   )
 }

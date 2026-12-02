@@ -71,7 +71,12 @@ describe('check:copy — árbol limpio con la redacción permitida pasa', () => 
         'Cada participante publica su producción estimada y sus precios de compra y venta.',
         'MAPE.LEGAL no compra, no vende ni intermedia oro y no administra fondos.',
         'La ley nominal es kilates ÷ 24 (18k = 75 % de oro fino).',
-        'Verificar certificado · Certificado de Origen oficial · Certificación de Procedencia.',
+        'Verificar sello · Número de sello · Certificado de Origen oficial · Certificación de Procedencia.',
+        'El número del Certificado de Origen oficial del lote y, si lo tiene, el del sello MAPE.LEGAL.',
+        'El margen de diferencia aceptable entre pesadas todavía no está fijado.',
+        'Cada quien ve solo lo que le corresponde; nadie ve las condiciones comerciales de los demás.',
+        'Cita en revisión por el equipo legal.',
+        'Escríbanos por WhatsApp si tiene dudas.',
         "['≥ 80 %', 'Recuperación objetivo']",
         'style={{ width: "75%" }}',
       ].join('\n'),
@@ -107,6 +112,20 @@ describe('check:copy — falla ante lo prohibido', () => {
     fallaCon({ 'app/x/page.tsx': 'Toda la producción va a un único destino.' }, /destino único/i);
     fallaCon({ 'lib/x.ts': "const socio = 'Inversiones CKI'" }, /Inversiones CKI/);
     fallaCon({ 'app/x/page.tsx': 'Capacidad de 90 kg/mes.' }, /90 kg/);
+  });
+  test('copy humanizado: marcas de trabajo, jerga, márgenes, sello llamado certificado y voseo', () => {
+    fallaCon({ 'app/x/page.tsx': 'Texto: [TEXTO PENDIENTE DE APROBACIÓN]' }, /marca de trabajo/i);
+    fallaCon({ 'lib/content/x.ts': "export const UMBRAL = 'Umbral: [POR DEFINIR].'" }, /marca de trabajo/i);
+    fallaCon({ 'app/x/page.tsx': 'Art. 38 de la Ley. [VERIFICAR LEGAL MINERO]' }, /marca de trabajo/i);
+    fallaCon({ 'app/x/page.tsx': 'Vigencia: [CONFIRMAR]' }, /marca de trabajo/i);
+    fallaCon({ 'app/x/page.tsx': 'Pendiente de aprobación de CHT, CAPITÁN LEGAL y LEGAL MINERO' }, /rol interno/i);
+    fallaCon({ 'app/x/page.tsx': 'Control de acceso por rol (RBAC)' }, /jerga de software/i);
+    fallaCon({ 'app/x/page.tsx': 'Cadena de custodia con eventos encadenados por hash' }, /jerga de software/i);
+    fallaCon({ 'app/x/page.tsx': 'Disponible también en /api/precio/historico.' }, /jerga de software/i);
+    fallaCon({ 'app/x/page.tsx': 'Ningún rol ve los márgenes de otro.' }, /márgenes/i);
+    fallaCon({ 'components/x.tsx': "{ href: '/verificar', label: 'Verificar certificado' }" }, /es un sello/i);
+    fallaCon({ 'app/x/Form.tsx': 'placeholder="Número de certificado"' }, /es un sello/i);
+    fallaCon({ 'app/x/page.tsx': 'Escribinos por WhatsApp si tenés dudas.' }, /voseo/i);
   });
   test('identidad incompleta en la fuente única o superficie que no la importa', () => {
     const r = correr(CHECK_COPY, { ...BASE_OK, 'lib/content/copy-legal.ts': "export const ROL_CHT = 'no compra ni vende mineral.'" });

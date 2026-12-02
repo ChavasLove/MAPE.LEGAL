@@ -51,8 +51,15 @@
  *    ("cada participante publica… precio de compra").
  *  - "certificado/reconocido/acreditado" predicados del estándar, del sello o
  *    de OCDE/LBMA/CRAFT/INHGEOMIN → bloqueados. Exentos: Certificado de Origen /
- *    Certificación de Procedencia (acto oficial), "Verificar certificado" (nav)
- *    y las negaciones ("no implica certificación…", "no está certificado").
+ *    Certificación de Procedencia (acto oficial) y las negaciones ("no implica
+ *    certificación…", "no está certificado"). El registro MAPE.LEGAL es un
+ *    SELLO: "Verificar certificado" / "Número de certificado" → bloqueados
+ *    (2-dic-2026); se dice "Verificar sello" / "Número de sello".
+ *  - Copy humanizado (2-dic-2026): en público no pasan las marcas de trabajo
+ *    (corchetes de texto pendiente, de verificación legal, de valor por definir
+ *    o por confirmar), los roles internos del equipo, la jerga de software
+ *    (control de acceso por siglas, eventos "encadenados por hash", rutas de la
+ *    API), los "márgenes" comerciales ni el voseo.
  *  - Exclusividad de compra (comprador exclusivo, venta/mercado exclusivo,
  *    destino único) → bloqueada; pasa la negación ("sin exclusividad de compra",
  *    "ni un destino único").
@@ -294,6 +301,23 @@ const RULES = [
   { re: /acuerdo\s+(?:de\s+)?inhgeomin/i, exclude: /no\s+(?:existe|consta)/i, label: '"Acuerdo (de) INHGEOMIN" — no existe Acuerdo en La Gaceta que respalde el sello' },
   { re: /consulta\s+(?:previa\s+)?(?:del\s+convenio\s+169\s+)?(?:completada|cumplida|realizada)/i, label: 'consulta previa "completada/cumplida/realizada" — es un derecho vigente (Convenio 169 OIT; SCO-0090-2014), no un trámite cumplido; solo consta con acta' },
   { re: /\bMAPE\s*\.?\s*LEGAL\s+emite/i, label: '"MAPE LEGAL emite" — la plataforma registra y digitaliza; no emite certificados' },
+
+  // Copy humanizado del sitio público (auditoría de contenido, 2-dic-2026).
+  // El visitante no ve marcas de trabajo, jerga de software, voseo ni el
+  // sello llamado "certificado". Las notas para el equipo viven en comentarios
+  // con otra redacción (p. ej. "POR CONFIRMAR"), no con estos marcadores.
+  { re: /\[TEXTO PENDIENTE|\[VERIFICAR LEGAL|\[POR DEFINIR\]|\[CONFIRMAR\]/i, label: 'marca de trabajo en copy público — decirlo en lenguaje humano ("todavía no está fijado", "cita en revisión por el equipo legal") o dejarlo solo en un comentario' },
+  { re: /CAPIT[ÁA]N\s+LEGAL|\bLEGAL\s+MINERO\b/, label: 'rol interno del equipo en copy público — no se nombra al visitante' },
+  { re: /\bRBAC\b|encadenad[oa]s\s+por\s+hash|modelo\s+de\s+datos|\/api\/precio\/historico/i, label: 'jerga de software en copy público — usar la redacción humana (acceso según el rol; cada lote deja una secuencia de pasos; no documentar rutas de la API)' },
+  // "Márgenes" comerciales: no se mencionan en lo público. "Margen de
+  // diferencia aceptable entre pesadas" (conciliación de pesos) no es un margen
+  // comercial y pasa.
+  { re: /\bm[áa]rgenes\b|\bmargen(?:es)?\s+(?:comercial(?:es)?|de\s+(?:compra|venta|ganancia|utilidad|comercializaci[oó]n))/i, label: '"márgenes" comerciales en copy público — decir "condiciones comerciales" o no mencionarlos' },
+  // El registro MAPE.LEGAL es un SELLO, no un certificado. "Certificado de
+  // Origen" / "Certificación de Procedencia" (documento oficial) siguen pasando.
+  { re: /verificar\s+(?:un\s+|el\s+)?certificado\b(?!\s+de\s+origen)|n[úu]mero\s+de\s+certificado\b(?!\s+de\s+origen)/i, label: '"verificar certificado" / "número de certificado" para el registro MAPE.LEGAL — es un sello: "Verificar sello", "Número de sello"' },
+  // Tratamiento: "usted" en todo el sitio público en español; sin voseo.
+  { re: /\b(?:ten[ée]s|quer[ée]s|pod[ée]s|sab[ée]s|escribinos|contanos|consultanos|mandanos|avisanos|llamanos)\b/i, label: 'voseo en copy público — el sitio trata de "usted"' },
 
   // Entidades no constituidas / marca no registrada
   { re: /asociaci[óo]n\s+de\s+mineros\s+mape/i, label: '"Asociación de Mineros MAPE" — entidad no constituida' },

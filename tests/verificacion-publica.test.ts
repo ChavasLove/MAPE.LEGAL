@@ -149,6 +149,8 @@ describe('texto público', () => {
       assert.doesNotMatch(t, /(est[áa]ndar|sello|plataforma)\s+(est[áa]\s+|es\s+)?(certificad|reconocid|acreditad)[oa]/i);
       assert.doesNotMatch(t, /(certificad|reconocid|acreditad|avalad)[oa]s?\s+por\s+(la\s+)?(OCDE|LBMA|INHGEOMIN)/i);
     }
-    assert.match(VERIFICAR_ALCANCE_MINIMO, /únicamente\s+el número de sello y su estado/);
+    // Copy humanizado (2-dic-2026): el alcance mínimo se dice en lenguaje llano.
+    assert.match(VERIFICAR_ALCANCE_MINIMO, /Solo se muestra el número y el estado/);
+    assert.match(VERIFICAR_ALCANCE_MINIMO, /no aparecen nombres, minas, pesos ni documentos/);
   });
 });

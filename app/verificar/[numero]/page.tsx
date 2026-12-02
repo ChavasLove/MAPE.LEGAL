@@ -7,7 +7,7 @@ import {
   ESTADO_VERIFICACION_ETIQUETA, VERIFICAR_LIMITE, VERIFICAR_VENTANA_MS, responderVerificacion,
   type Buscador, type EstadoVerificacion, type VerificacionPublica,
 } from '@/lib/certificados/publico'
-import { VERIFICAR_NO_CONSTA, VERIFICAR_SELLO_AVISO } from '@/lib/content/copy-legal'
+import { RAZON_SOCIAL, VERIFICAR_NO_CONSTA, VERIFICAR_SELLO_AVISO } from '@/lib/content/copy-legal'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,11 +56,12 @@ function ShellFooter() {
     <footer style={{ position: 'relative' }}>
       <TopoBand variant="dark" position="band" />
       <div className="logo">MAPE LEGAL</div>
-      <div className="copy">© 2026 MAPE LEGAL</div>
+      <div className="copy">© 2026 {RAZON_SOCIAL}</div>
       <div className="links">
         <Link href="/verificar">Verificar otro</Link>
         <Link href="/pequena-mineria">Pequeña minería</Link>
         <Link href="/#contacto">Contacto</Link>
+        <Link href="/aviso-legal">Aviso legal</Link>
       </div>
     </footer>
   )

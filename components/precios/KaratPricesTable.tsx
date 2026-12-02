@@ -24,7 +24,7 @@
 
 import { useState, type CSSProperties } from 'react';
 import { type LivePrices } from './LivePricesWidget';
-import { AVISO_PRECIO_INFORMATIVO, SOLO_INFORMATIVO } from '@/lib/content/copy-legal';
+import { SOLO_INFORMATIVO } from '@/lib/content/copy-legal';
 
 const SHADOW_SM = '0 2px 6px rgba(31,42,56,0.05)';
 
@@ -179,8 +179,8 @@ export default function KaratPricesTable({
         }}
       >
         {t(
-          'A diferencia del precio de arriba, que es por gramo de oro fino, estas cifras son por unidad del material al kilataje indicado: el oro contenido según su ley nominal (kilates ÷ 24), sin ningún factor de compra. 1 penique (dwt) = 1.5552 g. Se derivan del mismo precio del día y del tipo de cambio de compra del BCH.',
-          'Unlike the price above, which is per gram of fine gold, these figures are per unit of material at the stated karat: the gold it contains at its nominal fineness (karats ÷ 24), with no buying factor. 1 pennyweight (dwt) = 1.5552 g. Derived from the same daily price and the BCH buying exchange rate.',
+          'El precio de arriba es por gramo de oro fino. Estas cifras son por unidad de material al kilataje indicado: cuentan solo el oro que contiene según su ley nominal (kilates ÷ 24). 1 penique (dwt) = 1.5552 g. Salen del mismo precio del día y del tipo de cambio de compra del BCH.',
+          'The price above is per gram of fine gold. These figures are per unit of material at the stated karat: they count only the gold it contains at its nominal fineness (karats ÷ 24). 1 pennyweight (dwt) = 1.5552 g. Derived from the same daily price and the BCH buying exchange rate.',
         )}
       </p>
 
@@ -247,22 +247,9 @@ export default function KaratPricesTable({
         }}
       >
         {t(
-          'La ley nominal es una referencia aritmética. En una transacción real, el contenido de oro fino se determina por ensaye, no por el kilataje declarado. Sin tipo de cambio del BCH, las cifras en lempiras no se muestran.',
+          'La ley nominal es solo una cuenta de referencia (por ejemplo, 18 kilates = 75,0 % de oro fino). En una venta real, cuánto oro fino hay se determina por ensaye, no por el kilataje declarado. Si falta el tipo de cambio del BCH, las cifras en lempiras no se muestran.',
           'Nominal fineness is an arithmetic reference. In an actual transaction, the fine gold content is determined by assay, not by the declared karat. Without the BCH exchange rate, lempira figures are not shown.',
         )}
-      </p>
-      <p
-        role="note"
-        style={{
-          margin: '8px 0 0',
-          fontSize: 12,
-          lineHeight: 1.6,
-          color: 'var(--t2)',
-          fontFamily: 'var(--font-body)',
-          maxWidth: 640,
-        }}
-      >
-        {AVISO_PRECIO_INFORMATIVO}
       </p>
     </div>
   );

@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { createClient } from '@supabase/supabase-js'
 import TopoBand from '@/components/decor/TopoBand'
+import SiteFooter from '@/components/landing/SiteFooter'
 import {
   VERIFICAR_CARGA_INICIAL,
   VERIFICAR_ALCANCE_MINIMO,
-  VERIFICAR_SELLO_AVISO,
+  VERIFICAR_NO_SUSTITUYE,
   VERIFICAR_TITULO,
 } from '@/lib/content/copy-legal'
 import VerificarForm from './VerificarForm'
@@ -14,7 +15,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = {
   title: VERIFICAR_TITULO,
   description:
-    'Compruebe si un número de registro del sello complementario de trazabilidad MAPE.LEGAL consta en la base operada por Corporación Hondureña Tenka, S.A. La consulta no sustituye el Certificado de Origen oficial.',
+    'Escriba el número de un sello MAPE.LEGAL para ver si está en el registro y en qué estado se encuentra. La consulta no sustituye el Certificado de Origen oficial.',
   alternates: { canonical: '/verificar' },
 }
 
@@ -109,45 +110,14 @@ export default async function VerificarEntryPage() {
 
           <VerificarForm />
 
-          <p
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 12,
-              color: 'var(--t3)',
-              marginTop: 24,
-              lineHeight: 1.6,
-            }}
-          >
-            Esta consulta se limita al registro público del sello complementario
-            MAPE.LEGAL. Los datos personales del productor y los montos de la
-            transacción no son públicos.
-          </p>
-          <p
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 12,
-              color: 'var(--t3)',
-              marginTop: 12,
-              lineHeight: 1.6,
-            }}
-          >
-            {VERIFICAR_SELLO_AVISO}
+          <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7, marginTop: 24 }}>
+            {VERIFICAR_NO_SUSTITUYE}
           </p>
         </div>
       </section>
 
-      <footer style={{ position: 'relative' }}>
-        <TopoBand variant="dark" position="band" />
-        <div className="logo">MAPE LEGAL</div>
-        <div className="copy">
-          © 2026 MAPE LEGAL
-        </div>
-        <div className="links">
-          <Link href="/">Inicio</Link>
-          <Link href="/pequena-mineria">Pequeña minería</Link>
-          <Link href="/#contacto">Contacto</Link>
-        </div>
-      </footer>
+      {/* Pie compartido: nombra a la titular (CHT) y enlaza el aviso legal. */}
+      <SiteFooter />
     </>
   )
 }

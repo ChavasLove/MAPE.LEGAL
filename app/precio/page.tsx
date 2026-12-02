@@ -1,13 +1,12 @@
 // /precio — Precio informativo del oro de la plataforma MAPE.LEGAL.
 //
-// Registro institucional, no pieza comercial: publica el precio informativo
-// diario (fijado a las 08:00 hora de Honduras, fijo durante la jornada) y lo
-// acompaña siempre del aviso literal AVISO_PRECIO_INFORMATIVO y de la fórmula
-// pública con fuente y fecha. DEC-2026-11-26-1 / DEC-2026-11-27-2: sin factor
-// de compra, con el tipo de cambio de COMPRA del BCH. Aquí no hay comprador,
-// ni "precio de compra", ni requisitos "para vender a X" — solo lo que la ley
-// exige a cualquier comprador formal. MAPE.LEGAL no compra, no vende ni
-// intermedia oro ni administra fondos. Sin lenguaje de venta ni CTAs.
+// Publica el precio informativo diario (fijado a las 08:00 hora de Honduras,
+// fijo durante la jornada). El aviso literal AVISO_PRECIO_INFORMATIVO aparece
+// UNA vez, junto a la cifra; la fórmula se explica en frases y se muestra con
+// su fuente y su fecha. DEC-2026-11-26-1 / DEC-2026-11-27-2: sin factor de
+// compra, con el tipo de cambio de COMPRA del BCH. MAPE.LEGAL no compra, no
+// vende ni intermedia oro ni administra fondos. El bloque "Qué suele pedir un
+// comprador formal" vive en /comercializacion (copy humanizado, 2-dic-2026).
 //
 // Las filas de la BD son indelebles y guardan un factor registrado (columna
 // NOT NULL de la migración 030) que NO se renderiza: el precio mostrado se
@@ -30,20 +29,15 @@ import {
 } from '@/lib/precio/consulta'
 import { GRAMOS_POR_ONZA_TROY } from '@/lib/precio/calculo'
 import {
+  AVISO_PRECIO_INFORMATIVO,
   DATO_NO_DISPONIBLE,
   ETIQUETA_TIPO_CAMBIO,
+  FORMULA_PRECIO_EN_FRASES,
   FUENTE_TIPO_CAMBIO,
   PRECIO_REF_FORMULA,
   ROTULO_PRECIO_INFORMATIVO,
   SOLO_INFORMATIVO,
   PRECIO_REF_APLICACION_ORO_FINO,
-  PRECIO_REF_REQUISITOS_TITULO,
-  PRECIO_REF_REQUISITOS_ITEMS,
-  PRECIO_REF_REQUISITOS_CIERRE,
-  PRECIO_REF_NATURALEZA_TITULO,
-  PRECIO_REF_NATURALEZA,
-  PRECIO_REF_REQUISITOS_NOTA_REGISTRO,
-  PRECIO_REF_CARACTER_COMERCIAL,
 } from '@/lib/content/copy-legal'
 
 export const runtime = 'nodejs'
@@ -52,14 +46,14 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Precio del oro en lempiras por gramo de oro fino — solo informativo',
   description:
-    'Precio internacional del oro convertido a lempiras por gramo de oro fino con el tipo de cambio de compra del BCH, publicado una vez al día con fórmula pública, fuente y fecha. Solo informativo: MAPE.LEGAL no compra, no vende ni intermedia oro.',
+    'Precio internacional del oro en lempiras por gramo de oro fino, con el tipo de cambio de compra del BCH. Se publica una vez al día, con su fuente y su fecha. Solo informativo: no es una oferta de compra.',
   alternates: { canonical: '/precio' },
   openGraph: {
     type: 'website',
     locale: 'es_HN',
     title: 'Precio informativo del oro · MAPE.LEGAL',
     description:
-      'Precio diario del oro en lempiras por gramo de oro fino (tipo de cambio de compra del BCH), con fórmula pública y aviso. No es una oferta de compra.',
+      'Precio diario del oro en lempiras por gramo de oro fino (tipo de cambio de compra del BCH), con su fuente y su fecha. No es una oferta de compra.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -157,7 +151,8 @@ export default async function PrecioReferenciaPage() {
               {ROTULO_PRECIO_INFORMATIVO}
             </h1>
             <p style={{ ...MONO_EYEBROW, color: 'var(--moss)' }}>{SOLO_INFORMATIVO}</p>
-            <p style={BODY}>{PRECIO_REF_CARACTER_COMERCIAL}</p>
+            {/* El aviso de que el precio es solo informativo va UNA vez, aquí. */}
+            <p style={BODY}>{AVISO_PRECIO_INFORMATIVO}</p>
 
             {mostrado ? (
               <div
@@ -187,22 +182,20 @@ export default async function PrecioReferenciaPage() {
                   )}
                 </div>
                 <p style={{ marginTop: 12, fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }}>
-                  Fijado el {fmtFechaLarga(mostrado.fecha)} a las 08:00 horas (Honduras). No varía
-                  durante el día.
+                  Fijado el {fmtFechaLarga(mostrado.fecha)} a las 8:00 de la mañana (Honduras). No
+                  cambia durante el día.
                 </p>
                 {!vigente && anterior && (
                   <p style={{ marginTop: 8, fontSize: 14, color: 'var(--slate)', lineHeight: 1.7 }}>
-                    Último precio informativo publicado, correspondiente al{' '}
-                    {fmtFechaLarga(anterior.fecha)}. El precio informativo de hoy (
-                    {fmtFechaLarga(hoy)}) aún no ha sido fijado.
+                    Este es el último precio publicado, del {fmtFechaLarga(anterior.fecha)}. El
+                    de hoy ({fmtFechaLarga(hoy)}) todavía no se ha fijado.
                   </p>
                 )}
               </div>
             ) : (
               <div style={CARD}>
                 <p style={BODY}>
-                  Aún no se ha publicado un precio informativo. La fórmula de cálculo y la
-                  política que lo rigen se publican a continuación.
+                  Todavía no se ha publicado un precio. Abajo le contamos cómo se calcula.
                 </p>
               </div>
             )}
@@ -211,8 +204,9 @@ export default async function PrecioReferenciaPage() {
           {/* ── BLOQUE 2 — Fórmula pública ────────────────────────────── */}
           <section aria-labelledby="formula-titulo" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <h2 id="formula-titulo" style={SECTION_TITLE}>
-              Fórmula pública.
+              Cómo se calcula.
             </h2>
+            <p style={BODY}>{FORMULA_PRECIO_EN_FRASES}</p>
             <div style={CARD}>
               <p
                 style={{
@@ -231,24 +225,26 @@ export default async function PrecioReferenciaPage() {
                 <InsumoRow
                   etiqueta="Precio internacional del oro del día"
                   valor={mostrado && mostrado.referencia_lbma_usd_oz > 0 ? `USD ${fmtL(mostrado.referencia_lbma_usd_oz)} por onza troy` : DATO_NO_DISPONIBLE}
-                  nota={mostrado ? `Capturado en la fijación del ${fmtFechaLarga(mostrado.fecha)}, 08:00 horas (Honduras).` : undefined}
+                  nota={mostrado ? `Dato tomado el ${fmtFechaLarga(mostrado.fecha)}, a las 8:00 de la mañana (Honduras).` : undefined}
                 />
                 <InsumoRow
                   etiqueta={ETIQUETA_TIPO_CAMBIO}
                   valor={mostrado && mostrado.tipo_cambio_bch > 0 ? `L ${fmtL(mostrado.tipo_cambio_bch, 4)} por USD` : DATO_NO_DISPONIBLE}
-                  nota={`Fuente: ${FUENTE_TIPO_CAMBIO}, tipo de cambio de compra vigente en la fecha de la fijación.`}
+                  nota={`Fuente: ${FUENTE_TIPO_CAMBIO}. Es el tipo de cambio de compra vigente ese día.`}
                 />
                 <InsumoRow
-                  etiqueta="Constante de conversión"
+                  etiqueta="Onza troy"
                   valor={`1 onza troy = ${GRAMOS_POR_ONZA_TROY} g`}
-                  nota="Constante física, no configurable. Sin ningún factor de compra."
+                  nota="Una onza troy equivale a esa cantidad de gramos (dato fijo)."
                   last
                 />
               </div>
               <p style={{ marginTop: 12, fontSize: 13, color: 'var(--t2)', lineHeight: 1.7 }}>
-                El precio publicado es solo informativo y no aplica ningún porcentaje ni
-                descuento sobre el precio internacional. Toda revisión de la fórmula o de las
-                fuentes se publica como nueva versión de la política de publicación.
+                Si la fórmula o las fuentes cambian, se publica una nueva versión de la{' '}
+                <Link href="/politica-de-precios" style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>
+                  política de publicación
+                </Link>
+                .
               </p>
             </div>
           </section>
@@ -256,7 +252,7 @@ export default async function PrecioReferenciaPage() {
           {/* ── BLOQUE 3 — Expresado sobre oro fino ───────────────────── */}
           <section aria-labelledby="oro-fino-titulo" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <h2 id="oro-fino-titulo" style={SECTION_TITLE}>
-              Expresado sobre oro fino.
+              Es por gramo de oro fino.
             </h2>
             <div style={CARD}>
               <p style={{ fontSize: 16, color: 'var(--ink)', lineHeight: 1.7 }}>
@@ -265,73 +261,18 @@ export default async function PrecioReferenciaPage() {
             </div>
           </section>
 
-          {/* ── BLOQUE 4 — Qué suele pedir un comprador formal ─────────── */}
-          {/* Misma jerarquía visual que el precio: card destacada, no
-              colapsable, en el cuerpo de la página — nunca en el pie. Sin
-              nombrar comprador alguno. */}
-          <section aria-labelledby="requisitos-titulo" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h2 id="requisitos-titulo" style={SECTION_TITLE}>
-              {PRECIO_REF_REQUISITOS_TITULO}
-            </h2>
-            <div
-              style={{
-                ...CARD,
-                background: 'color-mix(in oklch, var(--moss) 7%, white)',
-                border: '1px solid color-mix(in oklch, var(--moss) 28%, white)',
-              }}
-            >
-              <ol
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: 12,
-                  paddingLeft: 22,
-                  fontSize: 16,
-                  color: 'var(--ink)',
-                  lineHeight: 1.7,
-                  fontWeight: 500,
-                }}
-              >
-                {PRECIO_REF_REQUISITOS_ITEMS.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ol>
-              <p style={{ marginTop: 16, fontSize: 15, color: 'var(--ink)', lineHeight: 1.7 }}>
-                {PRECIO_REF_REQUISITOS_CIERRE}
-              </p>
-              <p style={{ marginTop: 12, fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>
-                {PRECIO_REF_REQUISITOS_NOTA_REGISTRO}
-              </p>
-            </div>
-          </section>
-
-          {/* ── BLOQUE 5 — Naturaleza: el aviso literal del precio informativo ── */}
-          <section aria-labelledby="naturaleza-titulo" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <h2 id="naturaleza-titulo" style={SECTION_TITLE}>
-              {PRECIO_REF_NATURALEZA_TITULO}
-            </h2>
-            <div style={CARD}>
-              <p style={{ fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }}>
-                {PRECIO_REF_NATURALEZA}
-              </p>
-              <p style={{ marginTop: 12, fontSize: 15, color: 'var(--t2)', lineHeight: 1.7 }}>
-                {PRECIO_REF_CARACTER_COMERCIAL}
-              </p>
-            </div>
-          </section>
-
           {/* ── BLOQUE 6 — Enlaces ────────────────────────────────────── */}
           <section aria-label="Enlaces relacionados" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={MONO_EYEBROW}>Documentos relacionados</div>
+            <div style={MONO_EYEBROW}>Para seguir leyendo</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <Link href="/politica-de-precios" style={{ color: 'var(--moss)', fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
                 Política de publicación del precio informativo →
               </Link>
-              <Link href="/verificar" style={{ color: 'var(--moss)', fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
-                Verificación del sello complementario →
+              <Link href="/comercializacion" style={{ color: 'var(--moss)', fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
+                Qué suele pedir un comprador formal →
               </Link>
               <a href="#historico" style={{ color: 'var(--moss)', fontWeight: 600, fontSize: 15, textDecoration: 'none' }}>
-                Histórico de precios informativos →
+                Precios de días anteriores →
               </a>
             </div>
           </section>
@@ -339,16 +280,16 @@ export default async function PrecioReferenciaPage() {
           {/* ── Histórico (evidencia de auditoría) ────────────────────── */}
           <section id="historico" aria-labelledby="historico-titulo" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <h2 id="historico-titulo" style={SECTION_TITLE}>
-              Histórico de precios informativos.
+              Precios de días anteriores.
             </h2>
             {historial.length === 0 ? (
-              <p style={BODY}>Sin registros publicados todavía.</p>
+              <p style={BODY}>Todavía no hay precios publicados.</p>
             ) : (
               <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 560 }}>
                   <thead>
                     <tr>
-                      {['Fecha', 'L / gramo de oro fino', 'Oro internacional (USD/oz)', ETIQUETA_TIPO_CAMBIO, 'Política'].map((th) => (
+                      {['Fecha', 'L / gramo de oro fino', 'Oro internacional (USD/oz)', ETIQUETA_TIPO_CAMBIO].map((th) => (
                         <th
                           key={th}
                           scope="col"
@@ -384,9 +325,6 @@ export default async function PrecioReferenciaPage() {
                         <td style={{ padding: '10px 14px', fontSize: 13, color: 'var(--t2)', background: 'var(--bg)', fontFamily: 'var(--font-mono)' }}>
                           {r.tipo_cambio_bch > 0 ? fmtL(r.tipo_cambio_bch, 4) : DATO_NO_DISPONIBLE}
                         </td>
-                        <td style={{ padding: '10px 14px', fontSize: 13, color: 'var(--t2)', background: 'var(--bg)', fontFamily: 'var(--font-mono)' }}>
-                          v{r.version_politica}
-                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -394,11 +332,8 @@ export default async function PrecioReferenciaPage() {
               </div>
             )}
             <p style={{ fontSize: 13, color: 'var(--t3)', lineHeight: 1.7 }}>
-              Registro histórico disponible también en formato de datos en /api/precio/historico.
-              Los registros publicados no se eliminan; las correcciones se documentan por
-              reemplazo. El precio de cada fila se recalcula con la fórmula pública vigente
-              (precio internacional × tipo de cambio de compra del BCH ÷ {GRAMOS_POR_ONZA_TROY}),
-              sin ningún factor.
+              Los precios publicados no se borran; si hay que corregir uno, queda anotado el
+              reemplazo. Cada fila se muestra calculada con la fórmula de hoy.
             </p>
           </section>
         </div>
