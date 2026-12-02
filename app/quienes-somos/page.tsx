@@ -15,7 +15,6 @@ import {
   ALIANZAS_TITULO,
   CONFLICTO_INTERES_CHT,
   CONTACTO,
-  ESTANDAR_NATURALEZA,
   IDENTIDAD_FONDOS_TARIFAS,
   POSICIONAMIENTO_PLATAFORMA,
   RAZON_SOCIAL,
@@ -114,7 +113,6 @@ export default function QuienesSomosPage() {
               expediente. Así, un lote de oro llega a su destino con el origen documentado,
               sea cual sea el comprador que el productor elija.
             </p>
-            <p style={BODY}>{ESTANDAR_NATURALEZA}</p>
             <p style={BODY}>
               El estándar se publica hoy como borrador ({ESTANDAR_ROTULO_BORRADOR.toLowerCase()}):{' '}
               <Link href="/estandar" style={{ color: 'var(--moss)' }}>
@@ -124,9 +122,9 @@ export default function QuienesSomosPage() {
               <Link href="/publicaciones" style={{ color: 'var(--moss)' }}>
                 publicaciones de los participantes
               </Link>{' '}
-              todavía no está abierto. Las municipalidades pueden adoptar el estándar:{' '}
+              todavía no está abierto. Si usted es de una municipalidad,{' '}
               <Link href="/municipalidades" style={{ color: 'var(--moss)' }}>
-                Para municipalidades
+                vea cómo adoptarlo
               </Link>
               .
             </p>

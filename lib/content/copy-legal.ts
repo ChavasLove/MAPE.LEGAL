@@ -59,16 +59,18 @@ export const IDENTIDAD_FONDOS_TARIFAS =
   'volumen del oro.'
 
 /**
- * Posicionamiento público de la plataforma (DEC-2026-11-27-2): marketplace
- * abierto, sin exclusividad de compra. Lo que aún no opera se presenta como
- * "en implementación", sin datos falsos.
+ * Posicionamiento público de la plataforma (DEC-2026-11-27-2). Párrafo único
+ * de /quienes-somos: reúne la definición del estándar y la del marketplace
+ * abierto, para no repetir la misma idea en dos párrafos seguidos.
  */
 export const POSICIONAMIENTO_PLATAFORMA =
-  'MAPE.LEGAL es un estándar abierto de trazabilidad del oro de la minería ' +
-  'artesanal y de pequeña escala, y un marketplace sin exclusividad de compra: ' +
-  'usted vende a quien elija. Cada participante publicará su producción ' +
-  'estimada y sus precios; CHT no carga esos precios. Lo que todavía no está ' +
-  'abierto, lo decimos tal cual.'
+  'MAPE.LEGAL es un estándar abierto y voluntario para documentar el origen ' +
+  'del oro de la minería artesanal y de pequeña escala, y un marketplace ' +
+  'sin exclusividad de compra: usted vende a quien elija. Está alineado con las ' +
+  'guías de la OCDE y de la LBMA solo como referencia: no es una ' +
+  'certificación ni un aval de la OCDE, la LBMA, CRAFT ni INHGEOMIN. Lo ' +
+  `desarrolla ${RAZON_SOCIAL} (CHT), que no compra ni vende oro. Cualquier ` +
+  'participante o municipalidad puede adoptarlo.'
 
 /* ── Precio informativo y tipo de cambio (DEC-2026-11-26-1 / DEC-2026-11-27-2) ── */
 
