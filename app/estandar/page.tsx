@@ -13,6 +13,8 @@ import PublicNav from '@/components/landing/PublicNav'
 import SiteFooter from '@/components/landing/SiteFooter'
 import { ESTANDAR_NATURALEZA } from '@/lib/content/copy-legal'
 import {
+  BASE_LEGAL_REMISION,
+  BASE_LEGAL_REMISION_ENLACE,
   CANAL_CORRECCIONES,
   ESTANDAR_AVISO_BORRADOR,
   ESTANDAR_ROTULO_BORRADOR,
@@ -146,6 +148,15 @@ export default function EstandarPage() {
                   <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7, marginTop: 8 }}>{s.alcance}</p>
                   {s.fundamento ? (
                     <p style={{ ...MONO, fontSize: 12, marginTop: 8 }}>Base legal: {s.fundamento}</p>
+                  ) : null}
+                  {s.baseLegalEnAvisoLegal ? (
+                    <p style={{ ...MONO, fontSize: 12, marginTop: 8 }}>
+                      {BASE_LEGAL_REMISION}{' '}
+                      <Link href="/aviso-legal" style={{ color: 'var(--moss)', fontWeight: 600 }}>
+                        {BASE_LEGAL_REMISION_ENLACE}
+                      </Link>
+                      .
+                    </p>
                   ) : null}
                   {s.texto ? (
                     <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7, marginTop: 8 }}>{s.texto}</p>

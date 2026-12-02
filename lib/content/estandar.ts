@@ -21,8 +21,8 @@
  *  - CHT es desarrolladora y titular de la plataforma y del estándar; no
  *    compra ni vende mineral. El texto de identidad vive en copy-legal.ts.
  *  - Una cita legal que el equipo legal aún no confirma contra La Gaceta NO
- *    se publica en el cuerpo de las secciones: vive solo en la tabla de
- *    /aviso-legal, con su rótulo de revisión. Antes de citar la Ley General de Minería,
+ *    se publica en el cuerpo de las secciones: la sección remite al aviso
+ *    legal (baseLegalEnAvisoLegal), donde vive con su rótulo de revisión. Antes de citar la Ley General de Minería,
  *    contrastar contra LGM_ARTICULOS_ANULADOS (lib/legal/vigenciaLGM.ts).
  *  - El estándar está ALINEADO con las guías OCDE y LBMA (y con CRAFT) como
  *    referencias de diseño: eso no implica certificación, membresía ni aval.
@@ -98,6 +98,10 @@ export const POLITICA_CADENA_AVISO_BORRADOR =
   '«ya cumple». El índice de temas está a la vista; el texto completo de ' +
   'cada apartado se publicará cuando esté aprobado.'
 
+/** Remisión al aviso legal cuando la base legal de una sección sigue en revisión. */
+export const BASE_LEGAL_REMISION = 'La base legal de esta sección está en el'
+export const BASE_LEGAL_REMISION_ENLACE = 'Aviso legal'
+
 /* ── Estructura del estándar ────────────────────────────────────────── */
 
 export interface SeccionDocumento {
@@ -107,6 +111,8 @@ export interface SeccionDocumento {
   alcance: string
   /** Fundamento normativo de referencia. Solo citas ya confirmadas por el equipo legal. */
   fundamento?: string
+  /** true = la base legal aún no está confirmada; la sección remite al aviso legal. */
+  baseLegalEnAvisoLegal?: boolean
   /** Texto definitivo aprobado; null mientras el documento sea borrador. */
   texto: string | null
 }
@@ -136,8 +142,9 @@ export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
     alcance:
       'Qué datos y documentos anota el comercializador de cada fuente de ' +
       'mineral antes de recibir un lote, y cómo se guardan.',
-    // Base legal sin publicar aquí: la cita del Reglamento 042-2013 (Art. 43, incisos c, e y f, del Reglamento)
-    // sigue en revisión legal y se muestra solo en la tabla de /aviso-legal.
+    // La cita del Reglamento 042-2013 (Art. 43, incisos c, e y f, del Reglamento) sigue en revisión
+    // legal: aquí solo se remite a la tabla de /aviso-legal.
+    baseLegalEnAvisoLegal: true,
     texto: null,
   },
   {
@@ -149,8 +156,9 @@ export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
       'ley la exige, contar con la constancia de la consulta previa, libre e ' +
       'informada (CLPI). De una fuente sin permiso vigente o fuera de área no ' +
       'pueden salir lotes.',
-    // Base legal sin publicar aquí: la cita del Art. 90 de la Ley sigue en
-    // revisión legal y se muestra solo en la tabla de /aviso-legal.
+    // La cita del Art. 90 de la Ley sigue en revisión legal: aquí solo se
+    // remite a la tabla de /aviso-legal.
+    baseLegalEnAvisoLegal: true,
     texto: null,
   },
   {
