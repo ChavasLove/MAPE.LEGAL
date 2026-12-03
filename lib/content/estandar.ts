@@ -48,18 +48,25 @@ export function fechaLarga(iso: string): string {
   return `${dia} de ${MESES[mes - 1]} de ${anio}`
 }
 
+/** "2026-11-12" → "noviembre de 2026". La fecha exacta del borrador no está confirmada. */
+export function mesYAnio(iso: string): string {
+  const [anio, mes] = iso.split('-').map(Number)
+  if (!anio || !mes || mes > 12) return iso
+  return `${MESES[mes - 1]} de ${anio}`
+}
+
 // Código interno de versión: NO se muestra al visitante. En público se dice
-// "Borrador del <fecha>" (ESTANDAR_ROTULO_BORRADOR).
+// "Borrador de <mes> de <año>" (ESTANDAR_ROTULO_BORRADOR).
 export const ESTANDAR_VERSION = '2.0-BORRADOR'
 export const ESTANDAR_FECHA = '2026-11-12'
 /** Rótulo público del documento. */
-export const ESTANDAR_ROTULO_BORRADOR = `Borrador del ${fechaLarga(ESTANDAR_FECHA)}`
+export const ESTANDAR_ROTULO_BORRADOR = `Borrador de ${mesYAnio(ESTANDAR_FECHA)}`
 // Nota para el equipo: la aprobación pendiente es de CHT y del equipo legal.
 export const ESTANDAR_ESTADO = 'Borrador, todavía sin aprobar'
 
 export const POLITICA_CADENA_VERSION = '2.0-BORRADOR'
 export const POLITICA_CADENA_FECHA = '2026-11-12'
-export const POLITICA_CADENA_ROTULO_BORRADOR = `Borrador del ${fechaLarga(POLITICA_CADENA_FECHA)}`
+export const POLITICA_CADENA_ROTULO_BORRADOR = `Borrador de ${mesYAnio(POLITICA_CADENA_FECHA)}`
 export const POLITICA_CADENA_ESTADO = 'Borrador, todavía sin aprobar'
 
 /* ── Auditoría externa ──────────────────────────────────────────────── */
@@ -87,13 +94,13 @@ export const CANAL_CORRECCIONES = 'gerencia@mape.legal'
 
 /** Aviso de borrador del estándar (encabezado de /estandar). */
 export const ESTANDAR_AVISO_BORRADOR =
-  `Este documento es un borrador, con fecha ${fechaLarga(ESTANDAR_FECHA)}. ` +
+  `Este documento es un borrador de ${mesYAnio(ESTANDAR_FECHA)}. ` +
   'Todavía no está aprobado y no crea obligaciones ni declara que alguien ' +
   '«ya cumple». Cuando se apruebe, se publicará con versión y fecha.'
 
 /** Aviso de borrador de la política de cadena (encabezado de /politica-de-cadena). */
 export const POLITICA_CADENA_AVISO_BORRADOR =
-  `Este documento es un borrador, con fecha ${fechaLarga(POLITICA_CADENA_FECHA)}. ` +
+  `Este documento es un borrador de ${mesYAnio(POLITICA_CADENA_FECHA)}. ` +
   'Todavía no está aprobado y no crea obligaciones ni declara que alguien ' +
   '«ya cumple». El índice de temas está a la vista; el texto completo de ' +
   'cada apartado se publicará cuando esté aprobado.'

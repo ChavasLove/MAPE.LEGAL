@@ -1294,7 +1294,7 @@ Borrador: **no fusionar sin aprobación de Willis.** Solo texto visible; sin cam
 - **El aviso literal del precio (`AVISO_PRECIO_INFORMATIVO`) aparece UNA vez por página**, junto a la cifra (en `/precios`, dentro de `LivePricesWidget`). Esto sustituye la regla anterior de repetirlo en cada vista. La constante no cambió: la siguen usando María, el boletín y las APIs. La fórmula se explica además en frases (`FORMULA_PRECIO_EN_FRASES`); "no aplicamos descuentos ni porcentajes" se dice una vez.
 - **«Sello», no «certificado», para el registro MAPE.LEGAL**: menú "Verificar sello", campo "Número de sello". "Certificado de Origen" / "Certificación de Procedencia" siguen nombrando el documento oficial.
 - **Citas sin confirmación legal** (Art. 38 y Art. 90 de la Ley; Art. 43, incisos c, e y f, del Reglamento 042-2013): `CITAS_LEGALES[...].enRevision = true`. Solo se publican en la tabla de `/aviso-legal` y en la base legal de `/estandar`, con el rótulo `CITA_EN_REVISION`. No se afirman como hecho en la portada, `/comercializacion`, `/precio` ni `/pequena-mineria`; `CONDICION_COMPRA` y `CERTIFICADO_ORIGEN_NOTA` ya no las citan.
-- **`/estandar` y `/politica-de-cadena`**: rótulo "Borrador del 12 de noviembre de 2026" (`ESTANDAR_ROTULO_BORRADOR`, `POLITICA_CADENA_ROTULO_BORRADOR`); cada sección publica título y alcance; `texto` vale `null` y no se renderiza hasta que haya redacción aprobada. No rellenar con articulado nuevo. El margen de diferencia entre pesadas "todavía no está fijado".
+- **`/estandar` y `/politica-de-cadena`**: rótulo "Borrador de noviembre de 2026" (desde el 2-dic-2026 sin día: la fecha exacta no está confirmada; `mesYAnio()`) (`ESTANDAR_ROTULO_BORRADOR`, `POLITICA_CADENA_ROTULO_BORRADOR`); cada sección publica título y alcance; `texto` vale `null` y no se renderiza hasta que haya redacción aprobada. No rellenar con articulado nuevo. El margen de diferencia entre pesadas "todavía no está fijado".
 - **Tratamiento: "usted"** en todo el sitio público en español. Sin voseo. (María conserva su propio registro; no se tocó.)
 - **Cambios de estructura visibles**: el bloque "Qué suele pedir un comprador formal" pasó de `/precio` a `/comercializacion`; `/precio` ya no muestra la columna de versión de política en el histórico; `/publicaciones` ya no muestra la tabla vacía; `/politica-de-precios` resume las versiones en una lista.
 - **[POR CONFIRMAR — Willis / legal]**: la fecha exacta del borrador de la política de precios (hoy dice "Borrador de noviembre de 2026"); los textos nuevos de `/verificar` y del apartado de privacidad de `/aviso-legal`; la confirmación de las tres citas en revisión. Siguiente paso posible, no hecho: páginas `/como-funciona` y `/preguntas-frecuentes`. `/precio` y `/precios` siguen siendo dos rutas.
@@ -1310,3 +1310,12 @@ Borrador: **no fusionar sin aprobación de Willis.** Solo texto visible y la reg
 - **`/municipalidades`**: encabezado "Cómo escribirnos."; la descripción ya no dice "En implementación".
 - **Portada**: `PORTADA_ESTANDAR_FRASE` + enlace a `/estandar` bajo el texto del encabezado.
 - **Fuera de este cambio**: el censo (Willis aún no lo define en público; no existe en el sitio), unificar `/precio` y `/precios`, crear `/como-funciona` y `/preguntas-frecuentes`.
+
+
+## Ajustes de /quienes-somos y rótulo del borrador (2-dic-2026; rama `ccr-a8b9c9b3-wmh2y9`, PR borrador)
+
+Borrador: **no fusionar sin aprobación de Willis.** Solo texto visible.
+
+- **`/quienes-somos`**: un solo párrafo define el estándar (`POSICIONAMIENTO_PLATAFORMA`, reescrito); la página ya no renderiza `ESTANDAR_NATURALEZA` (que sigue en `/estandar` y `/aviso-legal`). El enlace a `/municipalidades` dice "Si usted es de una municipalidad, vea cómo adoptarlo."
+- **Rótulo del borrador sin día**: "Borrador de noviembre de 2026" en todo el sitio (`ESTANDAR_ROTULO_BORRADOR`, `POLITICA_CADENA_ROTULO_BORRADOR` y los dos avisos de borrador usan `mesYAnio()`). No volver a publicar el día 12: la fecha exacta no está confirmada.
+- **Censo**: sigue sin apartado ni texto en el sitio; pendiente de definición de Willis.
