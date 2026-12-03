@@ -18,8 +18,8 @@ const CHECK_NEUTRALIDAD = join(ROOT, 'scripts', 'check-neutralidad-politica.mjs'
 
 // Identidad mínima que checkIdentidad exige en lib/content/copy-legal.ts.
 const COPY_LEGAL_OK = `
-export const ROL_CHT = 'no compra ni vende mineral, no administra fondos y cobra tarifas fijas o por servicio, nunca ligadas al valor ni al volumen del oro.'
-export const IDENTIDAD_FONDOS_TARIFAS = ROL_CHT
+export const ROL_CHT = 'no compra ni vende mineral y no administra fondos.'
+export const IDENTIDAD_FONDOS = ROL_CHT
 `;
 
 interface Arbol {
@@ -43,9 +43,9 @@ function correr(script: string, archivos: Arbol): { status: number; out: string 
 
 const BASE_OK: Arbol = {
   'lib/content/copy-legal.ts': COPY_LEGAL_OK,
-  'app/quienes-somos/page.tsx': `import { IDENTIDAD_FONDOS_TARIFAS } from '@/lib/content/copy-legal'\nexport default () => IDENTIDAD_FONDOS_TARIFAS`,
+  'app/quienes-somos/page.tsx': `import { IDENTIDAD_FONDOS } from '@/lib/content/copy-legal'\nexport default () => IDENTIDAD_FONDOS`,
   'app/page.tsx': `import { ROL_CHT } from '@/lib/content/copy-legal'\nexport default () => ROL_CHT`,
-  'app/aviso-legal/page.tsx': `import { IDENTIDAD_FONDOS_TARIFAS } from '@/lib/content/copy-legal'\nexport default () => IDENTIDAD_FONDOS_TARIFAS`,
+  'app/aviso-legal/page.tsx': `import { IDENTIDAD_FONDOS } from '@/lib/content/copy-legal'\nexport default () => IDENTIDAD_FONDOS`,
 };
 
 function fallaCon(archivos: Arbol, esperado: RegExp, script = CHECK_COPY) {
@@ -60,15 +60,12 @@ function pasa(archivos: Arbol, script = CHECK_COPY) {
 }
 
 describe('check:copy — árbol limpio con la redacción permitida pasa', () => {
-  test('identidad, alianzas calificadas, fórmula sin factor, negaciones', () => {
+  test('identidad, fórmula sin factor, negaciones', () => {
     pasa({
       'app/x/page.tsx': [
-        'FINACOOP: El 27 de noviembre de 2026 le enviamos una carta de intención, con un acuerdo marco (MOU) adjunto. Ese acuerdo todavía no está firmado.',
-        'Todavía no hay ningún convenio firmado. Publicamos el estado real de cada alianza, sin montos ni nombres de personas.',
-        'planetGOLD (PNUD): carta de intención en preparación.',
         'Lempiras por gramo de oro fino = precio internacional del oro × tipo de cambio de compra del BCH ÷ 31.1034768.',
         'El estándar está alineado con la Guía OCDE y la LBMA Responsible Gold Guidance; no implica certificación, membresía ni aval.',
-        'Marketplace abierto, sin exclusividad de compra ni un destino único.',
+        'Mercado abierto, sin exclusividad de compra ni un destino único.',
         'Cada participante publica su producción estimada y sus precios de compra y venta.',
         'MAPE.LEGAL no compra, no vende ni intermedia oro y no administra fondos.',
         'La ley nominal es kilates ÷ 24 (18k = 75 % de oro fino).',
@@ -76,7 +73,6 @@ describe('check:copy — árbol limpio con la redacción permitida pasa', () => 
         'El número del Certificado de Origen oficial del lote y, si lo tiene, el del sello MAPE.LEGAL.',
         'El margen de diferencia aceptable entre pesadas todavía no está fijado.',
         'Cada quien ve solo lo que le corresponde; nadie ve las condiciones comerciales de los demás.',
-        'Esta cita la está revisando un abogado; hasta entonces no la tomamos como segura.',
         'Escríbanos por WhatsApp si tiene dudas.',
         "['≥ 80 %', 'Recuperación objetivo']",
         'style={{ width: "75%" }}',
@@ -102,12 +98,25 @@ describe('check:copy — falla ante lo prohibido', () => {
     fallaCon({ 'app/x/page.tsx': 'Convenio firmado con FINACOOP para crédito al minero.' }, /firmada\/vigente/i);
     fallaCon({ 'app/x/page.tsx': 'FINACOOP y la plataforma tienen un acuerdo suscrito.' }, /firmada\/vigente/i);
     fallaCon({ 'docs/nota.md': 'Alianza formalizada con FINACOOP.' }, /firmada\/vigente/i);
-    fallaCon({ 'app/x/page.tsx': 'Trabajamos con FINACOOP.' }, /fuera de la redacción calificada/i);
+    fallaCon({ 'app/x/page.tsx': 'Trabajamos con FINACOOP.' }, /no menciona alianzas/i);
     // La grafía corta (una o) tampoco esquiva la regla del convenio firmado.
     fallaCon({ 'app/x/page.tsx': 'Convenio firmado con Finacop para crédito al minero.' }, /firmada\/vigente/i);
   });
   test('la grafía corta «Finacop» (una o) falla en copy público aunque esté calificada', () => {
     fallaCon({ 'app/x/page.tsx': 'Finacop: le enviamos una carta de intención.' }, /grafía incorrecta/i);
+  });
+  test('lanzamiento: sin alianzas, sin borrador, sin cobros y sin aviso de cita en revisión en copy público', () => {
+    // La redacción calificada de las alianzas ya no pasa en el sitio público.
+    fallaCon({ 'app/x/page.tsx': 'FINACOOP: le enviamos una carta de intención, con un acuerdo marco (MOU) adjunto.' }, /no menciona alianzas/i);
+    fallaCon({ 'app/x/page.tsx': 'planetGOLD (PNUD): carta de intención en preparación.' }, /no menciona alianzas/i);
+    fallaCon({ 'app/x/page.tsx': 'Borrador de noviembre de 2026' }, /aviso de borrador/i);
+    fallaCon({ 'app/x/page.tsx': 'Hoy se publica como borrador; todavía no crea obligaciones.' }, /aviso de borrador/i);
+    fallaCon({ 'lib/content/x.ts': "export const A = 'Todavía no está aprobado. El texto completo se publicará cuando esté aprobado.'" }, /aviso de borrador/i);
+    fallaCon({ 'app/x/page.tsx': 'Cobra tarifas fijas o por servicio.' }, /tarifas, comisiones o cobros/i);
+    fallaCon({ 'app/x/page.tsx': 'Sin comisiones ni cargos.' }, /tarifas, comisiones o cobros/i);
+    fallaCon({ 'app/x/page.tsx': 'Esta cita la está revisando un abogado; hasta entonces no la tomamos como segura.' }, /cita en revisión/i);
+    // Fuera del copy público (documentación interna) la redacción calificada sigue pasando.
+    pasa({ 'docs/nota.md': 'FINACOOP: carta de intención enviada; el acuerdo marco no está firmado.' });
   });
   test('alianzas: planetGOLD (PNUD) descrita como vigente', () => {
     fallaCon({ 'docs/nota.md': 'Alianza vigente con planetGOLD (PNUD).' }, /firmada\/vigente/i);
@@ -143,7 +152,7 @@ describe('check:copy — falla ante lo prohibido', () => {
     assert.match(r.out, /falta la frase de identidad obligatoria/);
     const r2 = correr(CHECK_COPY, { ...BASE_OK, 'app/aviso-legal/page.tsx': 'export default () => "sin importar la identidad"' });
     assert.equal(r2.status, 1);
-    assert.match(r2.out, /superficie de identidad sin IDENTIDAD_FONDOS_TARIFAS/);
+    assert.match(r2.out, /superficie de identidad sin IDENTIDAD_FONDOS/);
   });
 });
 

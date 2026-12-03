@@ -74,7 +74,7 @@ const RUTAS = [
     titulo: 'Grupo organizado',
     cita: `${CITAS_LEGALES.regArt5.articulo}, Regl. Especial MAPE`,
     cuerpo:
-      'Hasta diez permisos por persona, empresa o grupo organizado, de un máximo de 10 hectáreas cada uno. Permite repartir el costo del expediente entre varios operadores.',
+      'Hasta diez permisos por persona, empresa o grupo organizado, de un máximo de 10 hectáreas cada uno. Permite que varios operadores se organicen en un mismo grupo.',
   },
 ] as const
 

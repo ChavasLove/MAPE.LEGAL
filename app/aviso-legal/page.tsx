@@ -7,25 +7,20 @@ import Link from 'next/link'
 import PublicNav from '@/components/landing/PublicNav'
 import SiteFooter from '@/components/landing/SiteFooter'
 import {
-  ALIANZAS_ITEMS,
-  ALIANZAS_NOTA,
-  ALIANZAS_TITULO,
   AVISO_NATURALEZA_INFORMATIVA,
   AVISO_PRECIO_INFORMATIVO,
   AVISO_RESOLUCIONES,
-  CITA_EN_REVISION,
   CITAS_LEGALES,
   CONFLICTO_INTERES_CHT,
   CONTACTO,
   ESTANDAR_NATURALEZA,
   FORMULA_PRECIO_INFORMATIVO,
-  IDENTIDAD_FONDOS_TARIFAS,
+  IDENTIDAD_FONDOS,
   LIBERTAD_VENTA,
   RAZON_SOCIAL,
   SELLO_NOTA_COMPLETA,
   type CitaLegal,
 } from '@/lib/content/copy-legal'
-import { ESTANDAR_ROTULO_BORRADOR } from '@/lib/content/estandar'
 
 export const metadata: Metadata = {
   title: 'Aviso legal',
@@ -80,7 +75,7 @@ export default function AvisoLegalPage() {
               voluntario de trazabilidad. MAPE.LEGAL es el nombre de la plataforma y del sello;
               no es una empresa aparte.
             </p>
-            <p style={BODY}>{IDENTIDAD_FONDOS_TARIFAS}</p>
+            <p style={BODY}>{IDENTIDAD_FONDOS}</p>
           </Tema>
 
           <Tema titulo="2. Esto no es asesoría para un caso concreto.">
@@ -119,8 +114,7 @@ export default function AvisoLegalPage() {
           <Tema titulo="7. Qué es el estándar.">
             <p style={BODY}>{ESTANDAR_NATURALEZA}</p>
             <p style={BODY}>
-              Hoy se publica como borrador ({ESTANDAR_ROTULO_BORRADOR.toLowerCase()}); todavía
-              no crea obligaciones. Puede leer{' '}
+              Puede leer{' '}
               <Link href="/estandar" style={{ color: 'var(--moss)' }}>
                 el estándar
               </Link>{' '}
@@ -132,18 +126,7 @@ export default function AvisoLegalPage() {
             </p>
           </Tema>
 
-          <Tema titulo={`8. ${ALIANZAS_TITULO}.`}>
-            <p style={BODY}>{ALIANZAS_NOTA}</p>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingLeft: 18 }}>
-              {ALIANZAS_ITEMS.map((a) => (
-                <li key={a.entidad} style={BODY}>
-                  <strong style={{ color: 'var(--ink)' }}>{a.entidad}:</strong> {a.estado}
-                </li>
-              ))}
-            </ul>
-          </Tema>
-
-          <Tema titulo="9. Privacidad.">
+          <Tema titulo="8. Privacidad.">
             <p style={BODY}>
               En la solicitud de acceso pedimos solo su correo y, si quiere darlo, un nombre de
               contacto. Los usamos para responderle; enviar la solicitud no crea una cuenta.
@@ -155,7 +138,7 @@ export default function AvisoLegalPage() {
             </p>
           </Tema>
 
-          <Tema titulo="10. Normas citadas en este sitio.">
+          <Tema titulo="9. Normas citadas en este sitio.">
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 480 }}>
                 <thead>
@@ -191,9 +174,6 @@ export default function AvisoLegalPage() {
                       </td>
                       <td style={{ padding: '10px 14px', fontSize: 13, color: 'var(--t2)', background: 'var(--bg)', lineHeight: 1.6 }}>
                         {cita.sintesis}
-                        {cita.enRevision ? (
-                          <em style={{ display: 'block', marginTop: 4, color: 'var(--slate)' }}>{CITA_EN_REVISION}</em>
-                        ) : null}
                       </td>
                     </tr>
                   ))}
@@ -206,7 +186,7 @@ export default function AvisoLegalPage() {
             </p>
           </Tema>
 
-          <Tema titulo="11. Contacto y correcciones.">
+          <Tema titulo="10. Contacto y correcciones.">
             <p style={BODY}>
               Si encuentra un error en este sitio, o quiere hacernos una consulta, escriba a{' '}
               <a href={CONTACTO.emailHref} style={{ color: 'var(--moss)' }}>

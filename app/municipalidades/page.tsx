@@ -19,7 +19,6 @@ import {
   MUNICIPALIDADES_INTRO,
   MUNICIPALIDADES_TITULO,
 } from '@/lib/content/copy-legal'
-import { ESTANDAR_ROTULO_BORRADOR } from '@/lib/content/estandar'
 
 export const metadata: Metadata = {
   title: 'Para municipalidades — un estándar abierto de trazabilidad del oro',
@@ -125,10 +124,10 @@ export default function MunicipalidadesPage() {
             <p style={BODY}>
               Un estándar privado, voluntario y abierto para documentar el origen del oro y su
               camino hasta el mercado. Está alineado con las guías de la OCDE y de la LBMA
-              como referencia de diseño; eso no implica certificación, membresía ni aval. Hoy
-              se publica como borrador ({ESTANDAR_ROTULO_BORRADOR.toLowerCase()}):{' '}
+              como referencia de diseño; eso no implica certificación, membresía ni aval.
+              Puede{' '}
               <Link href="/estandar" style={{ color: 'var(--moss)', fontWeight: 600, textDecoration: 'none' }}>
-                ver el estándar
+                leer el estándar
               </Link>
               .
             </p>

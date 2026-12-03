@@ -10,21 +10,18 @@ import Link from 'next/link'
 import PublicNav from '@/components/landing/PublicNav'
 import SiteFooter from '@/components/landing/SiteFooter'
 import {
-  ALIANZAS_ITEMS,
-  ALIANZAS_NOTA,
-  ALIANZAS_TITULO,
   CONFLICTO_INTERES_CHT,
   CONTACTO,
-  IDENTIDAD_FONDOS_TARIFAS,
+  IDENTIDAD_FONDOS,
   POSICIONAMIENTO_PLATAFORMA,
   RAZON_SOCIAL,
 } from '@/lib/content/copy-legal'
-import { CANAL_CORRECCIONES, ESTANDAR_ROTULO_BORRADOR } from '@/lib/content/estandar'
+import { CANAL_CORRECCIONES } from '@/lib/content/estandar'
 
 export const metadata: Metadata = {
   title: 'Quiénes somos',
   description:
-    'Corporación Hondureña Tenka, S.A. (CHT) desarrolla y opera la plataforma MAPE.LEGAL y su estándar abierto de trazabilidad. No compra ni vende oro, no administra fondos y cobra tarifas fijas o por servicio.',
+    'Corporación Hondureña Tenka, S.A. (CHT) desarrolla y opera la plataforma MAPE.LEGAL y su estándar abierto de trazabilidad. No compra ni vende oro y no administra fondos.',
   alternates: { canonical: '/quienes-somos' },
   openGraph: {
     type: 'website',
@@ -91,7 +88,7 @@ export default function QuienesSomosPage() {
         </h1>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 48, maxWidth: 760, marginTop: 40 }}>
-          {/* Identidad — la declaración económica se dice UNA vez */}
+          {/* Identidad — se dice UNA vez */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h2 style={SECTION_TITLE}>Una sola empresa.</h2>
             <p style={BODY}>
@@ -99,7 +96,7 @@ export default function QuienesSomosPage() {
               MAPE.LEGAL, y presta servicios legales y mineros a los productores.
             </p>
             <div style={{ ...CARD, background: 'var(--concrete)' }}>
-              <p style={{ fontSize: 14, color: 'var(--ink)', lineHeight: 1.7, fontWeight: 500 }}>{IDENTIDAD_FONDOS_TARIFAS}</p>
+              <p style={{ fontSize: 14, color: 'var(--ink)', lineHeight: 1.7, fontWeight: 500 }}>{IDENTIDAD_FONDOS}</p>
             </div>
           </section>
 
@@ -114,9 +111,9 @@ export default function QuienesSomosPage() {
               sea cual sea el comprador que el productor elija.
             </p>
             <p style={BODY}>
-              El estándar se publica hoy como borrador ({ESTANDAR_ROTULO_BORRADOR.toLowerCase()}):{' '}
+              Puede{' '}
               <Link href="/estandar" style={{ color: 'var(--moss)' }}>
-                ver el estándar
+                leer el estándar
               </Link>
               . El espacio de{' '}
               <Link href="/publicaciones" style={{ color: 'var(--moss)' }}>
@@ -168,19 +165,6 @@ export default function QuienesSomosPage() {
             >
               <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{CONFLICTO_INTERES_CHT}</p>
             </div>
-          </section>
-
-          {/* Alianzas — solo la redacción calificada de copy-legal */}
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <h2 style={SECTION_TITLE}>{ALIANZAS_TITULO}.</h2>
-            <p style={BODY}>{ALIANZAS_NOTA}</p>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, paddingLeft: 18 }}>
-              {ALIANZAS_ITEMS.map((a) => (
-                <li key={a.entidad} style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>
-                  <strong style={{ color: 'var(--ink)' }}>{a.entidad}:</strong> {a.estado}
-                </li>
-              ))}
-            </ul>
           </section>
 
           {/* Correcciones */}

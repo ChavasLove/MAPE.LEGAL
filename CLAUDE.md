@@ -1319,3 +1319,15 @@ Borrador: **no fusionar sin aprobación de Willis.** Solo texto visible.
 - **`/quienes-somos`**: un solo párrafo define el estándar (`POSICIONAMIENTO_PLATAFORMA`, reescrito); la página ya no renderiza `ESTANDAR_NATURALEZA` (que sigue en `/estandar` y `/aviso-legal`). El enlace a `/municipalidades` dice "Si usted es de una municipalidad, vea cómo adoptarlo."
 - **Rótulo del borrador sin día**: "Borrador de noviembre de 2026" en todo el sitio (`ESTANDAR_ROTULO_BORRADOR`, `POLITICA_CADENA_ROTULO_BORRADOR` y los dos avisos de borrador usan `mesYAnio()`). No volver a publicar el día 12: la fecha exacta no está confirmada.
 - **Censo**: sigue sin apartado ni texto en el sitio; pendiente de definición de Willis.
+
+
+## Pulida final de lanzamiento del sitio público (3-dic-2026; rama `ccr-308ccccf-sdpmgr`, PR borrador)
+
+Borrador: **no fusionar sin aprobación de Willis.** Solo texto visible, más las reglas del verificador que lo exigían. Sustituye, en lo que toca, a §Copy público humanizado, §Grafía FINACOOP y §Ajustes de /quienes-somos.
+
+- **Sin avisos de borrador.** `/estandar` y `/politica-de-cadena` ya no llevan rótulo de fecha, tarjeta ámbar ni «se publicará cuando esté aprobado»; tampoco `/quienes-somos`, `/municipalidades`, `/aviso-legal` ni los metadatos. Se eliminaron `ESTANDAR_ROTULO_BORRADOR`, `ESTANDAR_AVISO_BORRADOR`, `ESTANDAR_ESTADO`, sus equivalentes de la política de cadena y `mesYAnio()`. No se inventó versión ni fecha. `/politica-de-precios` perdió su rótulo y las dos entradas de borrador del historial (decisión de criterio: no estaba en la lista del encargo).
+- **Sin alianzas.** El bloque se retiró de `/quienes-somos` y de `/aviso-legal` (que pasó de 11 a 10 temas); `ALIANZAS_*` ya no existe. `check:copy` bloquea toda mención de FINACOOP, planetGOLD o PNUD en copy público; en documentación interna sigue valiendo la regla de no darlas por firmadas.
+- **Sin aviso de cita en revisión.** `CITA_EN_REVISION` se eliminó; las tres citas siguen en la tabla de `/aviso-legal`, sin rótulo. `enRevision` queda como marca interna que no se renderiza: esas citas siguen sin afirmarse como hecho fuera de la tabla.
+- **Sin cobros.** `IDENTIDAD_FONDOS_TARIFAS` → `IDENTIDAD_FONDOS`; `ROL_CHT`, `PIE_DESCARGO` y `MUNICIPALIDADES_ADOPCION` ya no hablan de tarifas. `checkIdentidad` exige solo «no administra fondos» y `check:copy` bloquea tarifas, comisiones y cobros en copy público. **María (web y WhatsApp) y el boletín no se tocaron** y siguen pudiendo hablar de precios de servicios: pendiente de decisión.
+- **Tono:** «marketplace» → «mercado abierto» en el texto visible.
+- **Sin cambios por certificaciones:** las páginas públicas solo usan la foto del paisaje; no hay sellos ni logotipos de terceros.

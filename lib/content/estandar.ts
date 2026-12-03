@@ -8,11 +8,13 @@
  * /auditoria y /quienes-somos importan de aquí; ninguna escribe texto propio
  * con consecuencia jurídica.
  *
- * Reglas duras del borrador:
- *  - Los textos definitivos del estándar y de la política NO existen todavía.
- *    Cada sección publica su título y su alcance; `texto` vale null hasta que
- *    haya una redacción aprobada. No inventar redacciones, umbrales, auditores
- *    ni resultados.
+ * Reglas duras:
+ *  - Pulida de lanzamiento (3-dic-2026): el visitante NO ve avisos de
+ *    borrador, fechas provisionales ni número de versión. No inventar una
+ *    versión ni una fecha nuevas.
+ *  - Cada sección publica su título y su alcance; `texto` vale null mientras
+ *    no haya una redacción más larga aprobada. No inventar redacciones,
+ *    umbrales, auditores ni resultados.
  *  - Lo que ve el visitante no lleva marcas de trabajo (corchetes de pendiente,
  *    códigos de versión internos, nombres de roles del equipo). Esas notas
  *    viven solo en comentarios de código.
@@ -22,7 +24,7 @@
  *    compra ni vende mineral. El texto de identidad vive en copy-legal.ts.
  *  - Una cita legal que el equipo legal aún no confirma contra La Gaceta NO
  *    se publica en el cuerpo de las secciones: vive solo en la tabla de
- *    /aviso-legal, con su rótulo de revisión. Antes de citar la Ley General de Minería,
+ *    /aviso-legal. Antes de citar la Ley General de Minería,
  *    contrastar contra LGM_ARTICULOS_ANULADOS (lib/legal/vigenciaLGM.ts).
  *  - El estándar está ALINEADO con las guías OCDE y LBMA (y con CRAFT) como
  *    referencias de diseño: eso no implica certificación, membresía ni aval.
@@ -48,26 +50,13 @@ export function fechaLarga(iso: string): string {
   return `${dia} de ${MESES[mes - 1]} de ${anio}`
 }
 
-/** "2026-11-12" → "noviembre de 2026". La fecha exacta del borrador no está confirmada. */
-export function mesYAnio(iso: string): string {
-  const [anio, mes] = iso.split('-').map(Number)
-  if (!anio || !mes || mes > 12) return iso
-  return `${MESES[mes - 1]} de ${anio}`
-}
-
-// Código interno de versión: NO se muestra al visitante. En público se dice
-// "Borrador de <mes> de <año>" (ESTANDAR_ROTULO_BORRADOR).
+// Códigos y fechas internos del documento: NO se muestran al visitante. El
+// sitio público no lleva rótulo de versión, de fecha ni de estado.
 export const ESTANDAR_VERSION = '2.0-BORRADOR'
 export const ESTANDAR_FECHA = '2026-11-12'
-/** Rótulo público del documento. */
-export const ESTANDAR_ROTULO_BORRADOR = `Borrador de ${mesYAnio(ESTANDAR_FECHA)}`
-// Nota para el equipo: la aprobación pendiente es de CHT y del equipo legal.
-export const ESTANDAR_ESTADO = 'Borrador, todavía sin aprobar'
 
 export const POLITICA_CADENA_VERSION = '2.0-BORRADOR'
 export const POLITICA_CADENA_FECHA = '2026-11-12'
-export const POLITICA_CADENA_ROTULO_BORRADOR = `Borrador de ${mesYAnio(POLITICA_CADENA_FECHA)}`
-export const POLITICA_CADENA_ESTADO = 'Borrador, todavía sin aprobar'
 
 /* ── Auditoría externa ──────────────────────────────────────────────── */
 
@@ -92,19 +81,6 @@ export const ALINEACION_OCDE_LBMA =
 
 export const CANAL_CORRECCIONES = 'gerencia@mape.legal'
 
-/** Aviso de borrador del estándar (encabezado de /estandar). */
-export const ESTANDAR_AVISO_BORRADOR =
-  `Este documento es un borrador de ${mesYAnio(ESTANDAR_FECHA)}. ` +
-  'Todavía no está aprobado y no crea obligaciones ni declara que alguien ' +
-  '«ya cumple». Cuando se apruebe, se publicará con versión y fecha.'
-
-/** Aviso de borrador de la política de cadena (encabezado de /politica-de-cadena). */
-export const POLITICA_CADENA_AVISO_BORRADOR =
-  `Este documento es un borrador de ${mesYAnio(POLITICA_CADENA_FECHA)}. ` +
-  'Todavía no está aprobado y no crea obligaciones ni declara que alguien ' +
-  '«ya cumple». El índice de temas está a la vista; el texto completo de ' +
-  'cada apartado se publicará cuando esté aprobado.'
-
 /* ── Estructura del estándar ────────────────────────────────────────── */
 
 export interface SeccionDocumento {
@@ -114,7 +90,7 @@ export interface SeccionDocumento {
   alcance: string
   /** Fundamento normativo de referencia. Solo citas ya confirmadas por el equipo legal. */
   fundamento?: string
-  /** Texto definitivo aprobado; null mientras el documento sea borrador. */
+  /** Redacción larga aprobada de la sección; null si no la hay. */
   texto: string | null
 }
 
@@ -144,7 +120,7 @@ export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
       'Qué datos y documentos anota el comercializador de cada fuente de ' +
       'mineral antes de recibir un lote, y cómo se guardan.',
     // Base legal sin publicar aquí: la cita del Reglamento 042-2013 (Art. 43, incisos c, e y f, del Reglamento)
-    // sigue en revisión legal y se muestra solo en la tabla de /aviso-legal.
+    // se muestra solo en la tabla de /aviso-legal.
     texto: null,
   },
   {
@@ -156,8 +132,8 @@ export const ESTANDAR_SECCIONES: readonly SeccionDocumento[] = [
       'ley la exige, contar con la constancia de la consulta previa, libre e ' +
       'informada (CLPI). De una fuente sin permiso vigente o fuera de área no ' +
       'pueden salir lotes.',
-    // Base legal sin publicar aquí: la cita del Art. 90 de la Ley sigue en
-    // revisión legal y se muestra solo en la tabla de /aviso-legal.
+    // Base legal sin publicar aquí: la cita del Art. 90 de la Ley se muestra
+    // solo en la tabla de /aviso-legal.
     texto: null,
   },
   {
@@ -380,7 +356,7 @@ export const MAPEO_OCDE: readonly PasoOcde[] = [
     titulo: 'Informar anualmente sobre la debida diligencia',
     modulos: [
       'Página pública del resumen de auditoría',
-      'Fecha de cada documento a la vista',
+      'Cada resumen de auditoría se publica con su fecha',
       'Sin resultados inventados: se dice que no hay informe hasta que exista el primero',
     ],
   },
