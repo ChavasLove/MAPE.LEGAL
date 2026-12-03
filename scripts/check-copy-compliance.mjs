@@ -33,8 +33,11 @@
  * ─── DEC-2026-11-26-1 / DEC-2026-11-27-2 — modelo público vigente ──────────
  * Corporación Hondureña Tenka, S.A. (CHT) es titular, desarrolladora y
  * operadora de MAPE.LEGAL; presta servicios legales y mineros; NO compra ni
- * vende mineral, NO administra fondos y cobra tarifas fijas o por servicio,
- * nunca ligadas al valor ni al volumen del oro. NUNCA se nombra a un comprador.
+ * vende mineral y NO administra fondos. NUNCA se nombra a un comprador.
+ * Pulida de lanzamiento (3-dic-2026): el copy público NO menciona tarifas,
+ * cobros ni comisiones; NO rotula el estándar ni las políticas como borrador;
+ * NO menciona alianzas ni su estado (FINACOOP, planetGOLD, PNUD); y NO lleva
+ * el aviso de «cita en revisión».
  * El precio público es el precio internacional del oro en lempiras por gramo
  * de oro fino, SOLO INFORMATIVO y SIN factor (oro USD/oz × tipo de COMPRA del
  * BCH ÷ 31.1034768), SIEMPRE con el aviso literal AVISO_PRECIO_INFORMATIVO.
@@ -63,10 +66,10 @@
  *  - Exclusividad de compra (comprador exclusivo, venta/mercado exclusivo,
  *    destino único) → bloqueada; pasa la negación ("sin exclusividad de compra",
  *    "ni un destino único").
- *  - Alianzas: FINACOOP / planetGOLD / PNUD solo con la redacción calificada
- *    (carta de intención, MOU o acuerdo marco enviado o en preparación, en
- *    evaluación); "convenio/alianza/acuerdo firmado|vigente|suscrito|
- *    formalizado" con ellas → bloqueado (todo el repo). La grafía correcta es
+ *  - Alianzas: en el copy PÚBLICO, toda mención de FINACOOP / planetGOLD /
+ *    PNUD → bloqueada (lanzamiento, 3-dic-2026: el bloque de alianzas se
+ *    retiró). En todo el repo: "convenio/alianza/acuerdo firmado|vigente|
+ *    suscrito|formalizado" con ellas → bloqueado. La grafía correcta es
  *    FINACOOP (dos oes). La grafía corta, con una sola o, se bloquea en el
  *    copy público para que no vuelva a publicarse por error.
  *  - Etiquetas falsas de fuente: "LBMA oficial" / "fixing" / "BCH" / "Banco
@@ -74,9 +77,13 @@
  *    bloqueado en código y público; pasan las negaciones ("nunca", "no es").
  *    "exchangerate-api" como fuente del tipo de cambio → bloqueado en código.
  *  - Identidad (checkIdentidad): lib/content/copy-legal.ts DEBE contener "no
- *    administra fondos" y "tarifas fijas o por servicio" + "nunca ligadas al
- *    valor ni al volumen del oro"; /quienes-somos, la portada y /aviso-legal
- *    DEBEN importar IDENTIDAD_FONDOS_TARIFAS o ROL_CHT.
+ *    administra fondos"; /quienes-somos, la portada y /aviso-legal DEBEN
+ *    importar IDENTIDAD_FONDOS o ROL_CHT. (Hasta el 3-dic-2026 exigía además
+ *    la frase de tarifas; se retiró para el lanzamiento.)
+ *  - Lanzamiento (3-dic-2026), copy público: tarifas / comisiones / cobros →
+ *    bloqueados; "Borrador de <mes>", "se publica como borrador", "todavía no
+ *    está aprobado", "cuando esté aprobado" → bloqueados; aviso de cita en
+ *    revisión → bloqueado.
  *  - Compradores nombrados (zekaii|chiopa|liopa|alfilo, Inversiones CKI /
  *    CKI) → bloqueados en código y público. "90 kg" → bloqueado en público.
  *  - Se mantienen: ™/®, aval de INHGEOMIN, consulta 169 "completada",
@@ -149,11 +156,6 @@ const COMPRA_EXENTA_RE =
 const FACTOR_EXENTO_RE =
   /\b(?:1[0-9]|2[0-4])\s?k\b|kilat|ley\s+nominal|de\s+oro\s+fino\)|recuperaci[oó]n|opacity|width|superad[oa]|retirad[oa]|hist[oó]ric|\bnunca\b|\bni\b|\bno\b|\bsin\b|ning[úu]n|prohibid|bloquea|falla/i
 
-// Alianzas: la redacción calificada pasa; también las líneas que la describen
-// o la prohíben (reglas, comentarios de la fuente única).
-const ALIANZA_CALIFICADA_RE =
-  /carta\s+de\s+intenci[oó]n|\bMOU\b|acuerdo\s+marco|memorando\s+de\s+entendimiento|en\s+evaluaci[oó]n|en\s+preparaci[oó]n|letter\s+of\s+intent|ALIANZAS_|redacci[oó]n\s+calificada|\bno\b|\bnunca\b|\bsin\b/i
-
 // Certificación exenta: Certificado de Origen / Certificación de Procedencia
 // (acto oficial), "Verificar certificado", y las negaciones ("no implica
 // certificación", "no está certificado", "NUNCA afirmés…").
@@ -209,16 +211,21 @@ const RULES = [
   { re: /per[íi]odo\s+preoperativo/i, label: '"período preoperativo" — no existe autorización tácita (Art. 34 Regl. MAPE)' },
   { re: /(?:puede|podr[áa])\s+(?:trabajar|operar|extraer)\s+mientras\s+se\s+tramita/i, label: '"puede trabajar mientras se tramita" — no existe autorización tácita' },
 
-  // Alianzas (DEC-2026-11-26-1 / DEC-2026-11-27-2). Redacción calificada
-  // PERMITIDA: "carta de intención enviada", "MOU / acuerdo marco enviado o en
-  // preparación", "en evaluación". Cualquier otra mención de FINACOOP,
-  // planetGOLD o PNUD, y toda formulación "firmada/vigente/suscrita/
-  // formalizada", falla. `finacoo?p` cubre las dos grafías: afirmar un convenio
-  // firmado falla se escriba como se escriba.
+  // Alianzas. Lanzamiento (3-dic-2026): el copy PÚBLICO no menciona a
+  // FINACOOP, planetGOLD ni PNUD de ninguna forma (el bloque de alianzas y su
+  // estado de avance se retiraron). En todo el repo, toda formulación
+  // "firmada/vigente/suscrita/formalizada" falla. `finacoo?p` cubre las dos
+  // grafías: afirmar un convenio firmado falla se escriba como se escriba.
   { re: /\b(?:convenio|alianza|acuerdo|contrato)s?\s+(?:firmad|vigente|suscrit|formalizad)[oa]?s?\b[^.\n]{0,80}\b(?:finacoo?p|planet\s?gold|pnud|undp)\b/i, label: 'alianza descrita como firmada/vigente con FINACOOP, planetGOLD o PNUD — solo se publica la redacción calificada (carta de intención, MOU en proceso, en evaluación)', scope: 'all' },
   { re: /\b(?:finacoo?p|planet\s?gold|pnud|undp)\b[^.\n]{0,80}\b(?:convenio|alianza|acuerdo|contrato)s?\s+(?:firmad|vigente|suscrit|formalizad)/i, label: 'alianza descrita como firmada/vigente con FINACOOP, planetGOLD o PNUD — solo se publica la redacción calificada', scope: 'all' },
-  { re: /\b(?:finacoo?p|planet\s?gold|pnud|undp)\b/i, exclude: ALIANZA_CALIFICADA_RE, label: 'mención de FINACOOP / planetGOLD / PNUD fuera de la redacción calificada (carta de intención, MOU o acuerdo marco enviado o en preparación, en evaluación)' },
-  { re: /naciones\s+unidas/i, label: 'mención de Naciones Unidas — usar "planetGOLD (PNUD)" solo en la redacción calificada' },
+  { re: /\b(?:finacoo?p|planet\s?gold|pnud|undp)\b/i, label: 'mención de FINACOOP / planetGOLD / PNUD en copy público — el sitio no menciona alianzas ni su estado de avance (lanzamiento, 3-dic-2026)' },
+
+  // Lanzamiento (3-dic-2026): sin cobros, sin rótulos de borrador y sin el
+  // aviso de cita en revisión en el copy público.
+  { re: /\btarifas?\b|\bcomisi[oó]n(?:es)?\b|\bcobros?\b|\bcobra(?:mos|n)\b/i, label: 'mención de tarifas, comisiones o cobros en copy público — el visitante solo ve el precio informativo con su fuente (lanzamiento, 3-dic-2026)' },
+  { re: /borrador\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|como\s+borrador|\(borrador\)|todav[ií]a\s+no\s+est[aá]\s+aprobad|cuando\s+est[eé]\s+aprobad|borrador,\s+todav[ií]a/i, label: 'aviso de borrador en copy público — el sitio se publica como versión final, sin inventar versión ni fecha (lanzamiento, 3-dic-2026)' },
+  { re: /cita\s+la\s+est[aá]\s+revisando|no\s+la\s+tomamos\s+como\s+segura/i, label: 'aviso de cita en revisión en copy público — nota interna; la cita se publica sin ese aviso (lanzamiento, 3-dic-2026)' },
+  { re: /naciones\s+unidas/i, label: 'mención de Naciones Unidas — prohibida en copy público' },
   { re: /united\s+nations/i, label: 'mención de United Nations — prohibida' },
 
   // Grafía: el nombre correcto es FINACOOP (dos oes). La grafía corta, con una
@@ -467,21 +474,19 @@ for (const { file, rules } of targets) {
 
 // ── Identidad obligatoria (DEC-2026-11-26-1) ───────────────────────────────
 // La fuente única de copy debe declarar que CHT / MAPE.LEGAL no administra
-// fondos y cobra tarifas fijas o por servicio, nunca ligadas al valor ni al
-// volumen del oro; y las superficies de identidad deben importar esas
-// constantes (no reescribirlas a mano).
+// fondos; y las superficies de identidad deben importar esas constantes (no
+// reescribirlas a mano). Lanzamiento (3-dic-2026): ya no se exige la frase de
+// tarifas — el copy público no menciona cobros.
 const IDENTIDAD_FUENTE = join('lib', 'content', 'copy-legal.ts')
 const IDENTIDAD_FRASES = [
   /no\s+administran?\s+fondos/i,
-  /tarifas\s+fijas\s+o\s+por\s+servicio/i,
-  /nunca\s+ligadas\s+al\s+valor\s+ni\s+al\s+volumen\s+del\s+oro/i,
 ]
 const IDENTIDAD_SUPERFICIES = [
   join('app', 'quienes-somos', 'page.tsx'),
   join('app', 'page.tsx'),
   join('app', 'aviso-legal', 'page.tsx'),
 ]
-const IDENTIDAD_IMPORT_RE = /\b(?:IDENTIDAD_FONDOS_TARIFAS|ROL_CHT)\b/
+const IDENTIDAD_IMPORT_RE = /\b(?:IDENTIDAD_FONDOS|ROL_CHT)\b/
 
 function checkIdentidad() {
   let found = 0
@@ -495,7 +500,7 @@ function checkIdentidad() {
   for (const re of IDENTIDAD_FRASES) {
     if (!re.test(fuente)) {
       found++
-      console.log(`${IDENTIDAD_FUENTE} — falta la frase de identidad obligatoria ${re} (no administra fondos / tarifas fijas o por servicio, nunca ligadas al valor ni al volumen del oro)`)
+      console.log(`${IDENTIDAD_FUENTE} — falta la frase de identidad obligatoria ${re} (no administra fondos)`)
     }
   }
   for (const rel of IDENTIDAD_SUPERFICIES) {
@@ -507,7 +512,7 @@ function checkIdentidad() {
     }
     if (!IDENTIDAD_IMPORT_RE.test(src)) {
       found++
-      console.log(`${rel} — superficie de identidad sin IDENTIDAD_FONDOS_TARIFAS ni ROL_CHT (importar desde lib/content/copy-legal.ts)`)
+      console.log(`${rel} — superficie de identidad sin IDENTIDAD_FONDOS ni ROL_CHT (importar desde lib/content/copy-legal.ts)`)
     }
   }
   return found

@@ -21,9 +21,9 @@
  *
  * MAPE.LEGAL es el nombre de la plataforma y del sello voluntario y
  * complementario de trazabilidad; no es una persona jurídica. MAPE.LEGAL no
- * compra, no vende ni intermedia oro, no administra fondos y cobra tarifas
- * fijas o por servicio, nunca ligadas al valor ni al volumen del oro. Ninguna
- * superficie pública nombra a un comprador. El precio publicado es SOLO
+ * compra, no vende ni intermedia oro y no administra fondos. Ninguna
+ * superficie pública nombra a un comprador ni dice cuánto se paga por los
+ * servicios (pulida de lanzamiento, 3-dic-2026). El precio publicado es SOLO
  * INFORMATIVO (DEC-2026-11-26-1 / DEC-2026-11-27-2): precio internacional del
  * oro convertido a lempiras por gramo de oro fino con el tipo de cambio de
  * COMPRA del BCH, sin ningún factor de compra; nunca un "precio de compra" ni
@@ -44,19 +44,17 @@ export const ROL_TITULAR = 'Titular y operadora de la plataforma MAPE.LEGAL'
 export const ROL_CHT =
   'es titular, desarrolladora y operadora de la plataforma MAPE.LEGAL y ' +
   'presta servicios legales y mineros a los productores. No compra ni vende ' +
-  'oro, no administra fondos y cobra tarifas fijas o por servicio, nunca ' +
-  'ligadas al valor ni al volumen del oro.'
+  'oro y no administra fondos.'
 
 /**
- * OBLIGATORIA (DEC-2026-11-26-1) — identidad económica de CHT / MAPE.LEGAL.
- * Debe aparecer en las cuatro superficies de identidad (/quienes-somos,
- * portada, /aviso-legal y este módulo). Sin cifras de tarifas: no hay montos
- * aprobados y no se inventan.
+ * OBLIGATORIA (DEC-2026-11-26-1) — identidad de CHT / MAPE.LEGAL. Debe
+ * aparecer en las superficies de identidad (/quienes-somos, portada,
+ * /aviso-legal y este módulo). Pulida de lanzamiento (3-dic-2026): el sitio
+ * público no dice nada sobre pagos por los servicios.
  */
-export const IDENTIDAD_FONDOS_TARIFAS =
-  'CHT y MAPE.LEGAL no compran, no venden ni intermedian oro, no administran ' +
-  'fondos y cobran tarifas fijas o por servicio, nunca ligadas al valor ni al ' +
-  'volumen del oro.'
+export const IDENTIDAD_FONDOS =
+  'CHT y MAPE.LEGAL no compran, no venden ni intermedian oro y no administran ' +
+  'fondos.'
 
 /**
  * Posicionamiento público de la plataforma (DEC-2026-11-27-2). Párrafo único
@@ -65,7 +63,7 @@ export const IDENTIDAD_FONDOS_TARIFAS =
  */
 export const POSICIONAMIENTO_PLATAFORMA =
   'MAPE.LEGAL es un estándar abierto y voluntario para documentar el origen ' +
-  'del oro de la minería artesanal y de pequeña escala, y un marketplace ' +
+  'del oro de la minería artesanal y de pequeña escala, y un mercado abierto, ' +
   'sin exclusividad de compra: usted vende a quien elija. Está alineado con las ' +
   'guías de la OCDE y de la LBMA solo como referencia: no es una ' +
   'certificación ni un aval de la OCDE, la LBMA, CRAFT ni INHGEOMIN. Lo ' +
@@ -143,8 +141,7 @@ export const PIE_DESCARGO =
   `MAPE.LEGAL es una plataforma de ${RAZON_SOCIAL} No compramos ni vendemos ` +
   'oro, no manejamos el dinero de las transacciones y no sustituimos el ' +
   'Certificado de Origen que emite el titular del derecho minero y autentica ' +
-  'la autoridad. Las tarifas son fijas o por servicio, nunca según el valor ' +
-  'o el volumen del oro.'
+  'la autoridad.'
 
 /**
  * Estándar privado de debida diligencia (Etapa 2, brief v2.1, 12-nov-2026).
@@ -167,9 +164,7 @@ export const ESTANDAR_NATURALEZA =
 
 /**
  * Nota completa del sello frente al documento oficial. Es el texto largo:
- * se publica UNA vez, en /aviso-legal. El pie usa PIE_DESCARGO. La cita del
- * artículo 43 del Reglamento 042-2013 sigue sin confirmación del equipo
- * legal: se publica con el aviso humano, no como hecho.
+ * se publica UNA vez, en /aviso-legal. El pie usa PIE_DESCARGO.
  */
 export const SELLO_NOTA_COMPLETA =
   'El Certificado de Origen o Certificación de Procedencia oficial lo emite ' +
@@ -253,33 +248,13 @@ export const POLITICA_PRECIO =
 export const MERCADOS_ACCESO =
   'Acceso a mercados que exigen Certificado de Origen oficial y prueba del origen del oro.'
 
-/* ── Alianzas (DEC-2026-11-26-1 / DEC-2026-11-27-2) ─────────────────── */
+/* ── Alianzas ───────────────────────────────────────────────────────── */
 /*
- * ÚNICA redacción pública permitida. Sin logos, sin nombres de personas, sin
- * "convenio firmado" ni "alianza firmada", sin montos. Si el estado cambia,
- * se actualiza aquí y en ningún otro lugar. No se nombra a ningún comprador.
- * Redacción calificada: la grafía correcta de la cooperativa es FINACOOP (dos oes).
+ * Pulida de lanzamiento (3-dic-2026): el sitio público NO menciona alianzas
+ * ni su estado de avance con ninguna organización, y no muestra logos. El
+ * bloque que existía en /quienes-somos y /aviso-legal se retiró completo. No
+ * volver a publicar un estado de alianza sin aprobación expresa.
  */
-export const ALIANZAS_TITULO = 'Alianzas en curso'
-
-export const ALIANZAS_NOTA =
-  'Todavía no hay ningún convenio firmado. Publicamos el estado real de ' +
-  'cada alianza, sin montos ni nombres de personas.'
-
-export interface AlianzaEstado {
-  entidad: string
-  estado: string
-}
-
-export const ALIANZAS_ITEMS: readonly AlianzaEstado[] = [
-  {
-    entidad: 'FINACOOP', // carta de intención enviada con el acuerdo marco (MOU) adjunto; sin firmar
-    estado:
-      'El 27 de noviembre de 2026 le enviamos una carta de intención, con un acuerdo marco (MOU) adjunto. ' +
-      'Ese acuerdo todavía no está firmado.',
-  },
-  { entidad: 'planetGOLD (PNUD)', estado: 'La carta de intención se está preparando.' },
-]
 
 /** OBLIGATORIA — libertad de comercialización del operador. */
 export const LIBERTAD_VENTA =
@@ -355,7 +330,6 @@ export const MUNICIPALIDADES_BENEFICIOS = [
 export const MUNICIPALIDADES_ADOPCION = [
   'La municipalidad decide si adopta el estándar. Para consultar lo público no necesita convenio con INHGEOMIN ni con CHT.',
   'Los productores con permiso municipal vigente registran sus fuentes y sus lotes; la municipalidad consulta el seguimiento de su territorio.',
-  'Las tarifas por los servicios de la plataforma son fijas o por servicio, nunca según el valor o el volumen del oro. Todavía no hay montos publicados.',
 ] as const
 
 /** Estado honesto del producto de adopción municipal. */
@@ -377,16 +351,13 @@ export interface CitaLegal {
   articulo: string
   sintesis: string
   /**
-   * true = el equipo legal aún no confirma la cita contra La Gaceta. En
-   * público se rotula con CITA_EN_REVISION (solo en /aviso-legal) y NO se
-   * afirma como hecho en la portada, /comercializacion, /precio ni /estandar.
+   * Nota interna (no se muestra al visitante): true = el equipo legal aún no
+   * confirma la cita contra La Gaceta. La cita se publica solo en la tabla de
+   * /aviso-legal, sin rótulo, y NO se afirma como hecho en la portada,
+   * /comercializacion, /precio ni /estandar.
    */
   enRevision?: boolean
 }
-
-/** Rótulo humano de una cita aún no confirmada por el equipo legal. */
-export const CITA_EN_REVISION =
-  'Esta cita la está revisando un abogado; hasta entonces no la tomamos como segura.'
 
 export const CITAS_LEGALES = {
   leyArt37: {

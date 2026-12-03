@@ -1,11 +1,10 @@
 // /estandar — estándar privado de debida diligencia MAPE.LEGAL (Etapa 2,
 // brief v2.1, 12-nov-2026). Server component ES-only.
 //
-// Publica versión, fecha y estado; la ESTRUCTURA de las 12 secciones con el
-// marcador de texto pendiente; el mapeo a los cinco pasos de la Guía OCDE; las
-// referencias de diseño; y la nota del sello frente al documento oficial. No
-// publica textos definitivos, umbrales, auditores ni resultados: no existen
-// todavía. Todo el contenido viene de lib/content/estandar.ts y copy-legal.ts.
+// Publica la ESTRUCTURA de las 12 secciones; el mapeo a los cinco pasos de la
+// Guía OCDE; las referencias de diseño; y la nota del sello frente al
+// documento oficial. Sin rótulo de versión, fecha ni estado (pulida de
+// lanzamiento, 3-dic-2026). No publica umbrales, auditores ni resultados. Todo el contenido viene de lib/content/estandar.ts y copy-legal.ts.
 
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -14,8 +13,6 @@ import SiteFooter from '@/components/landing/SiteFooter'
 import { ESTANDAR_NATURALEZA } from '@/lib/content/copy-legal'
 import {
   CANAL_CORRECCIONES,
-  ESTANDAR_AVISO_BORRADOR,
-  ESTANDAR_ROTULO_BORRADOR,
   ESTANDAR_SECCIONES,
   MAPEO_OCDE,
   REFERENCIAS_DISENO,
@@ -26,14 +23,14 @@ import {
 export const metadata: Metadata = {
   title: 'Estándar de trazabilidad MAPE.LEGAL',
   description:
-    'Un estándar privado, voluntario y abierto para documentar el origen del oro de la minería artesanal y de pequeña escala y su camino hasta el mercado. Alineado con las guías de la OCDE y de la LBMA como referencia de diseño; no es una certificación. Borrador.',
+    'Un estándar privado, voluntario y abierto para documentar el origen del oro de la minería artesanal y de pequeña escala y su camino hasta el mercado. Alineado con las guías de la OCDE y de la LBMA como referencia de diseño; no es una certificación.',
   alternates: { canonical: '/estandar' },
   openGraph: {
     type: 'website',
     locale: 'es_HN',
     title: 'Estándar de trazabilidad · MAPE.LEGAL',
     description:
-      'Las doce secciones del estándar y cómo responde a los cinco pasos de la Guía de la OCDE. Publicado como borrador.',
+      'Las doce secciones del estándar y cómo responde a los cinco pasos de la Guía de la OCDE.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -83,34 +80,8 @@ export default function EstandarPage() {
         <h1 className="section-title" style={{ maxWidth: 760 }}>
           Estándar de trazabilidad MAPE.LEGAL.
         </h1>
-        <p style={{ ...MONO, marginTop: 12 }}>{ESTANDAR_ROTULO_BORRADOR}</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 48, maxWidth: 800, marginTop: 40 }}>
-          {/* Aviso de borrador — estado, no decoración */}
-          <div
-            role="note"
-            style={{
-              ...CARD,
-              background: 'color-mix(in oklch, var(--amber) 10%, white)',
-              border: '1px solid color-mix(in oklch, var(--amber) 30%, white)',
-            }}
-          >
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: 'var(--amber)',
-                marginBottom: 8,
-              }}
-            >
-              Borrador
-            </div>
-            <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{ESTANDAR_AVISO_BORRADOR}</p>
-          </div>
-
           {/* Qué es */}
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h2 style={SECTION_TITLE}>Qué es.</h2>
@@ -121,8 +92,7 @@ export default function EstandarPage() {
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h2 style={SECTION_TITLE}>Estructura del estándar.</h2>
             <p style={BODY}>
-              Son doce secciones. Aquí está de qué trata cada una; el texto completo se
-              publicará cuando esté aprobado.
+              Son doce secciones. Aquí está de qué trata cada una.
             </p>
             <ol style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingLeft: 0, listStyle: 'none' }}>
               {ESTANDAR_SECCIONES.map((s) => (
@@ -228,7 +198,7 @@ export default function EstandarPage() {
                 <Link href="/politica-de-cadena" style={{ color: 'var(--moss)' }}>
                   Política de cadena de suministro
                 </Link>{' '}
-                — los compromisos de quienes adoptan el estándar (borrador).
+                — los compromisos de quienes adoptan el estándar.
               </li>
               <li style={BODY}>
                 <Link href="/auditoria" style={{ color: 'var(--moss)' }}>

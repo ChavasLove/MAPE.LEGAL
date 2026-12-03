@@ -65,7 +65,7 @@ export default function PublicacionesPage() {
       <PublicNav />
 
       <section className="mape-section" style={{ background: 'var(--bg-soft)' }}>
-        <div className="section-label">Marketplace abierto</div>
+        <div className="section-label">Mercado abierto</div>
         <h1 className="section-title" style={{ maxWidth: 760 }}>
           {MARKETPLACE_TITULO}.
         </h1>

@@ -1,9 +1,9 @@
 // /politica-de-cadena — política de cadena de suministro del estándar privado
 // MAPE.LEGAL (Etapa 2, brief v2.1, 12-nov-2026). Server component ES-only.
 //
-// Publica versión, fecha y estado y la ESTRUCTURA de la política (compromisos
-// del Anexo II de la Guía OCDE adoptados como política privada de la cadena)
-// con el marcador de texto pendiente. No publica textos definitivos. Todo el
+// Publica la ESTRUCTURA de la política (compromisos del Anexo II de la Guía
+// OCDE adoptados como política privada de la cadena). Sin rótulo de versión,
+// fecha ni estado (pulida de lanzamiento, 3-dic-2026). Todo el
 // contenido viene de lib/content/estandar.ts.
 
 import type { Metadata } from 'next'
@@ -13,8 +13,6 @@ import SiteFooter from '@/components/landing/SiteFooter'
 import {
   CADENA_DESCRIPCION_PUBLICA,
   CANAL_CORRECCIONES,
-  POLITICA_CADENA_AVISO_BORRADOR,
-  POLITICA_CADENA_ROTULO_BORRADOR,
   POLITICA_CADENA_SECCIONES,
   REFERENCIAS_DISENO_NOTA,
 } from '@/lib/content/estandar'
@@ -22,14 +20,14 @@ import {
 export const metadata: Metadata = {
   title: 'Política de cadena de suministro',
   description:
-    'Los compromisos de quienes adoptan el estándar MAPE.LEGAL, siguiendo como referencia el Anexo II de la Guía de la OCDE. Borrador: el índice de temas está a la vista y el texto completo se publicará cuando esté aprobado.',
+    'Los compromisos de quienes adoptan el estándar MAPE.LEGAL, siguiendo como referencia el Anexo II de la Guía de la OCDE.',
   alternates: { canonical: '/politica-de-cadena' },
   openGraph: {
     type: 'website',
     locale: 'es_HN',
     title: 'Política de cadena de suministro · MAPE.LEGAL',
     description:
-      'Compromisos de la cadena del oro de la minería artesanal y de pequeña escala, alineados con el Anexo II de la Guía de la OCDE como referencia de diseño. Borrador.',
+      'Compromisos de la cadena del oro de la minería artesanal y de pequeña escala, alineados con el Anexo II de la Guía de la OCDE como referencia de diseño.',
     images: [{ url: '/images/RIVER AND MOUNTAINS.png', width: 1200, height: 630, alt: 'MAPE LEGAL — territorio' }],
   },
 }
@@ -68,33 +66,8 @@ export default function PoliticaDeCadenaPage() {
         <h1 className="section-title" style={{ maxWidth: 760 }}>
           Política de cadena de suministro.
         </h1>
-        <p style={{ ...MONO, marginTop: 12 }}>{POLITICA_CADENA_ROTULO_BORRADOR}</p>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 48, maxWidth: 800, marginTop: 40 }}>
-          <div
-            role="note"
-            style={{
-              ...CARD,
-              background: 'color-mix(in oklch, var(--amber) 10%, white)',
-              border: '1px solid color-mix(in oklch, var(--amber) 30%, white)',
-            }}
-          >
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: 'var(--amber)',
-                marginBottom: 8,
-              }}
-            >
-              Borrador
-            </div>
-            <p style={{ fontSize: 14, color: 'var(--t2)', lineHeight: 1.7 }}>{POLITICA_CADENA_AVISO_BORRADOR}</p>
-          </div>
-
           <section style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <h2 style={SECTION_TITLE}>De qué trata.</h2>
             <p style={BODY}>

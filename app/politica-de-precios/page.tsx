@@ -35,28 +35,16 @@ import {
 // Notas para el equipo (no se muestran al visitante):
 //  - El código interno de versión (VERSION_POLITICA_PRECIOS) y el marcador de
 //    vigencia pendiente (FECHA_VIGENCIA_POLITICA) viven en lib/precio/calculo.ts.
-//    En público se dice "borrador" y que aún no tiene fecha de entrada en
-//    vigencia. [POR CONFIRMAR — Willis]: la fecha exacta del borrador; mientras
-//    tanto el rótulo dice solo el mes.
+//    Pulida de lanzamiento (3-dic-2026): en público no lleva rótulo de estado
+//    ni se inventa una fecha de vigencia.
 //  - El relato detallado de las versiones anteriores (modelo de comprador
 //    retirado, borrador intermedio) queda en el historial de git; aquí va un
 //    resumen sobrio.
-const ROTULO_BORRADOR = 'Borrador de noviembre de 2026'
-
 // Historial resumido. Sin códigos internos ni celdas de trabajo.
 const VERSIONES: Array<{ nombre: string; resumen: string }> = [
   {
-    nombre: 'Borrador actual (noviembre de 2026)',
-    resumen:
-      'Precio solo informativo, con el tipo de cambio de compra del BCH y sin descuentos. Todavía no tiene fecha de entrada en vigencia.',
-  },
-  {
-    nombre: 'Borrador anterior (noviembre de 2026)',
-    resumen: 'No llegó a entrar en vigencia.',
-  },
-  {
     nombre: 'Versión 1.1 (29 de julio de 2026)',
-    resumen: 'Aplicaba un porcentaje sobre el precio internacional. Ya no rige.',
+    resumen: 'Usaba otra fórmula. Ya no rige.',
   },
   { nombre: 'Versión 1.0 (29 de julio de 2026)', resumen: 'Versión inicial.' },
 ]
@@ -104,16 +92,6 @@ export default function PoliticaDePreciosPage() {
         <h1 className="section-title" style={{ maxWidth: 720 }}>
           Política de publicación del precio informativo.
         </h1>
-        <p
-          style={{
-            marginTop: 12,
-            fontFamily: 'var(--font-mono)',
-            fontSize: 13,
-            color: 'var(--slate)',
-          }}
-        >
-          {ROTULO_BORRADOR}. Todavía no tiene fecha de entrada en vigencia.
-        </p>
         <p className="section-sub" style={{ maxWidth: 680 }}>
           Esta política explica cómo calculamos y publicamos el precio informativo del oro en
           lempiras por gramo de oro fino. No es una oferta de compra ni un precio oficial.
