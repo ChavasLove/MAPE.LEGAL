@@ -1333,12 +1333,12 @@ Borrador: **no fusionar sin aprobación de Willis.** Solo texto visible, más la
 - **Sin cambios por certificaciones:** las páginas públicas solo usan la foto del paisaje; no hay sellos ni logotipos de terceros.
 
 
-## Calculadora de oro en /precios (7-dic-2026; PR borrador)
+## Calculadora de oro en /precios (7-dic-2026; PR #253, ya en `main`)
 
-Borrador: **no fusionar sin aprobación de Willis.** Solo sitio público.
+**Ya está en `main`.** Nada más se fusiona ni se despliega sin aprobación de Willis. Solo sitio público.
 
 - `components/precios/CalculadoraOro.tsx`, montada en `app/precios/PreciosClient.tsx` entre el widget y la tabla de kilates. **No hace fetch propio**: recibe el snapshot de `/api/precios/live` que burbujea `LivePricesWidget` (`onData`), así que usa el mismo precio del oro y el mismo tipo de cambio de compra del BCH que el resto de la página. No se creó una ruta `/api/tipo-de-cambio`: habría duplicado el adaptador `lib/precio/bch.ts`.
 - Aritmética pura en `lib/calculadora/oro.ts` (`KILATES_SELECTOR` 18–24, `kilatesAPorcentaje`, `porcentajeAKilates`, `kilateDelSelector`, `validarPorcentaje`, `validarGramos`, `calcularValorOro`). Valor = gramos × pureza × (USD/oz × tipo de compra del BCH ÷ 31.1034768). Sin factor ni porcentaje sobre el precio. Pruebas: `tests/calculadora-oro.test.ts`.
 - El porcentaje de oro (lectura XRF) es la única fuente de verdad de la pureza; el selector de kilates lo escribe y se marca solo cuando coincide.
-- **Más estricta que el widget con el tipo de cambio:** solo calcula lempiras si `tipo_cambio_origen === 'vivo'`. Con un valor de respaldo o sin dato muestra `TIPO_CAMBIO_NO_DISPONIBLE` y deja solo el equivalente en dólares.
+- **Más estricta que el widget con el tipo de cambio:** solo calcula lempiras si `tipo_cambio_origen === 'vivo'` y el valor es un número finito mayor que cero. La regla vive en `tipoCambioVivoParaCalculo(origen, valor)` de `lib/calculadora/oro.ts`; no repetirla en el componente. Con un valor de respaldo o sin dato muestra `TIPO_CAMBIO_NO_DISPONIBLE` y deja solo el equivalente en dólares.
 - Textos en `lib/content/copy-legal.ts` (`CALCULADORA_*`, `TIPO_CAMBIO_NO_DISPONIBLE`, `PRECIO_ORO_NO_DISPONIBLE`). La tabla de kilates (16/18/20/22, compartida con el boletín y María vía `GOLD_KARATS`) no se tocó.

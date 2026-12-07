@@ -123,6 +123,20 @@ function positivo(n: number | null | undefined): n is number {
 }
 
 /**
+ * Tipo de cambio de compra que la calculadora puede usar. Solo vale el que
+ * llegó del BCH en esta consulta (origen 'vivo') y es un número finito mayor
+ * que cero. Un respaldo es un número viejo: aquí devuelve null, igual que un
+ * origen o un valor ausentes.
+ */
+export function tipoCambioVivoParaCalculo(
+  origen: string | null | undefined,
+  valor: number | null | undefined,
+): number | null {
+  if (origen !== 'vivo') return null;
+  return positivo(valor) ? valor : null;
+}
+
+/**
  * Precio de referencia en lempiras por gramo de oro fino. null si falta el
  * precio del oro o el tipo de cambio.
  */
