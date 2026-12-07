@@ -107,6 +107,10 @@ code, pre, kbd, samp {
 .nav-links { display: flex; gap: 28px; margin-left: auto; align-items: center; }
 .nav-link { font-size: 14px; font-weight: 500; color: var(--t2); text-decoration: none; transition: color 0.15s; }
 .nav-link:hover { color: var(--ink); }
+/* Ocho enlaces: entre 1024 y 1199 px se cierra el espacio para que el menú
+   quepa en una sola línea. */
+.nav-links .nav-link, .nav-logo-text { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1199px) { .nav-links { gap: 16px; } .nav-links .nav-link { font-size: 13px; } }
 .lang-toggle { display: flex; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
 .lang-btn { padding: 4px 12px; font-size: 12px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--t3); transition: all 0.15s; }
 .lang-btn.active { background: var(--ink); color: #fff; border-radius: 20px; }

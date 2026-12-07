@@ -159,6 +159,7 @@ export default function CalculadoraOro({
 
   return (
     <section
+      id="calculadora"
       aria-labelledby={`${id}-titulo`}
       style={{
         background: 'var(--bg)',
