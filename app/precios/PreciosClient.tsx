@@ -15,6 +15,7 @@ import LivePricesWidget, {
   type LivePrices,
 } from '@/components/precios/LivePricesWidget';
 import KaratPricesTable from '@/components/precios/KaratPricesTable';
+import CalculadoraOro from '@/components/precios/CalculadoraOro';
 import PriceHistoryChart from '@/components/precios/PriceHistoryChart';
 import { PRECIOS_REFERENCIA_COMERCIAL } from '@/lib/content/copy-legal';
 
@@ -102,6 +103,12 @@ export default function PreciosClient() {
               párrafo descriptivo se movió debajo de la gráfica. */}
           <div style={{ marginTop: 24 }}>
             <LivePricesWidget lang={lang} onData={setPrices} />
+          </div>
+
+          {/* Calculadora de oro — usa el mismo snapshot (precio del oro y tipo
+              de cambio de compra del BCH), sin segundo fetch. */}
+          <div style={{ marginTop: 16 }}>
+            <CalculadoraOro lang={lang} data={prices} />
           </div>
 
           {/* Conversión por kilates — misma data del snapshot diario (bubbled

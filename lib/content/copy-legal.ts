@@ -119,6 +119,34 @@ export const ETIQUETA_TIPO_CAMBIO = 'Tipo de cambio de compra del BCH'
 /** Texto cuando falta un insumo (oro, tipo de cambio o ambos). Nunca se estima. */
 export const DATO_NO_DISPONIBLE = 'dato no disponible'
 
+/* ── Calculadora de oro (/precios) ── */
+
+/** Título de la calculadora. */
+export const CALCULADORA_TITULO = 'Calculadora de oro'
+
+/** Qué hace la calculadora, en una frase. */
+export const CALCULADORA_INTRO =
+  'Escriba el peso de su oro y su pureza. La calculadora le dice cuánto vale ' +
+  'el oro que contiene, según el precio internacional del día.'
+
+/** Ayuda del campo de porcentaje (lectura de la pistola XRF). */
+export const CALCULADORA_AYUDA_PORCENTAJE =
+  'Si midió su oro con una pistola XRF, escriba aquí el porcentaje de oro ' +
+  'que le dio. Lo pasamos a kilates: 24 kilates es 100 % de oro y cada ' +
+  'kilate vale 4.1667 %.'
+
+/** Texto cuando no hay tipo de cambio del BCH: no se muestra cifra en lempiras. */
+export const TIPO_CAMBIO_NO_DISPONIBLE = 'Tipo de cambio no disponible'
+
+/** Texto cuando no hay precio internacional del oro. */
+export const PRECIO_ORO_NO_DISPONIBLE = 'Precio del oro no disponible'
+
+/** Nota al pie de la calculadora. */
+export const CALCULADORA_NOTA =
+  'Es una cuenta de referencia, solo informativa. No es una oferta ni el ' +
+  'precio que le pagará un comprador: eso lo acuerdan usted y quien le ' +
+  'compre. MAPE.LEGAL no compra, no vende ni intermedia oro.'
+
 /** Marcador de módulos o funciones anunciados pero aún no operativos. */
 export const EN_IMPLEMENTACION = 'En implementación'
 

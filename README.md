@@ -531,6 +531,10 @@ TWILIO_WHATSAPP_FROM=whatsapp:+14155238886
 
 # IA — Anthropic (asistente María)
 ANTHROPIC_API_KEY=
+
+# Precio del oro y calculadora de oro (/precios)
+GOLDAPI_KEY=            # opcional; sin clave se usa Yahoo Finance
+BCH_TIPO_CAMBIO_URL=    # opcional; el tipo de cambio de compra del BCH no necesita clave
 ```
 
 Ver `.env.example` en el repositorio para plantilla completa.
