@@ -5,12 +5,12 @@
 // (SOLO informativo, sin factor — the literal aviso lives in /precios),
 // international gold (USD/oz), gold in Lempiras per troy ounce and the BCH
 // buying exchange rate (DEC-2026-11-26-1). Any missing input renders "—" (dato
-// no disponible), never an estimate. Horizontally scrollable on small screens.
+// no disponible), never an estimate. Responsive: figures that do not fit are
+// hidden whole (lowest priority first); the "Ver precios" link is always visible.
 // Data from /api/precios/live (polled, hidden-guarded).
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ROTULO_PRECIO_INFORMATIVO_BREVE } from '@/lib/content/copy-legal';
 
 // Keep in sync with the inline `top` offsets applied to .nav and
 // .nav-mobile-panel in app/page.tsx so the sticky stack lines up.
@@ -90,15 +90,18 @@ export default function PriceTickerBar({ lang }: Props) {
 
   const lpsGramoFino = data?.oro_lps_gramo_fino ?? null;
   const tcBch = data?.tipo_cambio_compra_bch ?? null;
-  const items: Array<{ label: string; value: string; accent?: boolean }> = [
+  // Orden = prioridad. Cuando la pantalla es angosta, las cifras del final son
+  // las primeras en ocultarse (ver .ticker-cifras en globals.css).
+  const items: Array<{ label: string; corto?: string; value: string; accent?: boolean }> = [
     {
-      label: t(ROTULO_PRECIO_INFORMATIVO_BREVE, 'Gold in Lempiras per fine gram'),
+      label: t('Oro por gramo fino', 'Gold per fine gram'),
+      corto: t('Oro', 'Gold'),
       value: lpsGramoFino != null ? `L ${fmt(lpsGramoFino, 0)}/g fino` : '—',
       accent: true,
     },
-    { label: t('Oro internacional', 'Intl. gold'), value: data?.oro_usd_oz != null ? `$${fmt(data.oro_usd_oz, 0)}/oz` : '—' },
-    { label: t('Oro Lps', 'Gold Lps'), value: data?.oro_lps_oz != null ? `L ${fmt(data.oro_lps_oz, 0)}/oz` : '—' },
-    { label: t('Tipo de cambio de compra del BCH', 'BCH buying exchange rate'), value: tcBch != null ? `L ${fmt(tcBch, 2)}` : '—' },
+    { label: t('Internacional', 'Intl.'), value: data?.oro_usd_oz != null ? `$${fmt(data.oro_usd_oz, 0)}/oz` : '—' },
+    { label: t('Dólar (compra BCH)', 'USD (BCH buying)'), value: tcBch != null ? `L ${fmt(tcBch, 2)}` : '—' },
+    { label: t('Por onza', 'Per ounce'), value: data?.oro_lps_oz != null ? `L ${fmt(data.oro_lps_oz, 0)}/oz` : '—' },
   ];
 
   return (
@@ -116,77 +119,61 @@ export default function PriceTickerBar({ lang }: Props) {
         alignItems: 'center',
       }}
     >
-      <div
-        className="no-scrollbar"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 18,
-          width: '100%',
-          height: '100%',
-          overflowX: 'auto',
-          whiteSpace: 'nowrap',
-          padding: '0 max(16px, calc((100% - 1100px)/2))',
-        }}
-      >
-        {/* Live dot (static — no continuous animation per DESIGN.md §4) */}
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, flexShrink: 0 }}>
-          <span
-            aria-hidden
-            style={{
-              width: 7,
-              height: 7,
-              borderRadius: '50%',
-              background: error ? 'var(--red)' : 'var(--moss-2)',
-            }}
-          />
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 10,
-              fontWeight: 600,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              color: 'var(--slate-lt)',
-            }}
-          >
-            {error ? t('Precios', 'Prices') : t('Del día · informativo', 'Daily · informative')}
-          </span>
-        </span>
-
-        {items.map((it) => (
-          <span
-            key={it.label}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'baseline',
-              gap: 6,
-              flexShrink: 0,
-              fontFamily: 'var(--font-mono)',
-              fontSize: 12,
-            }}
-          >
-            <span style={{ color: 'var(--slate-lt)' }}>{it.label}</span>
-            <span style={{ color: it.accent ? 'var(--sand)' : '#fff', fontWeight: 600 }}>
-              {it.value}
+      <div className="ticker-inner">
+        {/* Cifras: las que no caben pasan a una segunda línea que queda oculta,
+            así ninguna sale cortada a la mitad. */}
+        <div className="ticker-cifras">
+          {/* Live dot (static — no continuous animation per DESIGN.md §4) */}
+          <span className="ticker-item" style={{ gap: 7 }}>
+            <span
+              aria-hidden
+              style={{
+                width: 7,
+                height: 7,
+                borderRadius: '50%',
+                background: error ? 'var(--red)' : 'var(--moss-2)',
+              }}
+            />
+            <span
+              className="ticker-rotulo"
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 10,
+                fontWeight: 600,
+                letterSpacing: '0.14em',
+                textTransform: 'uppercase',
+                color: 'var(--slate-lt)',
+              }}
+            >
+              {error ? t('Precios', 'Prices') : t('Del día · informativo', 'Daily · informative')}
             </span>
           </span>
-        ))}
 
-        <Link
-          href="/precios"
-          style={{
-            marginLeft: 'auto',
-            flexShrink: 0,
-            fontFamily: 'var(--font-mono)',
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: '0.04em',
-            color: 'var(--sand)',
-            textDecoration: 'none',
-            paddingLeft: 12,
-          }}
-        >
+          {items.map((it) => (
+            <span
+              key={it.label}
+              className="ticker-item"
+              style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}
+            >
+              <span style={{ color: 'var(--slate-lt)' }}>
+                {it.corto ? (
+                  <>
+                    <span className="ticker-largo">{it.label}</span>
+                    <span className="ticker-corto">{it.corto}</span>
+                  </>
+                ) : (
+                  it.label
+                )}
+              </span>
+              <span style={{ color: it.accent ? 'var(--sand)' : 'var(--bg)', fontWeight: 600 }}>
+                {it.value}
+              </span>
+            </span>
+          ))}
+        </div>
+
+        {/* Fuera de la zona de cifras: siempre visible, en cualquier ancho. */}
+        <Link href="/precios" className="ticker-enlace">
           {t('Ver precios', 'See prices')} →
         </Link>
       </div>

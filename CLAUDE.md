@@ -1343,3 +1343,13 @@ Borrador: **no fusionar sin aprobación de Willis.** Solo texto visible, más la
 - **Más estricta que el widget con el tipo de cambio:** solo calcula lempiras si `tipo_cambio_origen === 'vivo'` y el valor es un número finito mayor que cero. La regla vive en `tipoCambioVivoParaCalculo(origen, valor)` de `lib/calculadora/oro.ts`; no repetirla en el componente. Con un valor de respaldo o sin dato muestra `TIPO_CAMBIO_NO_DISPONIBLE` y deja solo el equivalente en dólares.
 - Textos en `lib/content/copy-legal.ts` (`CALCULADORA_*`, `TIPO_CAMBIO_NO_DISPONIBLE`, `PRECIO_ORO_NO_DISPONIBLE`). La tabla de kilates (16/18/20/22, compartida con el boletín y María vía `GOLD_KARATS`) no se tocó.
 - **Enlaces a la calculadora (7-dic-2026, segundo PR borrador):** la sección lleva `id="calculadora"`; el menú (`PublicNav`) y un tercer botón del encabezado de la portada apuntan a `/precios#calculadora`. Si se mueve o renombra el ancla, hay que tocar los tres sitios.
+
+
+## Franja de precios del día adaptable (8-dic-2026; PR borrador)
+
+Borrador: **no fusionar sin aprobación de Willis.** Solo presentación de `components/precios/PriceTickerBar.tsx`.
+
+- El enlace «Ver precios» está **fuera** de la zona de cifras (`.ticker-enlace`) y se ve completo en cualquier ancho. Antes iba dentro de una fila con desplazamiento horizontal y salía cortado.
+- Las cifras (`.ticker-cifras` en `app/globals.css`) usan `flex-wrap` con altura fija y `overflow: hidden`: la que no cabe baja entera a una segunda línea oculta. Ya no hay desplazamiento horizontal ni cifras partidas. **El orden del arreglo `items` es la prioridad**: gramo fino, internacional, dólar (compra BCH), onza.
+- Bajo 640 px se oculta el rótulo «Del día · informativo» y la primera cifra usa la etiqueta corta «Oro». Medido: 1 cifra hasta 640 px, 2 en 768, 3 en 1024, 4 desde 1280.
+- Las etiquetas se acortaron para que quepan las cuatro en escritorio; la franja ya no importa `ROTULO_PRECIO_INFORMATIVO_BREVE` (la constante sigue en `copy-legal.ts`).
