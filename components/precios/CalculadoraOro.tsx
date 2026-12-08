@@ -31,6 +31,7 @@ import {
   porcentajeTextoDeKilate,
   porcentajeAKilates,
   precioReferenciaLpsPorGramoFino,
+  tipoCambioVivoParaCalculo,
   validarGramos,
   validarPorcentaje,
 } from '@/lib/calculadora/oro';
@@ -84,8 +85,10 @@ export default function CalculadoraOro({
   // Insumos del snapshot. El tipo de cambio solo cuenta si viene del BCH en
   // esta consulta; un respaldo es un número viejo y aquí no se usa.
   const oroUsdOz = data?.oro_usd_oz ?? null;
-  const tcVivo =
-    data?.tipo_cambio_origen === 'vivo' ? (data.tipo_cambio_compra_bch ?? null) : null;
+  const tcVivo = tipoCambioVivoParaCalculo(
+    data?.tipo_cambio_origen,
+    data?.tipo_cambio_compra_bch,
+  );
   const precioGramoFino = precioReferenciaLpsPorGramoFino(oroUsdOz, tcVivo);
 
   const resultado =

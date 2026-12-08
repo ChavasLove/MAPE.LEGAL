@@ -2,7 +2,8 @@
 // Fija: (1) la conversión kilates ↔ porcentaje (24 k = 100 %, 1 k = 4,1667 %);
 // (2) la sincronía del selector con el porcentaje; (3) la validación de rangos;
 // (4) el valor = gramos × pureza × precio por gramo de oro fino, sin factor;
-// (5) sin tipo de cambio no hay cifra en lempiras (null), pero sí en dólares.
+// (5) sin tipo de cambio no hay cifra en lempiras (null), pero sí en dólares;
+// (6) el tipo de cambio solo se usa si llegó en vivo del BCH.
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -19,6 +20,7 @@ import {
   validarGramos,
   precioReferenciaLpsPorGramoFino,
   calcularValorOro,
+  tipoCambioVivoParaCalculo,
   ERROR_PORCENTAJE_NO_NUMERO,
   ERROR_PORCENTAJE_RANGO,
   ERROR_GRAMOS_NO_NUMERO,
@@ -158,5 +160,35 @@ describe('sin tipo de cambio', () => {
     const r = calcularValorOro({ gramos: 10, porcentaje: 75, oroUsdPorOnza: null, tipoCambioCompra: 26 });
     assert.equal(r.valorLempiras, null);
     assert.equal(r.valorDolares, null);
+  });
+});
+
+describe('tipo de cambio que la calculadora puede usar', () => {
+  test('origen vivo con valor válido: devuelve el tipo de compra', () => {
+    assert.equal(tipoCambioVivoParaCalculo('vivo', 26.3), 26.3);
+  });
+
+  test('origen respaldo: null aunque el valor sea válido', () => {
+    assert.equal(tipoCambioVivoParaCalculo('respaldo', 26.3), null);
+  });
+
+  test('origen null: null', () => {
+    assert.equal(tipoCambioVivoParaCalculo(null, 26.3), null);
+  });
+
+  test('origen ausente: null', () => {
+    assert.equal(tipoCambioVivoParaCalculo(undefined, 26.3), null);
+    assert.equal(tipoCambioVivoParaCalculo(undefined, undefined), null);
+  });
+
+  test('origen vivo con valor ausente o inválido: null', () => {
+    for (const v of [null, undefined, 0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      assert.equal(tipoCambioVivoParaCalculo('vivo', v), null);
+    }
+  });
+
+  test('un origen desconocido no cuenta como vivo', () => {
+    assert.equal(tipoCambioVivoParaCalculo('VIVO', 26.3), null);
+    assert.equal(tipoCambioVivoParaCalculo('', 26.3), null);
   });
 });
