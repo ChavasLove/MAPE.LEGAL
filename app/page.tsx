@@ -15,6 +15,7 @@ import PriceTickerBar from '@/components/precios/PriceTickerBar'
 import {
   CONTACTO,
   DOMICILIO_LINES,
+  CALCULADORA_TITULO,
   PORTADA_ESTANDAR_ENLACE,
   PORTADA_ESTANDAR_FRASE,
   RAZON_SOCIAL,
@@ -165,6 +166,9 @@ export default function LandingPage() {
             </Link>
             <Link href="/verificar" className="btn-ghost">
               Verificar un sello
+            </Link>
+            <Link href="/precios#calculadora" className="btn-ghost">
+              {CALCULADORA_TITULO}
             </Link>
           </div>
         </div>

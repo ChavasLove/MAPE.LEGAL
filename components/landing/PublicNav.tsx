@@ -12,6 +12,8 @@ const NAV_LINKS: Array<{ href: string; label: string }> = [
   { href: '/pequena-mineria', label: 'Pequeña minería' },
   { href: '/comercializacion', label: 'Comercialización' },
   { href: '/mercados', label: 'Mercados' },
+  // Ancla al bloque de la calculadora dentro de /precios (id="calculadora").
+  { href: '/precios#calculadora', label: 'Calculadora de oro' },
   { href: '/verificar', label: 'Verificar sello' },
   // Etapa 2 (estándar privado, 2026-11-12): "Quiénes somos" pasa de ancla a
   // página propia; "Estándar" entra en la nav. Política de cadena y Auditoría

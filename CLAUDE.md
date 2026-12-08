@@ -1342,3 +1342,4 @@ Borrador: **no fusionar sin aprobación de Willis.** Solo sitio público.
 - El porcentaje de oro (lectura XRF) es la única fuente de verdad de la pureza; el selector de kilates lo escribe y se marca solo cuando coincide.
 - **Más estricta que el widget con el tipo de cambio:** solo calcula lempiras si `tipo_cambio_origen === 'vivo'`. Con un valor de respaldo o sin dato muestra `TIPO_CAMBIO_NO_DISPONIBLE` y deja solo el equivalente en dólares.
 - Textos en `lib/content/copy-legal.ts` (`CALCULADORA_*`, `TIPO_CAMBIO_NO_DISPONIBLE`, `PRECIO_ORO_NO_DISPONIBLE`). La tabla de kilates (16/18/20/22, compartida con el boletín y María vía `GOLD_KARATS`) no se tocó.
+- **Enlaces a la calculadora (7-dic-2026, segundo PR borrador):** la sección lleva `id="calculadora"`; el menú (`PublicNav`) y un tercer botón del encabezado de la portada apuntan a `/precios#calculadora`. Si se mueve o renombra el ancla, hay que tocar los tres sitios.
