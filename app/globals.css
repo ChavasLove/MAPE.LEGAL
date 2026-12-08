@@ -85,6 +85,38 @@ code, pre, kbd, samp {
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
+/* ── Franja de precios del día (PriceTickerBar) ───────────────────────────
+   El enlace «Ver precios» va fuera de la zona de cifras y nunca se corta.
+   Las cifras usan flex-wrap dentro de una altura fija con overflow oculto:
+   la que no cabe baja entera a una segunda línea invisible. */
+.ticker-inner {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; height: 100%;
+  padding: 0 max(16px, calc((100% - 1100px) / 2));
+}
+.ticker-cifras {
+  flex: 1 1 auto; min-width: 0; height: 100%;
+  display: flex; flex-wrap: wrap; align-items: center;
+  column-gap: 18px; overflow: hidden;
+}
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 100%; flex-shrink: 0; white-space: nowrap;
+}
+.ticker-enlace {
+  flex-shrink: 0; white-space: nowrap;
+  display: inline-flex; align-items: center; height: 100%; padding: 0 2px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.04em; color: var(--sand); text-decoration: none;
+}
+.ticker-enlace:hover { text-decoration: underline; }
+.ticker-corto { display: none; }
+@media (max-width: 639px) {
+  .ticker-rotulo, .ticker-largo { display: none; }
+  .ticker-corto { display: inline; }
+  .ticker-cifras { column-gap: 14px; }
+}
+
 .nav {
   position: sticky; top: 0; z-index: 100;
   background: rgba(255,255,255,0.95);
